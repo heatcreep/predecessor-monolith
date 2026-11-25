@@ -3,7 +3,6 @@ package com.aowen.predcompanion.feature.home.impl.matches.matchdetails
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -23,13 +22,12 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.PrimaryTabRow
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Tab
-import androidx.compose.material3.TabRow
 import androidx.compose.material3.TabRowDefaults
-import androidx.compose.material3.TabRowDefaults.tabIndicatorOffset
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -43,21 +41,21 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
+import com.aowen.predcompanion.core.ui.components.FullScreenLoadingIndicator
 import com.aowen.predcompanion.feature.home.impl.matches.ScoreboardPanel
 import com.aowen.predcompanion.feature.home.impl.matches.model.MatchDetailsUiModel
 import com.aowen.predcompanion.feature.home.impl.matches.model.MatchTeamUiModel
 import com.aowen.predcompanion.ui.components.FullScreenErrorWithRetry
-import com.aowen.predcompanion.ui.components.FullScreenLoadingIndicator
 import com.aowen.predcompanion.ui.theme.Dawn
 import com.aowen.predcompanion.ui.theme.Dusk
 import com.aowen.predcompanion.ui.theme.WarmWhite
 import kotlinx.coroutines.launch
 import com.aowen.predcompanion.core.resources.R as coreResources
 
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun MatchDetailsRoute(
     modifier: Modifier = Modifier,
@@ -98,19 +96,21 @@ fun MatchDetailsRoute(
 
             is MatchDetailsUiState.Success -> {
                 Column(modifier = Modifier.fillMaxWidth()) {
-                    TabRow(
+                    PrimaryTabRow(
                         selectedTabIndex = pagerState.currentPage,
-                        indicator = { tabPositions ->
-                            TabRowDefaults.SecondaryIndicator(
-                                Modifier.tabIndicatorOffset(
-                                    tabPositions[pagerState.currentPage]
+                        indicator = {
+                            TabRowDefaults.PrimaryIndicator(
+                                modifier = Modifier.tabIndicatorOffset(
+                                    pagerState.currentPage
                                 ),
+                                width = Dp.Unspecified,
                                 color = MaterialTheme.colorScheme.secondary
                             )
                         }
                     ) {
                         tabs.forEachIndexed { index, tab ->
                             Tab(
+                                modifier = Modifier.fillMaxWidth(),
                                 text = { Text(text = tab) },
                                 unselectedContentColor = MaterialTheme.colorScheme.tertiary,
                                 selectedContentColor = MaterialTheme.colorScheme.secondary,

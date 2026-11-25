@@ -75,7 +75,7 @@ import com.aowen.predcompanion.core.ui.dropdown.PredCompanionSortDropdown
 import com.aowen.predcompanion.core.ui.filters.PredCompanionChipFilter
 import com.aowen.predcompanion.ui.common.MonolithCollapsableGridColumn
 import com.aowen.predcompanion.ui.components.FullScreenErrorWithRetry
-import com.aowen.predcompanion.ui.components.FullScreenLoadingIndicator
+import com.aowen.predcompanion.core.ui.components.FullScreenLoadingIndicator
 import com.aowen.predcompanion.ui.components.MonolithTopAppBar
 import kotlinx.coroutines.launch
 import com.aowen.predcompanion.core.resources.R as coreResources

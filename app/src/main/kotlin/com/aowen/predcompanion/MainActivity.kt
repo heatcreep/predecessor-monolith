@@ -27,7 +27,7 @@ import com.aowen.predcompanion.core.ui.utils.rememberMarkupStyles
 import com.aowen.predcompanion.ui.MonolithApp
 import com.aowen.predcompanion.ui.SignInScreen
 import com.aowen.predcompanion.ui.components.FullScreenErrorWithRetry
-import com.aowen.predcompanion.ui.components.FullScreenLoadingIndicator
+import com.aowen.predcompanion.core.ui.components.FullScreenLoadingIndicator
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 import javax.inject.Inject

@@ -53,7 +53,7 @@ import com.aowen.predcompanion.feature.collections.impl.R
 import com.aowen.predcompanion.feature.collections.impl.ui.model.EternalDetailsUiModel
 import com.aowen.predcompanion.feature.collections.impl.ui.model.MinorBlessingUiModel
 import com.aowen.predcompanion.ui.components.FullScreenErrorWithRetry
-import com.aowen.predcompanion.ui.components.FullScreenLoadingIndicator
+import com.aowen.predcompanion.core.ui.components.FullScreenLoadingIndicator
 import com.aowen.predcompanion.ui.components.MonolithTopAppBar
 import com.aowen.predcompanion.core.resources.R as coreResources
 

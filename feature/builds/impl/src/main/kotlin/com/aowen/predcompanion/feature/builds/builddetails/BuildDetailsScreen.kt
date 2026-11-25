@@ -61,11 +61,11 @@ import com.aowen.predcompanion.core.model.data.HeroRole
 import com.aowen.predcompanion.core.model.data.ItemDetails
 import com.aowen.predcompanion.core.model.ui.theme.Console
 import com.aowen.predcompanion.core.ui.common.PlayerIcon
+import com.aowen.predcompanion.core.ui.components.FullScreenLoadingIndicator
 import com.aowen.predcompanion.core.ui.model.mapper.BuildUiListItem
 import com.aowen.predcompanion.core.ui.model.mapper.ItemModuleUi
 import com.aowen.predcompanion.core.ui.shared.ItemDetailsBottomSheet
 import com.aowen.predcompanion.ui.components.FullScreenErrorWithRetry
-import com.aowen.predcompanion.ui.components.FullScreenLoadingIndicator
 import com.meetup.twain.MarkdownText
 
 

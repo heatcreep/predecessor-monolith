@@ -18,7 +18,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import com.aowen.predcompanion.core.ui.shared.ItemDetailsContent
 import com.aowen.predcompanion.feature.collections.impl.R
-import com.aowen.predcompanion.ui.components.FullScreenLoadingIndicator
+import com.aowen.predcompanion.core.ui.components.FullScreenLoadingIndicator
 import com.aowen.predcompanion.ui.components.MonolithTopAppBar
 
 

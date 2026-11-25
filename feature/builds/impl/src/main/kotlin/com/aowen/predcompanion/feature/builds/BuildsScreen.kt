@@ -64,7 +64,7 @@ import com.aowen.predcompanion.core.ui.filters.PredCompanionChipFilter
 import com.aowen.predcompanion.core.ui.model.mapper.BuildUiListItem
 import com.aowen.predcompanion.ui.common.MonolithCollapsableListColumn
 import com.aowen.predcompanion.ui.components.FullScreenErrorWithRetry
-import com.aowen.predcompanion.ui.components.FullScreenLoadingIndicator
+import com.aowen.predcompanion.core.ui.components.FullScreenLoadingIndicator
 import com.aowen.predcompanion.ui.components.MonolithTopAppBar
 import com.aowen.predcompanion.ui.theme.dropDownDefaults
 import com.aowen.predcompanion.ui.theme.inputFieldDefaults

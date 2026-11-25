@@ -48,11 +48,11 @@ import com.aowen.predcompanion.core.designsystem.MonolithTheme
 import com.aowen.predcompanion.core.model.ui.theme.Console
 import com.aowen.predcompanion.core.ui.cards.playerprofile.HeroStatsTabState
 import com.aowen.predcompanion.core.ui.cards.playerprofile.PlayerProfileLayout
+import com.aowen.predcompanion.core.ui.components.FullScreenLoadingIndicator
 import com.aowen.predcompanion.core.ui.model.MatchListItemUiModel
 import com.aowen.predcompanion.feature.profile.impl.ui.ConsoleDropdownMenu
 import com.aowen.predcompanion.feature.profile.impl.ui.ThemeDropdownMenu
 import com.aowen.predcompanion.ui.components.FullScreenErrorWithRetry
-import com.aowen.predcompanion.ui.components.FullScreenLoadingIndicator
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.launch
 import com.aowen.predcompanion.core.datastore.Theme as ThemeDataStore

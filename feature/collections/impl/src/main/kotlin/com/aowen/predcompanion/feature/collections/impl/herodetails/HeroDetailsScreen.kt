@@ -78,7 +78,7 @@ import com.aowen.predcompanion.feature.collections.api.R
 import com.aowen.predcompanion.feature.collections.impl.herodetails.preview.heroBuildsLoadingState
 import com.aowen.predcompanion.feature.collections.impl.herodetails.preview.heroBuildsState
 import com.aowen.predcompanion.ui.components.FullScreenErrorWithRetry
-import com.aowen.predcompanion.ui.components.FullScreenLoadingIndicator
+import com.aowen.predcompanion.core.ui.components.FullScreenLoadingIndicator
 import com.aowen.predcompanion.ui.components.MonolithTopAppBar
 import com.aowen.predcompanion.ui.components.PlayerLoadingCard
 import com.aowen.predcompanion.ui.theme.BadgeBlueGreen
