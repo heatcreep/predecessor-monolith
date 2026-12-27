@@ -37,6 +37,7 @@ import com.aowen.predcompanion.feature.collections.impl.navigation.collectionsEn
 import com.aowen.predcompanion.feature.home.api.navigation.HomeNavKey
 import com.aowen.predcompanion.feature.home.impl.navigation.homeEntry
 import com.aowen.predcompanion.feature.home.impl.navigation.matchesEntry
+import com.aowen.predcompanion.feature.search.impl.navigation.searchEntry
 import com.aowen.predcompanion.navigation.Navigator
 import com.aowen.predcompanion.core.ui.utils.LocalMarkupImageAltText
 import com.aowen.predcompanion.core.ui.utils.LocalMarkupStyles
@@ -90,6 +91,7 @@ private fun Screens(userName: String, onSignOut: () -> Unit) {
         homeEntry(navigator)
         matchesEntry(navigator)
         collectionsEntry(navigator)
+        searchEntry(navigator)
         entry<AccountNavKey> { Account(userName, onSignOut) }
     }
 

@@ -30,6 +30,7 @@ kotlin {
             implementation(projects.feature.home.api)
             implementation(projects.feature.home.impl)
             implementation(projects.feature.search.api)
+            implementation(projects.feature.search.impl)
             implementation(libs.jetbrains.lifecycle.viewModel.compose)
             implementation(libs.jetbrains.navigation3.ui)
             api(libs.koin.core)

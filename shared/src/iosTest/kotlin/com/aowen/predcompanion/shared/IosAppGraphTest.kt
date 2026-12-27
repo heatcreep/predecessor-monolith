@@ -13,6 +13,7 @@ import com.aowen.predcompanion.feature.home.impl.HomeScreenViewModel
 import com.aowen.predcompanion.feature.home.impl.matches.matchdetails.MatchDetailsViewModel
 import com.aowen.predcompanion.feature.home.impl.playerdetails.PlayerDetailsViewModel
 import com.aowen.predcompanion.feature.search.api.navigation.SearchNavKey
+import com.aowen.predcompanion.feature.search.impl.SearchScreenViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.StandardTestDispatcher
@@ -47,6 +48,7 @@ class IosAppGraphTest {
         assertNotNull(koin.get<MatchDetailsViewModel> { parametersOf("1") })
         assertNotNull(koin.get<PlayerDetailsViewModel> { parametersOf("1") })
         assertNotNull(koin.get<CollectionsScreenViewModel>())
+        assertNotNull(koin.get<SearchScreenViewModel>())
         assertNotNull(koin.get<HeroDetailsViewModel> { parametersOf("1") })
         assertNotNull(koin.get<ItemDetailsViewModel> { parametersOf("item") })
         assertNotNull(koin.get<EternalDetailsViewModel> { parametersOf("1") })

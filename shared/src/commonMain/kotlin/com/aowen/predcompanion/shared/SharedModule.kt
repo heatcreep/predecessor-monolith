@@ -8,6 +8,7 @@ import com.aowen.predcompanion.feature.collections.impl.di.collectionsModule
 import com.aowen.predcompanion.feature.home.api.navigation.homeNavKeys
 import com.aowen.predcompanion.feature.home.impl.di.homeModule
 import com.aowen.predcompanion.feature.search.api.navigation.searchNavKeys
+import com.aowen.predcompanion.feature.search.impl.di.searchModule
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.modules.SerializersModule
 import kotlinx.serialization.modules.plus
@@ -20,7 +21,7 @@ internal data object AccountNavKey : NavKey
 
 /** Everything the shared screens need. Grows as features are converted. */
 val sharedModule = module {
-    includes(homeModule, collectionsModule)
+    includes(homeModule, collectionsModule, searchModule)
 
     viewModelOf(::AppDataViewModel)
 }
