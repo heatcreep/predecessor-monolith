@@ -77,7 +77,6 @@ dependencies {
     implementation(projects.shared)
 
     // Core modules
-    implementation(projects.core.analytics)
     implementation(projects.core.common)
     implementation(projects.core.data)
     implementation(projects.core.datastore)
