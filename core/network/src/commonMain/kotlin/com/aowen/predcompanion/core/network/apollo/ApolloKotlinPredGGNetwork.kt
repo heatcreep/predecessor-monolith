@@ -1,6 +1,16 @@
 package com.aowen.predcompanion.core.network.apollo
 
 import com.aowen.predcompanion.core.network.PredGGNetworkDataSource
+import com.aowen.predcompanion.core.network.apollo.type.TimeFrameInput
+import com.aowen.predcompanion.core.network.apollo.type.SortDirection
+import com.aowen.predcompanion.core.network.apollo.type.Role
+import com.aowen.predcompanion.core.network.apollo.type.PatchType
+import com.aowen.predcompanion.core.network.apollo.type.GuideOrderInput
+import com.aowen.predcompanion.core.network.apollo.type.GuideOrderField
+import com.aowen.predcompanion.core.network.apollo.type.GuideFilterInput
+import com.aowen.predcompanion.core.network.GameVersion
+import com.aowen.predcompanion.core.network.BuildsRequest
+import com.aowen.predcompanion.core.network.BuildSort
 import com.aowen.predcompanion.core.network.apollo.type.MatchKey
 import com.apollographql.apollo.ApolloClient
 import com.apollographql.apollo.api.ApolloResponse
@@ -38,15 +48,46 @@ class ApolloKotlinPredGGNetwork(
         apolloClient.query(MatchByIdQuery(MatchKey(id = Optional.present(matchId)))).execute()
 
     // BUILDS
-    override suspend fun getBuilds(heroId: String?, searchKey: String?, limit: Int, offset: Int): ApolloResponse<BuildsQuery.Data> =
+    override suspend fun getBuilds(request: BuildsRequest): ApolloResponse<BuildsQuery.Data> =
         apolloClient.query(
             BuildsQuery(
-                heroId = Optional.present(heroId),
-                searchKey = Optional.presentIfNotNull(searchKey),
-                limit = Optional.present(limit),
-                offset = Optional.present(offset)
+                filter = Optional.present(request.toFilter()),
+                order = Optional.present(request.toOrder()),
+                limit = Optional.present(request.limit),
+                offset = Optional.present(request.offset)
             )
         ).execute()
+
+    override suspend fun getGameVersions(): List<GameVersion> =
+        apolloClient.query(VersionsQuery()).execute().dataOrThrow().versions.map {
+            GameVersion(
+                id = it.id,
+                releaseDate = it.releaseDate,
+                isHotfix = it.patchType == PatchType.HOTFIX,
+                isRolledBack = it.rollbackDate != null,
+            )
+        }
+
+    private fun BuildsRequest.toFilter() = GuideFilterInput(
+        hero = Optional.presentIfNotNull(heroId),
+        searchKey = Optional.presentIfNotNull(searchKey),
+        role = Optional.presentIfNotNull(
+            Role.knownEntries.firstOrNull { it.name.equals(role, ignoreCase = true) }
+        ),
+        hasAbilityOrder = Optional.presentIfNotNull(hasSkillOrder),
+        versions = Optional.presentIfNotNull(versionIds),
+    )
+
+    private fun BuildsRequest.toOrder() = GuideOrderInput(
+        field = when (sort) {
+            BuildSort.Score -> GuideOrderField.SCORE
+            BuildSort.Newest -> GuideOrderField.CREATED_AT
+        },
+        order = SortDirection.DESC,
+        scoreTimeframe = Optional.presentIfNotNull(
+            scoredSince?.let { TimeFrameInput(startTime = Optional.present(it)) }
+        ),
+    )
 
     override suspend fun getBuildById(buildId: String): ApolloResponse<GuideByIdQuery.Data> =
         apolloClient.query(GuideByIdQuery(buildId)).execute()

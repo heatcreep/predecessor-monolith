@@ -75,7 +75,6 @@ class HeroDetailsViewModel(
                 omedaCityBuildRepository.fetchAllBuilds(
                     heroId = heroId,
                     order = "popular",
-                    currentVersion = 1,
                     limit = 5
                 )
             }

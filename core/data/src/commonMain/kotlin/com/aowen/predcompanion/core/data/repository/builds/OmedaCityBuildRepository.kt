@@ -3,15 +3,32 @@ package com.aowen.predcompanion.core.data.repository.builds
 import com.aowen.predcompanion.core.model.data.HeroBuild
 import com.aowen.predcompanion.core.network.PredGGNetworkDataSource
 import com.aowen.predcompanion.core.network.Resource
+import kotlin.time.Duration.Companion.days
+import kotlin.time.Clock
+import com.aowen.predcompanion.core.network.BuildsRequest
+import com.aowen.predcompanion.core.network.BuildSort
 import com.aowen.predcompanion.core.network.apollo.fragment.GuideFragment
 import com.aowen.predcompanion.core.network.safeGraphQlCall
 import com.aowen.predcompanion.core.model.data.toOneDecimalString
 
 class OmedaCityBuildRepository(
     private val predGGNetwork: PredGGNetworkDataSource,
+    private val clock: Clock = Clock.System,
 ) : BuildRepository {
 
     private val pageSize = 20
+
+    private var currentVersionIds: List<String>? = null
+
+    /** The latest patch plus any hotfixes released on top of it. */
+    private suspend fun currentVersionIds(): List<String>? =
+        currentVersionIds ?: predGGNetwork.getGameVersions()
+            .filter { !it.isRolledBack && it.releaseDate != null && it.releaseDate!! <= clock.now() }
+            .sortedBy { it.releaseDate }
+            .let { released -> released.drop(released.indexOfLast { !it.isHotfix }.coerceAtLeast(0)) }
+            .map { it.id }
+            .takeIf { it.isNotEmpty() }
+            ?.also { currentVersionIds = it }
 
     override suspend fun fetchAllBuilds(
         name: String?,
@@ -20,17 +37,24 @@ class OmedaCityBuildRepository(
         heroId: String?,
         skillOrder: Int?,
         currentVersion: Int?,
-        modules: Int?,
         page: Int?,
         limit : Int?,
     ): Resource<List<HeroBuild>> =
         safeGraphQlCall(
             apiCall = {
+                val sort = order?.lowercase()
                 predGGNetwork.getBuilds(
-                    heroId = heroId,
-                    searchKey = name?.takeIf { it.isNotBlank() },
-                    limit = limit ?: pageSize,
-                    offset = ((page ?: 1) - 1) * (limit ?: pageSize)
+                    BuildsRequest(
+                        heroId = heroId,
+                        searchKey = name?.takeIf { it.isNotBlank() },
+                        role = role,
+                        hasSkillOrder = if (skillOrder != null) true else null,
+                        versionIds = if (currentVersion != null) currentVersionIds() else null,
+                        sort = if (sort == "latest") BuildSort.Newest else BuildSort.Score,
+                        scoredSince = if (sort == "trending") clock.now() - 30.days else null,
+                        limit = limit ?: pageSize,
+                        offset = ((page ?: 1) - 1) * (limit ?: pageSize)
+                    )
                 )
             },
             transform = { data ->

@@ -29,7 +29,6 @@ data class BuildsUiState(
     val selectedRoleFilter: HeroRole? = null,
     val selectedSortOrder: String = "Popular",
     val hasSkillOrderSelected: Boolean = false,
-    val hasModulesSelected: Boolean = false,
     val hasCurrentVersionSelected: Boolean = true,
     val error: String? = null
 )
@@ -64,16 +63,17 @@ class BuildsScreenViewModel(
     val buildsPager = Pager(
         config = PagingConfig(pageSize = PAGE_SIZE)
     ) {
+        // uiState lags behind _uiState, so read the filters from the source
+        val filters = _uiState.value
         BuildsPagingSource(
-            name = uiState.value.searchFieldValue
+            name = filters.searchFieldValue
                 .replace(" ", "+")
                 .trim(),
-            role = uiState.value.selectedRoleFilter?.name?.lowercase(),
-            order = uiState.value.selectedSortOrder.lowercase(),
-            heroId = uiState.value.selectedHeroFilter?.id?.toString(),
-            skillOrder = if (uiState.value.hasSkillOrderSelected) 1 else null,
-            modules = if (uiState.value.hasModulesSelected) 1 else null,
-            currentVersion = if (uiState.value.hasCurrentVersionSelected) 1 else null,
+            role = filters.selectedRoleFilter?.name?.lowercase(),
+            order = filters.selectedSortOrder.lowercase(),
+            heroId = filters.selectedHeroFilter?.id?.toString(),
+            skillOrder = if (filters.hasSkillOrderSelected) 1 else null,
+            currentVersion = if (filters.hasCurrentVersionSelected) 1 else null,
             omedaCityBuildRepository = omedaCityBuildRepository,
             buildListItemUiMapper = buildListItemUiMapper
 
@@ -136,13 +136,6 @@ class BuildsScreenViewModel(
     fun updateHasSkillOrder(hasSkillOrderSelected: Boolean) {
         _uiState.update {
             it.copy(hasSkillOrderSelected = hasSkillOrderSelected)
-        }
-        buildsPagingSource.invalidate()
-    }
-
-    fun updateHasModules(hasModulesSelected: Boolean) {
-        _uiState.update {
-            it.copy(hasModulesSelected = hasModulesSelected)
         }
         buildsPagingSource.invalidate()
     }

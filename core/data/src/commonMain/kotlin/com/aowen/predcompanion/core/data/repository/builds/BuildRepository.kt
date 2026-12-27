@@ -12,7 +12,6 @@ interface BuildRepository {
         heroId: String? = null,
         skillOrder: Int? = null,
         currentVersion: Int? = null,
-        modules: Int? = null,
         page: Int? = 1,
         limit: Int? = null,
 

@@ -91,7 +91,6 @@ fun BuildsScreenRoute(
         onClearHeroFilter = viewModel::clearSelectedHero,
         onSelectSortFilter = viewModel::updateSelectedSortOrder,
         onCheckHasSkillOrder = viewModel::updateHasSkillOrder,
-        onCheckHasModules = viewModel::updateHasModules,
         onCheckHasCurrentVersion = viewModel::updateHasCurrentVersion,
         navigateToBuildDetails = navigateToBuildDetails,
         navigateToSearch = navigateToSearch,
@@ -109,7 +108,6 @@ fun BuildsScreen(
     onClearHeroFilter: () -> Unit,
     onSelectSortFilter: (String) -> Unit,
     onCheckHasSkillOrder: (Boolean) -> Unit,
-    onCheckHasModules: (Boolean) -> Unit,
     onCheckHasCurrentVersion: (Boolean) -> Unit,
     navigateToSearch: () -> Unit,
     navigateToBuildDetails: (String) -> Unit,
@@ -202,11 +200,6 @@ fun BuildsScreen(
                             label = "Has skill order",
                             isChecked = uiState.hasSkillOrderSelected,
                             onCheckedChange = onCheckHasSkillOrder
-                        )
-                        FilterSwitchWithLabel(
-                            label = "Has modules",
-                            isChecked = uiState.hasModulesSelected,
-                            onCheckedChange = onCheckHasModules
                         )
                         FilterSwitchWithLabel(
                             label = "Has current version",

@@ -63,6 +63,16 @@ class HeroDetailsViewModelTest {
     )
 
     @Test
+    fun `popular builds are not limited to the current version`() = runTest {
+        fakeHeroRepository.emitHeroes(listOf(testHero))
+
+        createViewModel("hero1").uiState.test {
+            awaitItem()
+            assertNull(fakeBuildRepository.requestedCurrentVersion)
+        }
+    }
+
+    @Test
     fun `successful load populates statistics and builds`() = runTest {
         fakeHeroRepository.heroStatisticsByIdToReturn = Resource.Success(testStatistics)
         fakeBuildRepository.buildsToReturn = Resource.Success(listOf(testBuild))

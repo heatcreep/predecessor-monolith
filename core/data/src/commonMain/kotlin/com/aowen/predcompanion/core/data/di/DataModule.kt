@@ -41,7 +41,7 @@ val dataModule = module {
     singleOf(::OmedaCityPlayerRepository) bind PlayerRepository::class
     singleOf(::OmedaCityMatchRepository) bind MatchRepository::class
     singleOf(::MatchHistoryRepositoryImpl) bind MatchHistoryRepository::class
-    singleOf(::OmedaCityBuildRepository) bind BuildRepository::class
+    single { OmedaCityBuildRepository(get()) } bind BuildRepository::class
     singleOf(::PredGGEternalRepository) bind EternalRepository::class
     singleOf(::OmedaCityItemRepository) bind ItemRepository::class
 }

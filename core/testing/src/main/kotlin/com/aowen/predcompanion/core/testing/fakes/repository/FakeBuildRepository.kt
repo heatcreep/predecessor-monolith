@@ -9,6 +9,9 @@ class FakeBuildRepository : BuildRepository {
     var buildsToReturn: Resource<List<HeroBuild>> = Resource.Success(emptyList())
     var buildByIdToReturn: Resource<HeroBuild> = Resource.GenericError("Not configured")
 
+    var requestedRole: String? = null
+    var requestedCurrentVersion: Int? = null
+
     override suspend fun fetchAllBuilds(
         name: String?,
         role: String?,
@@ -16,10 +19,13 @@ class FakeBuildRepository : BuildRepository {
         heroId: String?,
         skillOrder: Int?,
         currentVersion: Int?,
-        modules: Int?,
         page: Int?,
         limit: Int?,
-    ): Resource<List<HeroBuild>> = buildsToReturn
+    ): Resource<List<HeroBuild>> {
+        requestedRole = role
+        requestedCurrentVersion = currentVersion
+        return buildsToReturn
+    }
 
     override suspend fun fetchBuildById(buildId: String): Resource<HeroBuild> = buildByIdToReturn
 }

@@ -1,5 +1,6 @@
 package com.aowen.predcompanion.feature.builds
 
+import androidx.paging.PagingSource
 import app.cash.turbine.test
 import com.aowen.predcompanion.core.model.data.HeroDetails
 import com.aowen.predcompanion.core.model.data.HeroRole
@@ -32,6 +33,24 @@ class BuildsScreenViewModelTest {
     )
 
     @Test
+    fun `a chosen filter is used even before the screen observes the state`() = runTest {
+        val viewModel = createViewModel()
+        viewModel.buildsPager.test {
+            awaitItem()
+            viewModel.updateSelectedRole(HeroRole.Jungle)
+            cancelAndIgnoreRemainingEvents()
+        }
+
+        viewModel.buildsPager.test {
+            awaitItem()
+            cancelAndIgnoreRemainingEvents()
+        }
+        viewModel.buildsPagingSource.load(PagingSource.LoadParams.Refresh(null, 10, false))
+
+        assertEquals("jungle", fakeBuildRepository.requestedRole)
+    }
+
+    @Test
     fun `initial state has default values`() = runTest {
         val viewModel = createViewModel()
 
@@ -42,7 +61,6 @@ class BuildsScreenViewModelTest {
             assertNull(state.selectedRoleFilter)
             assertEquals("Popular", state.selectedSortOrder)
             assertFalse(state.hasSkillOrderSelected)
-            assertFalse(state.hasModulesSelected)
             assertTrue(state.hasCurrentVersionSelected)
             assertNull(state.error)
         }
@@ -211,25 +229,6 @@ class BuildsScreenViewModelTest {
 
             val state = awaitItem()
             assertTrue(state.hasSkillOrderSelected)
-        }
-    }
-
-    @Test
-    fun `updateHasModules toggles modules`() = runTest {
-        val viewModel = createViewModel()
-        viewModel.buildsPager.test {
-            awaitItem()
-            cancelAndIgnoreRemainingEvents()
-        }
-
-        viewModel.uiState.test {
-            val initial = awaitItem()
-            assertFalse(initial.hasModulesSelected)
-
-            viewModel.updateHasModules(true)
-
-            val state = awaitItem()
-            assertTrue(state.hasModulesSelected)
         }
     }
 

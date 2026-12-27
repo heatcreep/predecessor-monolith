@@ -3,6 +3,7 @@ package com.aowen.predcompanion.core.data.repository.user
 import com.aowen.predcompanion.core.data.repository.auth.AuthRepository
 import com.aowen.predcompanion.core.database.dao.CurrentUserDao
 import com.aowen.predcompanion.core.database.model.CurrentUserEntity
+import com.aowen.predcompanion.core.network.BuildsRequest
 import com.aowen.predcompanion.core.network.PredGGNetworkDataSource
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
@@ -41,7 +42,8 @@ class UserRepositoryTest {
         override suspend fun searchPlayers(search: String) = error("offline")
         override suspend fun getPlayer(playerId: String) = error("offline")
         override suspend fun getMatchById(matchId: String) = error("offline")
-        override suspend fun getBuilds(heroId: String?, searchKey: String?, limit: Int, offset: Int) = error("offline")
+        override suspend fun getBuilds(request: BuildsRequest) = error("unused")
+        override suspend fun getGameVersions() = error("unused")
         override suspend fun getBuildById(buildId: String) = error("offline")
     }
 

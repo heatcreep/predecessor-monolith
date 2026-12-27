@@ -1,5 +1,8 @@
 query VersionsQuery {
     versions {
         id
+        releaseDate
+        rollbackDate
+        patchType
     }
 }
