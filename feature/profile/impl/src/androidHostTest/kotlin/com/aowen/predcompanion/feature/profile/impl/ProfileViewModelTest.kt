@@ -1,6 +1,7 @@
 package com.aowen.predcompanion.feature.profile.impl
 
 import app.cash.turbine.test
+import com.aowen.predcompanion.AppVersion
 import com.aowen.predcompanion.core.data.repository.matches.MatchHistoryRepository
 import com.aowen.predcompanion.core.data.repository.user.UserState
 import com.aowen.predcompanion.core.datastore.Theme
@@ -39,6 +40,7 @@ class ProfileViewModelTest {
         userRepository = fakeUserRepository,
         matchHistoryRepository = fakeMatchHistoryRepository,
         matchListItemUiMapper = mockMatchListItemUiMapper,
+        appVersion = AppVersion("3.2.1"),
     )
 
     private val testPlayer = Player(
@@ -59,6 +61,13 @@ class ProfileViewModelTest {
     )
 
     // region uiState
+
+    @Test
+    fun `uiState carries the app version`() = runTest {
+        createViewModel().uiState.test {
+            assertEquals("3.2.1", awaitItem().appVersion)
+        }
+    }
 
     @Test
     fun `initial uiState is loading`() = runTest {

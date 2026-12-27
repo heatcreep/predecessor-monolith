@@ -1,5 +1,7 @@
 package com.aowen.predcompanion.feature.profile.impl.navigation
 
+import predcompanion.feature.profile.impl.generated.resources.feature_profile_impl_page_title
+import predcompanion.feature.profile.impl.generated.resources.Res
 import org.koin.compose.viewmodel.koinViewModel
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
@@ -17,7 +19,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
+import org.jetbrains.compose.resources.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation3.runtime.EntryProviderScope
@@ -29,7 +31,6 @@ import com.aowen.predcompanion.feature.collections.api.navigation.navigateToItem
 import com.aowen.predcompanion.feature.profile.api.navigation.ProfileNavKey
 import com.aowen.predcompanion.feature.profile.impl.ProfileScreen
 import com.aowen.predcompanion.feature.profile.impl.ProfileViewModel
-import com.aowen.predcompanion.feature.profile.impl.R
 import com.aowen.predcompanion.feature.profile.impl.SettingsBottomSheet
 import com.aowen.predcompanion.feature.search.api.navigation.navigateToSearch
 import com.aowen.predcompanion.navigation.Navigator
@@ -53,7 +54,7 @@ fun EntryProviderScope<NavKey>.profileEntry(
             Scaffold(
                 topBar = {
                     MonolithTopAppBar(
-                        title = stringResource(R.string.feature_profile_impl_page_title),
+                        title = stringResource(Res.string.feature_profile_impl_page_title),
                         actions = {
                             IconButton(onClick = navigator::navigateToSearch) {
                                 Icon(
@@ -78,6 +79,7 @@ fun EntryProviderScope<NavKey>.profileEntry(
                         sheetState = sheetState,
                         console = uiState.console,
                         theme = uiState.theme,
+                        appVersion = uiState.appVersion,
                         handleSaveConsole = viewModel::saveConsole,
                         handleSaveTheme = viewModel::saveTheme,
                         handleSignOut = viewModel::handleLogout,

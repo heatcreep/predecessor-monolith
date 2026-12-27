@@ -1,5 +1,7 @@
 package com.aowen.predcompanion.shared
 
+import com.aowen.predcompanion.core.datastore.ThemePreferences
+import com.aowen.predcompanion.core.datastore.Theme
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -38,18 +40,20 @@ import org.jetbrains.compose.resources.stringResource
 
 /** The app requires sign-in, so nothing else is shown or requested without it. */
 @Composable
-fun PredCompanionApp(userRepository: UserRepository, authRepository: BrowserAuthRepository) {
+fun PredCompanionApp(
+    userRepository: UserRepository,
+    authRepository: BrowserAuthRepository,
+    themePreferences: ThemePreferences,
+) {
     val userState by userRepository.currentUserState.collectAsState(UserState.Loading)
     val scope = rememberCoroutineScope()
     var signInError by remember { mutableStateOf<String?>(null) }
+    val theme by themePreferences.theme.collectAsState(Theme.SYSTEM)
 
-    MonolithTheme {
+    MonolithTheme(localTheme = theme) {
         Surface(color = MaterialTheme.colorScheme.background, modifier = Modifier.fillMaxSize()) {
             when (val state = userState) {
-                is UserState.SignedIn -> SignedInApp(
-                    userName = state.currentUser.name,
-                    onSignOut = { scope.launch { userRepository.clearUser() } },
-                )
+                is UserState.SignedIn -> SignedInApp()
                 else -> Column(
                     modifier = Modifier.fillMaxSize().safeDrawingPadding(),
                     verticalArrangement = Arrangement.spacedBy(24.dp, Alignment.CenterVertically),

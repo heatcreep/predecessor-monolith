@@ -19,7 +19,9 @@ kotlin {
 
     sourceSets {
         commonMain.dependencies {
+            implementation(project(":core:common"))
             implementation(project(":core:data"))
+            implementation(project(":core:datastore"))
             implementation(project(":core:designsystem"))
             implementation(project(":core:navigation"))
             implementation(project(":core:resources"))
@@ -30,6 +32,8 @@ kotlin {
             implementation(projects.feature.collections.impl)
             implementation(projects.feature.home.api)
             implementation(projects.feature.home.impl)
+            implementation(projects.feature.profile.api)
+            implementation(projects.feature.profile.impl)
             implementation(projects.feature.search.api)
             implementation(projects.feature.search.impl)
             implementation(libs.jetbrains.lifecycle.viewModel.compose)

@@ -1,46 +1,44 @@
-
-import com.android.build.api.variant.BuildConfigField
-import java.io.StringReader
-import java.util.Properties
-
 plugins {
-    alias(libs.plugins.predcompanion.android.feature.impl)
+    alias(libs.plugins.predcompanion.kmp.library)
+    alias(libs.plugins.compose.multiplatform)
+    alias(libs.plugins.compose)
 }
 
-android {
-    namespace = "com.aowen.predcompanion.feature.profile.impl"
-    buildFeatures {
-        buildConfig = true
+kotlin {
+    android {
+        namespace = "com.aowen.predcompanion.feature.profile.impl"
+        androidResources.enable = true
     }
-}
 
-dependencies {
-    implementation(projects.core.data)
-    implementation(projects.core.designsystem)
-    implementation(projects.core.resources)
-    implementation(projects.feature.home.api)
-    implementation(projects.feature.collections.api)
-    implementation(projects.feature.auth.api)
-    implementation(projects.feature.search.api)
-    implementation(projects.feature.profile.api)
+    sourceSets {
+        commonMain.dependencies {
+            implementation(projects.core.common)
+            implementation(projects.core.data)
+            implementation(projects.core.datastore)
+            implementation(projects.core.designsystem)
+            implementation(projects.core.model)
+            implementation(projects.core.navigation)
+            implementation(projects.core.resources)
+            implementation(projects.core.ui)
+            implementation(projects.feature.collections.api)
+            implementation(projects.feature.home.api)
+            api(projects.feature.profile.api)
+            implementation(projects.feature.search.api)
 
-    implementation(libs.androidx.paging.compose)
-
-    testImplementation(projects.core.testing)
-}
-
-val versionName = providers.fileContents(
-    isolated.rootProject.projectDirectory.file("local.properties")
-).asText.map { text ->
-    val properties = Properties()
-    properties.load(StringReader(text))
-    properties["VERSION_NAME"]
-}.orElse("http://example.com")
-
-androidComponents {
-    onVariants {
-        it.buildConfigFields!!.put("VERSION_NAME", versionName.map { value ->
-            BuildConfigField(type = "String", value = "\"$value\"", comment = null)
-        })
+            implementation(libs.androidx.paging.compose)
+            implementation(libs.coil.compose)
+            implementation(libs.compose.multiplatform.resources)
+            implementation(libs.compose.multiplatform.ui.tooling.preview)
+            implementation(libs.jetbrains.lifecycle.runtimeCompose)
+            implementation(libs.jetbrains.lifecycle.viewModel.compose)
+            api(libs.koin.core)
+            implementation(libs.koin.compose.viewmodel)
+        }
+        getByName("androidHostTest").dependencies {
+            implementation(projects.core.testing)
+            implementation(libs.junit4)
+            implementation(libs.mockk)
+            implementation(libs.turbine)
+        }
     }
 }

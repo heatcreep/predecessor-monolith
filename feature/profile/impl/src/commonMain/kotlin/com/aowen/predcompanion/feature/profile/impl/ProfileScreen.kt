@@ -1,5 +1,6 @@
 package com.aowen.predcompanion.feature.profile.impl
 
+import androidx.compose.ui.tooling.preview.AndroidUiModes
 import org.jetbrains.compose.resources.stringResource
 import com.aowen.predcompanion.core.resources.Res
 import com.aowen.predcompanion.core.resources.core_resources_player_profile_claim_instructions_claim_player
@@ -8,7 +9,6 @@ import com.aowen.predcompanion.core.resources.core_resources_player_profile_clai
 import com.aowen.predcompanion.core.resources.core_resources_player_profile_claim_instructions_visit_predgg
 import com.aowen.predcompanion.core.resources.core_resources_player_profile_claim_player
 import com.aowen.predcompanion.core.resources.core_resources_privacy_policy
-import android.content.res.Configuration
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -70,6 +70,7 @@ fun SettingsBottomSheet(
     modifier: Modifier = Modifier,
     console: Console,
     theme: ThemeDataStore,
+    appVersion: String,
     sheetState: SheetState,
     handleSaveConsole: (Console) -> Unit,
     handleSaveTheme: (ThemeDataStore) -> Unit,
@@ -130,7 +131,7 @@ fun SettingsBottomSheet(
                 handleSaveTheme = handleSaveTheme
             )
             Text(
-                text = "App Version: ${BuildConfig.VERSION_NAME}",
+                text = "App Version: $appVersion",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.secondary,
             )
@@ -307,7 +308,7 @@ fun BulletItem(content: AnnotatedString.Builder.() -> Unit) {
 
 @Preview(
     showBackground = true,
-    uiMode = Configuration.UI_MODE_NIGHT_YES
+    uiMode = AndroidUiModes.UI_MODE_NIGHT_YES
 )
 @Composable
 fun ProfileCardPreview() {

@@ -1,5 +1,6 @@
 package com.aowen.predcompanion.feature.profile.impl
 
+import com.aowen.predcompanion.AppVersion
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.paging.PagingData
@@ -48,6 +49,7 @@ data class ProfileScreenState(
     val console: Console = Console.PC,
     val theme: Theme = Theme.SYSTEM,
     val user: UserUiState = UserUiState.Loading,
+    val appVersion: String = "",
 )
 
 sealed interface UserUiState {
@@ -69,8 +71,8 @@ class ProfileViewModel(
     private val userRepository: UserRepository,
     private val matchHistoryRepository: MatchHistoryRepository,
     private val matchListItemUiMapper: MatchListItemUiMapper,
-
-    ) : ViewModel() {
+    private val appVersion: AppVersion,
+) : ViewModel() {
 
     private val _isRefreshing = MutableStateFlow(false)
 
@@ -98,12 +100,13 @@ class ProfileViewModel(
                 isRefreshing = isRefreshing,
                 console = console,
                 theme = theme,
-                user = user
+                user = user,
+                appVersion = appVersion.name
             )
         }.stateIn(
             viewModelScope,
             SharingStarted.WhileSubscribed(5_000),
-            ProfileScreenState()
+            ProfileScreenState(appVersion = appVersion.name)
         )
 
     val matchHistory: Flow<PagingData<MatchListItemUiModel>> =
@@ -150,7 +153,7 @@ class ProfileViewModel(
     fun refresh() {
         viewModelScope.launch {
             _isRefreshing.value = true
-            refreshTrigger.value = System.currentTimeMillis()
+            refreshTrigger.value += 1
             _isRefreshing.value = false
         }
     }

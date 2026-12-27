@@ -16,6 +16,8 @@ import com.aowen.predcompanion.feature.home.api.navigation.HomeNavKey
 import com.aowen.predcompanion.feature.home.impl.HomeScreenViewModel
 import com.aowen.predcompanion.feature.home.impl.matches.matchdetails.MatchDetailsViewModel
 import com.aowen.predcompanion.feature.home.impl.playerdetails.PlayerDetailsViewModel
+import com.aowen.predcompanion.feature.profile.api.navigation.ProfileNavKey
+import com.aowen.predcompanion.feature.profile.impl.ProfileViewModel
 import com.aowen.predcompanion.feature.search.api.navigation.SearchNavKey
 import com.aowen.predcompanion.feature.search.impl.SearchScreenViewModel
 import kotlinx.coroutines.Dispatchers
@@ -45,7 +47,7 @@ class IosAppGraphTest {
 
     @Test
     fun `every view model on iOS can be created`() {
-        val koin = koinApplication { modules(sharedModule) }.koin
+        val koin = koinApplication { modules(sharedModule, iosAppModule) }.koin
 
         assertNotNull(koin.get<AppDataViewModel>())
         assertNotNull(koin.get<HomeScreenViewModel>())
@@ -53,6 +55,7 @@ class IosAppGraphTest {
         assertNotNull(koin.get<PlayerDetailsViewModel> { parametersOf("1") })
         assertNotNull(koin.get<CollectionsScreenViewModel>())
         assertNotNull(koin.get<SearchScreenViewModel>())
+        assertNotNull(koin.get<ProfileViewModel>())
         assertNotNull(koin.get<BuildsScreenViewModel>())
         assertNotNull(koin.get<BuildDetailsScreenViewModel> { parametersOf("1") })
         assertNotNull(koin.get<HeroDetailsViewModel> { parametersOf("1") })
@@ -65,7 +68,7 @@ class IosAppGraphTest {
         val json = Json { serializersModule = sharedNavKeys }
         val serializer = PolymorphicSerializer(NavKey::class)
 
-        listOf(HomeNavKey, HeroWinPickRateNavKey("win"), CollectionsNavKey, BuildsListNavKey, BuildDetailsNavKey("1"), HeroDetailsNavKey("1"), SearchNavKey, AccountNavKey)
+        listOf(HomeNavKey, HeroWinPickRateNavKey("win"), CollectionsNavKey, BuildsListNavKey, BuildDetailsNavKey("1"), HeroDetailsNavKey("1"), SearchNavKey, ProfileNavKey)
             .forEach { key ->
                 assertEquals(key, json.decodeFromString(serializer, json.encodeToString(serializer, key)))
             }

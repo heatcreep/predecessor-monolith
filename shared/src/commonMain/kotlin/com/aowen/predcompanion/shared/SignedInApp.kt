@@ -1,5 +1,7 @@
 package com.aowen.predcompanion.shared
 
+import com.aowen.predcompanion.feature.profile.impl.navigation.profileEntry
+import com.aowen.predcompanion.feature.profile.api.navigation.ProfileNavKey
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -50,7 +52,7 @@ import org.koin.compose.viewmodel.koinViewModel
 
 /** The signed-in app: loads the game data, then shows the screens. */
 @Composable
-internal fun SignedInApp(userName: String, onSignOut: () -> Unit) {
+internal fun SignedInApp() {
     val appData = koinViewModel<AppDataViewModel>()
     val appDataState by appData.appDataState.collectAsState()
 
@@ -68,19 +70,19 @@ internal fun SignedInApp(userName: String, onSignOut: () -> Unit) {
             LocalMarkupStyles provides rememberMarkupStyles(),
             LocalMarkupImageAltText provides rememberMarkupImageAltText(),
         ) {
-            Screens(userName, onSignOut)
+            Screens()
         }
     }
 }
 
 @Composable
-private fun Screens(userName: String, onSignOut: () -> Unit) {
+private fun Screens() {
     val tabs = remember {
         listOf(
             Triple(HomeNavKey, Icons.Filled.Home, "Home"),
             Triple(CollectionsNavKey, Icons.Filled.Star, "Collections"),
             Triple(BuildsListNavKey, Icons.AutoMirrored.Filled.MenuBook, "Builds"),
-            Triple(AccountNavKey, Icons.Filled.Person, "Account"),
+            Triple(ProfileNavKey, Icons.Filled.Person, "Profile"),
         )
     }
     val navigationState = rememberNavigationState(
@@ -97,7 +99,7 @@ private fun Screens(userName: String, onSignOut: () -> Unit) {
         collectionsEntry(navigator)
         buildsEntry(navigator)
         searchEntry(navigator)
-        entry<AccountNavKey> { Account(userName, onSignOut) }
+        profileEntry(navigator)
     }
 
     Scaffold(
@@ -126,29 +128,19 @@ private fun Screens(userName: String, onSignOut: () -> Unit) {
 }
 
 @Composable
-private fun Account(userName: String, onSignOut: () -> Unit) {
-    Placeholder(text = "Signed in as $userName", action = "Sign out", onAction = onSignOut)
-}
-
-@Composable
 private fun NotOnIosYet(onBack: () -> Unit) {
-    Placeholder(text = "This screen isn't on iOS yet", action = "Go back", onAction = onBack)
-}
-
-@Composable
-private fun Placeholder(text: String, action: String, onAction: () -> Unit) {
     Column(
         modifier = Modifier.fillMaxSize(),
         verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Text(
-            text = text,
+            text = "This screen isn't on iOS yet",
             style = MaterialTheme.typography.titleSmall,
             color = MaterialTheme.colorScheme.secondary,
         )
-        TextButton(onClick = onAction) {
-            Text(action, color = MaterialTheme.colorScheme.secondary)
+        TextButton(onClick = onBack) {
+            Text("Go back", color = MaterialTheme.colorScheme.secondary)
         }
     }
 }
