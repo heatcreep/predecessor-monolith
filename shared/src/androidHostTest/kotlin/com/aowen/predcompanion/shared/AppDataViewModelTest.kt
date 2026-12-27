@@ -2,7 +2,8 @@ package com.aowen.predcompanion.shared
 
 import com.aowen.predcompanion.core.data.repository.eternals.EternalRepository
 import com.aowen.predcompanion.core.data.repository.heroes.HeroRepository
-import com.aowen.predcompanion.core.data.repository.items.ItemRepository
+import com.aowen.predcompanion.core.model.data.ItemDetails
+import com.aowen.predcompanion.core.testing.fakes.repository.FakeItemRepository
 import com.aowen.predcompanion.core.testing.util.MainDispatcherRule
 import io.mockk.coEvery
 import io.mockk.coVerify
@@ -18,12 +19,13 @@ class AppDataViewModelTest {
     @get:Rule
     val mainDispatcherRule = MainDispatcherRule()
 
-    private val items = mockk<ItemRepository>(relaxUnitFun = true)
+    // Mocking ItemRepository is ambiguous: allItems and getAllItems() share a JVM name
+    private val items = FakeItemRepository()
     private val heroes = mockk<HeroRepository>(relaxUnitFun = true)
     private val eternals = mockk<EternalRepository>(relaxUnitFun = true)
 
     private fun load(itemCount: Int = 1, heroCount: Int = 1, eternalCount: Int = 1): AppDataState {
-        every { items.allItems } returns MutableStateFlow((1..itemCount).associate { "$it" to mockk() })
+        items.itemsToReturn = (1..itemCount).map { ItemDetails(id = "$it") }
         every { heroes.allHeroes } returns MutableStateFlow((1..heroCount).associate { "$it" to mockk() })
         every { eternals.allEternals } returns MutableStateFlow((1..eternalCount).associate { "$it" to mockk() })
         coEvery { eternals.fetchAllEternals() } returns emptyList()
@@ -33,7 +35,8 @@ class AppDataViewModelTest {
     @Test
     fun `is ready once everything has loaded`() {
         assertEquals(AppDataState.Ready, load())
-        coVerify { items.fetchAllItems(); heroes.fetchAllHeroes(); eternals.fetchAllEternals() }
+        assertEquals(1, items.getAllItems().size)
+        coVerify { heroes.fetchAllHeroes(); eternals.fetchAllEternals() }
     }
 
     @Test

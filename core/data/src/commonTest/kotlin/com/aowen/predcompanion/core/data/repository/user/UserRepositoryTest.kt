@@ -41,7 +41,7 @@ class UserRepositoryTest {
         override suspend fun searchPlayers(search: String) = error("offline")
         override suspend fun getPlayer(playerId: String) = error("offline")
         override suspend fun getMatchById(matchId: String) = error("offline")
-        override suspend fun getBuilds(heroId: String?, limit: Int, offset: Int) = error("offline")
+        override suspend fun getBuilds(heroId: String?, searchKey: String?, limit: Int, offset: Int) = error("offline")
         override suspend fun getBuildById(buildId: String) = error("offline")
     }
 

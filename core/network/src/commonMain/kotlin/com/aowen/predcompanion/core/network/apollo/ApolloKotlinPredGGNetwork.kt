@@ -38,10 +38,11 @@ class ApolloKotlinPredGGNetwork(
         apolloClient.query(MatchByIdQuery(MatchKey(id = Optional.present(matchId)))).execute()
 
     // BUILDS
-    override suspend fun getBuilds(heroId: String?, limit: Int, offset: Int): ApolloResponse<BuildsQuery.Data> =
+    override suspend fun getBuilds(heroId: String?, searchKey: String?, limit: Int, offset: Int): ApolloResponse<BuildsQuery.Data> =
         apolloClient.query(
             BuildsQuery(
                 heroId = Optional.present(heroId),
+                searchKey = Optional.presentIfNotNull(searchKey),
                 limit = Optional.present(limit),
                 offset = Optional.present(offset)
             )

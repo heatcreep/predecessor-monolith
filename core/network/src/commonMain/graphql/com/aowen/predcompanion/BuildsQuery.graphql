@@ -1,6 +1,6 @@
-query BuildsQuery($heroId: ID, $limit: Int, $offset: Int) {
+query BuildsQuery($heroId: ID, $searchKey: String, $limit: Int, $offset: Int) {
     guidesPaginated(
-        filter: { hero: $heroId }
+        filter: { hero: $heroId, searchKey: $searchKey }
         order: {
             field: SCORE,
             order: DESC

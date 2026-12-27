@@ -28,6 +28,7 @@ class OmedaCityBuildRepository(
             apiCall = {
                 predGGNetwork.getBuilds(
                     heroId = heroId,
+                    searchKey = name?.takeIf { it.isNotBlank() },
                     limit = limit ?: pageSize,
                     offset = ((page ?: 1) - 1) * (limit ?: pageSize)
                 )
