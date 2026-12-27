@@ -1,5 +1,6 @@
 package com.aowen.predcompanion.feature.search.impl
 
+import com.aowen.predcompanion.core.ui.resources.stringRes
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -160,7 +161,7 @@ fun MatchSearchSection(
                                             color = MaterialTheme.colorScheme.primary
                                         )
                                         Text(
-                                            text = stringResource(foundMatch.gameMode),
+                                            text = stringResource(foundMatch.matchType.stringRes),
                                             modifier = Modifier
                                                 .background(
                                                     BadgeBlueGreen,

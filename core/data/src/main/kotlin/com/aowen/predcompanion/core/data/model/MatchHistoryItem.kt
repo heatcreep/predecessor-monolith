@@ -1,14 +1,15 @@
 package com.aowen.predcompanion.core.data.model
 
 import com.aowen.predcompanion.core.data.helpers.ImageHelpers
+import com.aowen.predcompanion.core.model.data.HeroRole
 import com.aowen.predcompanion.core.model.data.InventoryItem
 import com.aowen.predcompanion.core.model.data.MatchHistoryItem
+import com.aowen.predcompanion.core.model.data.MatchType
 import com.aowen.predcompanion.core.network.apollo.fragment.MatchResultsFragment
 import com.aowen.predcompanion.core.network.apollo.type.GameMode
 import com.aowen.predcompanion.core.network.apollo.type.PerkSlot
 import com.aowen.predcompanion.core.network.apollo.type.Role
 import com.aowen.predcompanion.core.network.apollo.type.SlotType
-import com.aowen.predcompanion.core.resources.R
 import kotlin.math.roundToLong
 import kotlin.time.Clock
 import kotlin.time.Instant
@@ -57,7 +58,7 @@ fun MatchResultsFragment.Result.asMatchHistoryItem(): MatchHistoryItem {
         matchId = this.match.id,
         playerId = this.player.id,
         isWinner = isWinner,
-        gameModeStringRes = getGameModeStringRes(this.match.gameMode),
+        matchType = this.match.gameMode.asMatchType(),
         isRanked = isRanked,
         vpChange = if (newPoints != null && points != null) {
             (newPoints - points).roundToLong()
@@ -73,7 +74,7 @@ fun MatchResultsFragment.Result.asMatchHistoryItem(): MatchHistoryItem {
         heroImageSrc = this.heroData?.icon?.let { ImageHelpers.buildAssetsUrl(it) } ?: "",
         heroName = this.heroData?.displayName ?: "",
         heroId = this.heroData?.hero?.id ?: "",
-        heroRoleDrawableId = getHeroRoleDrawableId(this.role),
+        heroRole = this.role.asHeroRole(),
         kills = this.kills,
         deaths = this.deaths,
         assists = this.assists,
@@ -81,25 +82,21 @@ fun MatchResultsFragment.Result.asMatchHistoryItem(): MatchHistoryItem {
     )
 }
 
-fun getGameModeStringRes(gameMode: GameMode): Int {
-    return when (gameMode) {
-        GameMode.RANKED -> R.string.core_resources_match_type_ranked
-        GameMode.ARAM -> R.string.core_resources_match_type_aram
-        GameMode.DAYBREAK -> R.string.core_resources_match_type_daybreak
-        GameMode.PRACTICE -> R.string.core_resources_match_type_practice
-        else -> R.string.core_resources_match_type_unranked
-    }
+fun GameMode.asMatchType(): MatchType = when (this) {
+    GameMode.RANKED -> MatchType.RANKED
+    GameMode.ARAM -> MatchType.ARAM
+    GameMode.DAYBREAK -> MatchType.DAYBREAK
+    GameMode.PRACTICE -> MatchType.PRACTICE
+    else -> MatchType.UNRANKED
 }
 
-private fun getHeroRoleDrawableId(role: Role?): Int? {
-    return when (role) {
-        Role.CARRY -> R.drawable.carry
-        Role.OFFLANE -> R.drawable.offlane
-        Role.MIDLANE -> R.drawable.midlane
-        Role.SUPPORT -> R.drawable.support
-        Role.JUNGLE -> R.drawable.jungle
-        else -> null
-    }
+private fun Role?.asHeroRole(): HeroRole? = when (this) {
+    Role.CARRY -> HeroRole.Carry
+    Role.OFFLANE -> HeroRole.Offlane
+    Role.MIDLANE -> HeroRole.Midlane
+    Role.SUPPORT -> HeroRole.Support
+    Role.JUNGLE -> HeroRole.Jungle
+    else -> null
 }
 
 private fun MatchResultsFragment.Result.getKda(): String {

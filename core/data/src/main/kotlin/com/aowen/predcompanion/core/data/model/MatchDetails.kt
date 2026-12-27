@@ -104,7 +104,7 @@ private fun List<MatchPlayerFragment.PerkDatum?>?.toPerk(slot: PerkSlot): Perk? 
 fun MatchByIdQuery.Match.asMatchDetails(): MatchDetails =
     MatchDetails(
         matchId = id,
-        gameMode = getGameModeStringRes(gameMode),
+        matchType = gameMode.asMatchType(),
         startTime = startTime.format(DateTimeComponents.Format {
             year()
             char('-')

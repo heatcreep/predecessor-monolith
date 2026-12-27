@@ -1,5 +1,7 @@
 package com.aowen.predcompanion.core.ui.model.mapper
 
+import com.aowen.predcompanion.core.model.data.MatchType
+import com.aowen.predcompanion.core.ui.resources.stringRes
 import com.aowen.predcompanion.core.ui.resources.drawableId
 import android.content.Context
 import com.aowen.predcompanion.core.data.model.getKda
@@ -12,7 +14,6 @@ import com.aowen.predcompanion.core.ui.model.MatchListItemUiModel
 import com.aowen.predcompanion.core.ui.model.VpChangeUiModel
 import com.aowen.predcompanion.ui.utils.handleTimeSinceMatch
 import java.util.Locale
-import com.aowen.predcompanion.core.resources.R as coreResources
 
 class MatchListItemUiMapper(
     private val context: Context,
@@ -34,7 +35,7 @@ class MatchListItemUiMapper(
             playerId = playerHero.playerId,
             isWinner = isWinner,
             gameModeStringRes = null,
-            isRanked = match.gameMode == coreResources.string.core_resources_match_type_ranked,
+            isRanked = match.matchType == MatchType.RANKED,
             vpChange = playerHero.vpChange?.let {
                 VpChangeUiModel(
                     text = context.getString(R.string.core_ui_vp_change, it),
@@ -67,7 +68,7 @@ class MatchListItemUiMapper(
             matchId = matchHistoryItem.matchId,
             playerId = matchHistoryItem.playerId,
             isWinner = matchHistoryItem.isWinner,
-            gameModeStringRes = matchHistoryItem.gameModeStringRes,
+            gameModeStringRes = matchHistoryItem.matchType.stringRes,
             isRanked = matchHistoryItem.isRanked,
             vpChange = matchHistoryItem.vpChange?.let {
                 VpChangeUiModel(
@@ -101,7 +102,7 @@ class MatchListItemUiMapper(
                     )
                 }
             },
-            heroRoleDrawableId = matchHistoryItem.heroRoleDrawableId,
+            heroRoleDrawableId = matchHistoryItem.heroRole?.drawableId,
             kills = matchHistoryItem.kills.toString(),
             deaths = matchHistoryItem.deaths.toString(),
             assists = matchHistoryItem.assists.toString(),

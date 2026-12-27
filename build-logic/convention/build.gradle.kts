@@ -66,6 +66,10 @@ gradlePlugin {
             id = libs.plugins.predcompanion.android.room.get().pluginId
             implementationClass = "AndroidRoomConventionPlugin"
         }
+        register("kmpLibrary") {
+            id = libs.plugins.predcompanion.kmp.library.get().pluginId
+            implementationClass = "KmpLibraryConventionPlugin"
+        }
         register("jvmLibrary") {
             id = libs.plugins.predcompanion.jvm.library.get().pluginId
             implementationClass = "JvmLibraryConventionPlugin"

@@ -118,6 +118,8 @@ ksp-gradlePlugin = { group = "com.google.devtools.ksp", name = "com.google.devto
 room-gradlePlugin = { group = "androidx.room", name = "room-gradle-plugin", version.ref = "room" }
 
 [plugins]
+kotlin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlinBom" }
+android-kotlin-multiplatform-library = { id = "com.android.kotlin.multiplatform.library", version.ref = "androidGradlePlugin" }
 apollo-graphql = { id = "com.apollographql.apollo", version.ref = "apollo" }
 android-application = { id = "com.android.application", version.ref = "androidGradlePlugin" }
 android-library = { id = "com.android.library", version.ref = "androidGradlePlugin" }
@@ -141,6 +143,7 @@ predcompanion-android-library = { id = "predcompanion.android.library" }
 predcompanion-android-library-compose = { id = "predcompanion.android.library.compose" }
 predcompanion-android-room = { id = "predcompanion.android.room" }
 predcompanion-jvm-library = { id = "predcompanion.jvm.library" }
+predcompanion-kmp-library = { id = "predcompanion.kmp.library" }
 predcompanion-koin = { id = "predcompanion.koin" }
 predcompanion-root = { id = "predcompanion.root" }
 

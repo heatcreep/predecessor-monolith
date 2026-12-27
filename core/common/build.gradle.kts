@@ -1,11 +1,9 @@
 plugins {
-    alias(libs.plugins.predcompanion.android.library)
+    alias(libs.plugins.predcompanion.kmp.library)
 }
 
-android {
-    namespace = "com.aowen.predcompanion.core.common"
-}
-
-dependencies {
-    implementation(libs.kotlinx.serialization.json)
+kotlin {
+    android {
+        namespace = "com.aowen.predcompanion.core.common"
+    }
 }
