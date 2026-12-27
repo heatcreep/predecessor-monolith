@@ -7,6 +7,7 @@ import com.aowen.predcompanion.core.model.data.HeroClass
 import com.aowen.predcompanion.core.model.data.HeroDetails
 import com.aowen.predcompanion.core.model.data.HeroRole
 import com.aowen.predcompanion.core.model.data.ItemDetails
+import com.aowen.predcompanion.core.model.data.ItemStat
 import com.aowen.predcompanion.core.model.data.Rarity
 import com.aowen.predcompanion.core.testing.fakes.repository.FakeEternalRepository
 import com.aowen.predcompanion.core.testing.fakes.repository.FakeHeroRepository
@@ -370,15 +371,15 @@ class CollectionsScreenViewModelTest {
                         id = "1",
                         displayName = "Power Blade",
                         stats = listOf(
-                            ItemDetails.StatDetails(iconId = 0, name = "Physical Power", value = "10"),
-                            ItemDetails.StatDetails(iconId = 0, name = "Attack Speed", value = "5"),
+                            ItemDetails.StatDetails(stat = ItemStat.PHYSICAL_POWER, name = "Physical Power", value = "10"),
+                            ItemDetails.StatDetails(stat = ItemStat.ATTACK_SPEED, name = "Attack Speed", value = "5"),
                         ),
                     ),
                     itemDetails(
                         id = "2",
                         displayName = "Magic Wand",
                         stats = listOf(
-                            ItemDetails.StatDetails(iconId = 0, name = "Magical Power", value = "15"),
+                            ItemDetails.StatDetails(stat = ItemStat.MAGICAL_POWER, name = "Magical Power", value = "15"),
                         ),
                     ),
                 )
@@ -406,7 +407,7 @@ class CollectionsScreenViewModelTest {
                         id = "1",
                         displayName = "Power Blade",
                         stats = listOf(
-                            ItemDetails.StatDetails(iconId = 0, name = "Physical Power", value = "10"),
+                            ItemDetails.StatDetails(stat = ItemStat.PHYSICAL_POWER, name = "Physical Power", value = "10"),
                         ),
                     ),
                     itemDetails(id = "2", displayName = "Magic Wand"),
@@ -441,7 +442,7 @@ class CollectionsScreenViewModelTest {
                         heroClass = HeroClass.MAGE,
                         rarity = Rarity.EPIC,
                         stats = listOf(
-                            ItemDetails.StatDetails(iconId = 0, name = "Magical Power", value = "20"),
+                            ItemDetails.StatDetails(stat = ItemStat.MAGICAL_POWER, name = "Magical Power", value = "20"),
                         ),
                     ),
                     itemDetails(
@@ -450,7 +451,7 @@ class CollectionsScreenViewModelTest {
                         heroClass = HeroClass.MAGE,
                         rarity = Rarity.COMMON,
                         stats = listOf(
-                            ItemDetails.StatDetails(iconId = 0, name = "Magical Power", value = "5"),
+                            ItemDetails.StatDetails(stat = ItemStat.MAGICAL_POWER, name = "Magical Power", value = "5"),
                         ),
                     ),
                     itemDetails(

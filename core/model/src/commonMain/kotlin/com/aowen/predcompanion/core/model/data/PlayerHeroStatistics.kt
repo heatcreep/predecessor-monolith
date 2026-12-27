@@ -1,7 +1,5 @@
 package com.aowen.predcompanion.core.model.data
 
-import kotlin.math.roundToLong
-
 data class PlayerHeroStatistics(
     val heroId: String,
     val heroName: String,
@@ -21,11 +19,4 @@ data class PlayerHeroStatistics(
 
     val averageAssists: Float = totalAssists.toFloat() / matchCount.toFloat()
     val averageAssistsAsString: String = averageAssists.toOneDecimalString()
-}
-
-// String.format is JVM-only
-internal fun Float.toOneDecimalString(): String {
-    if (!isFinite()) return toString()
-    val tenths = (this * 10.0).roundToLong()
-    return "${tenths / 10}.${tenths % 10}"
 }

@@ -22,8 +22,9 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.aowen.predcompanion.core.designsystem.MonolithTheme
 import com.aowen.predcompanion.core.model.data.ItemDetails
+import com.aowen.predcompanion.core.model.data.ItemStat
+import com.aowen.predcompanion.core.ui.resources.iconRes
 import com.aowen.predcompanion.ui.theme.GreenHighlight
-import com.aowen.predcompanion.core.resources.R as coreResources
 
 @Composable
 fun ItemStatRow(stat: ItemDetails.StatDetails) {
@@ -34,7 +35,7 @@ fun ItemStatRow(stat: ItemDetails.StatDetails) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
-            painter = painterResource(id = stat.iconId),
+            painter = painterResource(id = stat.stat.iconRes),
             modifier = Modifier
                 .size(40.dp)
                 .clip(CircleShape)
@@ -70,7 +71,7 @@ fun ItemStatRowPreview() {
                 stat = ItemDetails.StatDetails(
                     name = "Attack Speed",
                     value = "25%",
-                    iconId = coreResources.drawable.attack_speed
+                    stat = ItemStat.ATTACK_SPEED
                 )
             )
         }

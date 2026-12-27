@@ -1,35 +1,35 @@
 plugins {
-    alias(libs.plugins.predcompanion.android.library)
-    alias(libs.plugins.predcompanion.android.library.compose)
-    alias(libs.plugins.predcompanion.koin)
+    alias(libs.plugins.predcompanion.kmp.library)
     alias(libs.plugins.kotlin.serialization)
-}
-
-android {
-    namespace = "com.aowen.monolith.core.data"
 }
 
 kotlin {
     compilerOptions {
         freeCompilerArgs.add("-opt-in=kotlin.time.ExperimentalTime")
+        freeCompilerArgs.add("-Xexpect-actual-classes")
     }
-}
 
-dependencies {
-    api(projects.core.common)
-    api(projects.core.database)
-    api(projects.core.datastore)
-    api(projects.core.model)
-    api(projects.core.network)
-    api(projects.core.resources)
+    android {
+        namespace = "com.aowen.monolith.core.data"
+    }
 
-    implementation(libs.kotlinx.datetime)
-
-    implementation(libs.androidx.paging.runtime)
-    implementation(libs.androidx.paging.compose)
-
-    implementation("net.openid:appauth:0.11.1")
-
-
-    testImplementation(projects.core.testing)
+    sourceSets {
+        commonMain.dependencies {
+            api(project(":core:common"))
+            api(project(":core:database"))
+            api(project(":core:datastore"))
+            api(project(":core:model"))
+            api(project(":core:network"))
+            api(libs.androidx.paging.common)
+            implementation(libs.kotlinx.datetime)
+            implementation(libs.koin.core)
+        }
+        commonTest.dependencies {
+            implementation(libs.kotlinx.coroutines.test)
+        }
+        androidMain.dependencies {
+            implementation(libs.koin.android)
+            implementation("net.openid:appauth:0.11.1")
+        }
+    }
 }

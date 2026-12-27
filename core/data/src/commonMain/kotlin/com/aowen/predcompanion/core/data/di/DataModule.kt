@@ -1,0 +1,47 @@
+package com.aowen.predcompanion.core.data.di
+
+import com.aowen.predcompanion.core.data.repository.auth.PredGgAuthTokenProvider
+import com.aowen.predcompanion.core.data.repository.builds.BuildRepository
+import com.aowen.predcompanion.core.data.repository.builds.OmedaCityBuildRepository
+import com.aowen.predcompanion.core.data.repository.eternals.EternalRepository
+import com.aowen.predcompanion.core.data.repository.eternals.PredGGEternalRepository
+import com.aowen.predcompanion.core.data.repository.heroes.HeroRepository
+import com.aowen.predcompanion.core.data.repository.heroes.OmedaCityHeroRepository
+import com.aowen.predcompanion.core.data.repository.items.ItemRepository
+import com.aowen.predcompanion.core.data.repository.items.OmedaCityItemRepository
+import com.aowen.predcompanion.core.data.repository.matches.MatchHistoryRepository
+import com.aowen.predcompanion.core.data.repository.matches.MatchHistoryRepositoryImpl
+import com.aowen.predcompanion.core.data.repository.matches.MatchRepository
+import com.aowen.predcompanion.core.data.repository.matches.OmedaCityMatchRepository
+import com.aowen.predcompanion.core.data.repository.players.OmedaCityPlayerRepository
+import com.aowen.predcompanion.core.data.repository.players.PlayerRepository
+import com.aowen.predcompanion.core.data.repository.user.NetworkUserRecentSearchRepository
+import com.aowen.predcompanion.core.data.repository.user.OfflineFirstUserRepository
+import com.aowen.predcompanion.core.data.repository.user.UserRecentSearchRepository
+import com.aowen.predcompanion.core.data.repository.user.UserRepository
+import com.aowen.predcompanion.core.database.di.databaseModule
+import com.aowen.predcompanion.core.datastore.di.datastoreModule
+import com.aowen.predcompanion.core.network.AuthTokenProvider
+import com.aowen.predcompanion.core.network.di.networkModule
+import org.koin.core.module.Module
+import org.koin.core.module.dsl.singleOf
+import org.koin.dsl.bind
+import org.koin.dsl.module
+
+/** Binds the platform's [com.aowen.predcompanion.core.data.repository.auth.AuthRepository]. */
+internal expect val authModule: Module
+
+val dataModule = module {
+    includes(networkModule, databaseModule, datastoreModule, authModule)
+
+    singleOf(::PredGgAuthTokenProvider) bind AuthTokenProvider::class
+    singleOf(::OfflineFirstUserRepository) bind UserRepository::class
+    singleOf(::NetworkUserRecentSearchRepository) bind UserRecentSearchRepository::class
+    singleOf(::OmedaCityHeroRepository) bind HeroRepository::class
+    singleOf(::OmedaCityPlayerRepository) bind PlayerRepository::class
+    singleOf(::OmedaCityMatchRepository) bind MatchRepository::class
+    singleOf(::MatchHistoryRepositoryImpl) bind MatchHistoryRepository::class
+    singleOf(::OmedaCityBuildRepository) bind BuildRepository::class
+    singleOf(::PredGGEternalRepository) bind EternalRepository::class
+    singleOf(::OmedaCityItemRepository) bind ItemRepository::class
+}

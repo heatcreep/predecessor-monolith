@@ -26,10 +26,36 @@ data class ItemDetails(
 
 
     data class StatDetails(
-        val iconId: Int,
+        val stat: ItemStat,
         val name: String = "",
         val value: String = "",
     )
+}
+
+enum class ItemStat(val label: String) {
+    ABILITY_HASTE("Ability Haste"),
+    MAX_HEALTH("Max Health"),
+    MAX_MANA("Max Mana"),
+    HEALTH_REGEN("Health Regen"),
+    MANA_REGEN("Mana Regen"),
+    PHYSICAL_POWER("Physical Power"),
+    MAGICAL_POWER("Magical Power"),
+    ATTACK_SPEED("Attack Speed"),
+    PHYSICAL_ARMOR("Physical Armor"),
+    MAGICAL_ARMOR("Magical Armor"),
+    PHYSICAL_PENETRATION("Physical Penetration"),
+    MAGICAL_PENETRATION("Magical Penetration"),
+    CRITICAL_CHANCE("Critical Chance"),
+    GOLD_PER_SECOND("Gold Per Second"),
+    TENACITY("Tenacity"),
+    MOVEMENT_SPEED("Movement Speed"),
+    LIFESTEAL("Lifesteal"),
+    UNKNOWN("Unknown"),
+    PERCENT_PHYSICAL_PENETRATION("% Physical Penetration"),
+    PERCENT_MAGICAL_PENETRATION("% Magical Penetration"),
+    MAGICAL_LIFESTEAL("Magical Lifesteal"),
+    OMNIVAMP("Omnivamp"),
+    HEAL_SHIELD_INCREASE("Heal and Shield Increase"),
 }
 
 enum class Rarity(val value: String) {
