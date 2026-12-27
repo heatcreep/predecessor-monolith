@@ -1,19 +1,12 @@
 package com.aowen.predcompanion.core.designsystem
 
-import android.app.Activity
-import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.dynamicDarkColorScheme
-import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalView
-import androidx.core.view.WindowCompat
 import com.aowen.monolith.ui.theme.Typography
 import com.aowen.predcompanion.core.datastore.Theme
 import com.aowen.predcompanion.ui.theme.DarkKhaki
@@ -79,32 +72,16 @@ fun MonolithTheme(
     dynamicColor: Boolean = false,
     content: @Composable () -> Unit
 ) {
-    val isDark = when {
-        localTheme != Theme.SYSTEM -> localTheme == Theme.DARK
-        else -> darkTheme
+    val isDark = localTheme.isDark(systemDark = darkTheme)
+
+    val wallpaperScheme = if (localTheme == Theme.SYSTEM && dynamicColor) {
+        dynamicColorScheme(isDark)
+    } else {
+        null
     }
+    val colorScheme = wallpaperScheme ?: if (isDark) DarkColorScheme else LightColorScheme
 
-    val colorScheme = when {
-        localTheme != Theme.SYSTEM -> {
-            if (localTheme == Theme.DARK) DarkColorScheme else LightColorScheme
-        }
-
-        dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
-            val context = LocalContext.current
-            if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
-        }
-
-        darkTheme -> DarkColorScheme
-        else -> LightColorScheme
-    }
-
-    val view = LocalView.current
-    if (!view.isInEditMode) {
-        SideEffect {
-            val window = (view.context as Activity).window
-            WindowCompat.getInsetsController(window, view).isAppearanceLightStatusBars = !isDark
-        }
-    }
+    SystemBarsAppearance(isDark)
 
     MaterialTheme(
         colorScheme = colorScheme,
@@ -112,3 +89,17 @@ fun MonolithTheme(
         content = content
     )
 }
+
+internal fun Theme.isDark(systemDark: Boolean): Boolean = when (this) {
+    Theme.SYSTEM -> systemDark
+    Theme.DARK -> true
+    Theme.LIGHT -> false
+}
+
+/** Colors taken from the device wallpaper, or null where that is not supported. */
+@Composable
+internal expect fun dynamicColorScheme(isDark: Boolean): ColorScheme?
+
+/** Keeps the status bar icons readable against the theme. */
+@Composable
+internal expect fun SystemBarsAppearance(isDark: Boolean)

@@ -17,6 +17,7 @@ dependencyResolutionManagement {
 }
 rootProject.name = "PredCompanion"
 include(":app")
+include(":shared")
 enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 
 // Core module scaffolding (ready for incremental extraction)
