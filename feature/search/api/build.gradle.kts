@@ -1,7 +1,9 @@
 plugins {
-    alias(libs.plugins.predcompanion.android.feature.api)
+    alias(libs.plugins.predcompanion.kmp.feature.api)
 }
 
-android {
-    namespace = "com.aowen.predcompanion.feature.search.api"
+kotlin {
+    android {
+        namespace = "com.aowen.predcompanion.feature.search.api"
+    }
 }

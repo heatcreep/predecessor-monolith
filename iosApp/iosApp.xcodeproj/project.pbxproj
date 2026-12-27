@@ -1,0 +1,134 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 77;
+	objects = {
+		A10000000000000000000001 = {
+			isa = PBXProject;
+			buildConfigurationList = A1000000000000000000000B;
+			mainGroup = A10000000000000000000002;
+			productRefGroup = A10000000000000000000003;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (A10000000000000000000006);
+		};
+		A10000000000000000000002 = {
+			isa = PBXGroup;
+			children = (A10000000000000000000005, A10000000000000000000003);
+			sourceTree = "<group>";
+		};
+		A10000000000000000000003 = {
+			isa = PBXGroup;
+			children = (A10000000000000000000004);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		A10000000000000000000004 = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = iosApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A10000000000000000000005 = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = iosApp;
+			sourceTree = "<group>";
+		};
+		A10000000000000000000006 = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A1000000000000000000000C;
+			buildPhases = (A1000000000000000000000A, A10000000000000000000007, A10000000000000000000008, A10000000000000000000009);
+			buildRules = ();
+			dependencies = ();
+			fileSystemSynchronizedGroups = (A10000000000000000000005);
+			name = iosApp;
+			productName = iosApp;
+			productReference = A10000000000000000000004;
+			productType = "com.apple.product-type.application";
+		};
+		A1000000000000000000000A = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			files = ();
+			name = "Build shared Kotlin framework";
+			shellPath = /bin/sh;
+			shellScript = "if [ -z \"$JAVA_HOME\" ]; then\n  for studio in \"$HOME/Applications/Android Studio.app\" \"/Applications/Android Studio.app\"; do\n    if [ -x \"$studio/Contents/jbr/Contents/Home/bin/java\" ]; then export JAVA_HOME=\"$studio/Contents/jbr/Contents/Home\"; fi\n  done\nfi\ncd \"$SRCROOT/..\"\n./gradlew :shared:embedAndSignAppleFrameworkForXcode\n";
+		};
+		A10000000000000000000007 = {
+			isa = PBXSourcesBuildPhase;
+			files = ();
+		};
+		A10000000000000000000008 = {
+			isa = PBXFrameworksBuildPhase;
+			files = ();
+		};
+		A10000000000000000000009 = {
+			isa = PBXResourcesBuildPhase;
+			files = ();
+		};
+		A1000000000000000000000D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		A1000000000000000000000E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		A1000000000000000000000F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				FRAMEWORK_SEARCH_PATHS = "$(SRCROOT)/../shared/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Info.plist;
+				OTHER_LDFLAGS = ("$(inherited)", "-framework", Shared);
+				PRODUCT_BUNDLE_IDENTIFIER = com.aowen.predcompanion;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Debug;
+		};
+		A10000000000000000000010 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				FRAMEWORK_SEARCH_PATHS = "$(SRCROOT)/../shared/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Info.plist;
+				OTHER_LDFLAGS = ("$(inherited)", "-framework", Shared);
+				PRODUCT_BUNDLE_IDENTIFIER = com.aowen.predcompanion;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Release;
+		};
+		A1000000000000000000000B = {
+			isa = XCConfigurationList;
+			buildConfigurations = (A1000000000000000000000D, A1000000000000000000000E);
+			defaultConfigurationName = Release;
+		};
+		A1000000000000000000000C = {
+			isa = XCConfigurationList;
+			buildConfigurations = (A1000000000000000000000F, A10000000000000000000010);
+			defaultConfigurationName = Release;
+		};
+	};
+	rootObject = A10000000000000000000001;
+}

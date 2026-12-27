@@ -1,8 +1,9 @@
 package com.aowen.predcompanion
 
 import android.app.Application
-import androidx.hilt.work.HiltWorkerFactory
-import androidx.work.Configuration
+import com.aowen.predcompanion.di.appModule
+import org.koin.android.ext.koin.androidContext
+import org.koin.core.context.startKoin
 import coil3.ImageLoader
 import coil3.PlatformContext
 import coil3.SingletonImageLoader
@@ -12,27 +13,16 @@ import coil3.memory.MemoryCache
 import coil3.network.okhttp.OkHttpNetworkFetcherFactory
 import coil3.request.CachePolicy
 import coil3.util.DebugLogger
-import dagger.hilt.EntryPoint
-import dagger.hilt.EntryPoints
-import dagger.hilt.InstallIn
-import dagger.hilt.android.HiltAndroidApp
-import dagger.hilt.components.SingletonComponent
 
-@HiltAndroidApp
-class MonolithApplication : Application(), Configuration.Provider, SingletonImageLoader.Factory {
+class MonolithApplication : Application(), SingletonImageLoader.Factory {
 
-    @EntryPoint
-    @InstallIn(SingletonComponent::class)
-    interface HiltWorkerFactoryEntryPoint {
-        fun workerFactory(): HiltWorkerFactory
+    override fun onCreate() {
+        super.onCreate()
+        startKoin {
+            androidContext(this@MonolithApplication)
+            modules(appModule)
+        }
     }
-
-    override val workManagerConfiguration: Configuration =
-        Configuration.Builder()
-            .setWorkerFactory(
-                EntryPoints.get(this, HiltWorkerFactoryEntryPoint::class.java).workerFactory()
-            )
-            .build()
 
     override fun newImageLoader(context: PlatformContext): ImageLoader {
         return ImageLoader(this).newBuilder()

@@ -1,5 +1,0 @@
-query VersionsQuery {
-    versions {
-        id
-    }
-}

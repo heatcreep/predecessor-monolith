@@ -54,3 +54,6 @@ captures/
 
 # Claude docs
 docs/superpowers/specs/*
+
+# Xcode
+xcuserdata/

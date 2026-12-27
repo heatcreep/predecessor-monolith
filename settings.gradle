@@ -17,10 +17,10 @@ dependencyResolutionManagement {
 }
 rootProject.name = "PredCompanion"
 include(":app")
+include(":shared")
 enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 
 // Core module scaffolding (ready for incremental extraction)
-include(":core:analytics")
 include(":core:common")
 include(":core:model")
 include(":core:navigation")
@@ -34,8 +34,6 @@ include(":core:testing")
 include(":core:ui")
 
 // Feature module scaffolding (ready for extraction after core layer decoupling)
-include(":feature:auth:api")
-include(":feature:auth:impl")
 include(":feature:builds:api")
 include(":feature:builds:impl")
 include(":feature:collections:api")

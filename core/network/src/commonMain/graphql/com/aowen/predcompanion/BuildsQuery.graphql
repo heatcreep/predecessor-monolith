@@ -1,0 +1,12 @@
+query BuildsQuery($filter: GuideFilterInput, $order: GuideOrderInput, $limit: Int, $offset: Int) {
+    guidesPaginated(
+        filter: $filter
+        order: $order
+        limit: $limit,
+        offset: $offset
+    ) {
+        results {
+            ...GuideFragment
+        }
+    }
+}

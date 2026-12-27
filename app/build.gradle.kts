@@ -5,7 +5,7 @@ plugins {
     alias(libs.plugins.predcompanion.android.application)
     alias(libs.plugins.predcompanion.android.application.compose)
     alias(libs.plugins.predcompanion.android.application.firebase)
-    alias(libs.plugins.predcompanion.hilt)
+    alias(libs.plugins.predcompanion.koin)
     alias(libs.plugins.firebase.crashlytics)
     alias(libs.plugins.google.services)
     alias(libs.plugins.kotlin.serialization)
@@ -73,22 +73,10 @@ android {
 
 dependencies {
 
-    // Feature modules
-    implementation(projects.feature.auth.api)
-    implementation(projects.feature.auth.impl)
-    implementation(projects.feature.builds.api)
-    implementation(projects.feature.builds.impl)
-    implementation(projects.feature.collections.api)
-    implementation(projects.feature.collections.impl)
-    implementation(projects.feature.home.api)
-    implementation(projects.feature.home.impl)
-    implementation(projects.feature.profile.api)
-    implementation(projects.feature.profile.impl)
-    implementation(projects.feature.search.api)
-    implementation(projects.feature.search.impl)
+    // The shared app, which brings the feature modules with it
+    implementation(projects.shared)
 
     // Core modules
-    implementation(projects.core.analytics)
     implementation(projects.core.common)
     implementation(projects.core.data)
     implementation(projects.core.datastore)
@@ -103,16 +91,9 @@ dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
 
-    // Navigation
-    implementation(libs.androidx.navigation3.ui)
-
-    // Glance (App Widget)
-    implementation(libs.androidx.glance.appwidget)
-    implementation(libs.androidx.glance.material3)
-
-    // Hilt
-    ksp(libs.hilt.compiler)
-    implementation(libs.hilt.work)
+    testImplementation(libs.junit4)
+    testImplementation(libs.koin.test)
+    testImplementation("net.openid:appauth:0.11.1")
 
     // Serialization
     implementation(libs.kotlinx.serialization.json)
@@ -120,7 +101,4 @@ dependencies {
     // Image Loading
     implementation(libs.coil.compose)
     implementation(libs.coil.network.okhttp)
-
-    // WorkManager
-    implementation(libs.androidx.work)
 }
