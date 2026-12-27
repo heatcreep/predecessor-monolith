@@ -1,17 +1,29 @@
 plugins {
-    alias(libs.plugins.predcompanion.android.library)
-    alias(libs.plugins.predcompanion.koin)
+    alias(libs.plugins.predcompanion.kmp.library)
 }
 
-android {
-    namespace = "com.aowen.predcompanion.core.datastore"
-}
+kotlin {
+    compilerOptions {
+        freeCompilerArgs.add("-Xexpect-actual-classes")
+    }
 
-dependencies {
-    implementation(projects.core.common)
-    implementation(projects.core.model)
-    api(libs.androidx.datastore.preferences)
-    implementation(libs.kotlinx.serialization.json)
+    android {
+        namespace = "com.aowen.predcompanion.core.datastore"
+    }
 
-    implementation("net.openid:appauth:0.11.1")
+    sourceSets {
+        commonMain.dependencies {
+            implementation(project(":core:model"))
+            api(libs.androidx.datastore.preferences.core)
+            implementation(libs.koin.core)
+        }
+        commonTest.dependencies {
+            implementation(libs.kotlinx.coroutines.test)
+        }
+        androidMain.dependencies {
+            implementation(libs.androidx.datastore.preferences)
+            implementation(libs.koin.android)
+            implementation("net.openid:appauth:0.11.1")
+        }
+    }
 }
