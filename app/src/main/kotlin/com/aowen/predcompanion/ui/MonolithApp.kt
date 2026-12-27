@@ -7,7 +7,6 @@ import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.NavigationDrawerItemDefaults
 import androidx.compose.material3.NavigationRailItemDefaults
 import androidx.compose.material3.Scaffold
@@ -37,6 +36,7 @@ import com.aowen.predcompanion.feature.profile.impl.navigation.profileEntry
 import com.aowen.predcompanion.feature.search.impl.navigation.searchEntry
 import com.aowen.predcompanion.navigation.Navigator
 import com.aowen.predcompanion.navigation.TOP_LEVEL_NAV_ITEMS
+import com.aowen.predcompanion.shared.PCNavigationDefaults
 
 @Composable
 fun MonolithApp(
@@ -125,13 +125,7 @@ private fun PCNavigationSuiteScaffold(
         if (isVisible) state.show() else state.hide()
     }
     val navigationSuiteItemColors = NavigationSuiteItemColors(
-        navigationBarItemColors = NavigationBarItemDefaults.colors(
-            selectedIconColor = PCNavigationDefaults.navigationSelectedContentColor(),
-            unselectedIconColor = PCNavigationDefaults.navigationUnselectedContentColor(),
-            selectedTextColor = PCNavigationDefaults.navigationSelectedTextColor(),
-            unselectedTextColor = PCNavigationDefaults.navigationUnselectedContentColor(),
-            indicatorColor = PCNavigationDefaults.navigationIndicatorColor()
-        ),
+        navigationBarItemColors = PCNavigationDefaults.navigationBarItemColors(),
         navigationRailItemColors = NavigationRailItemDefaults.colors(
             selectedIconColor = PCNavigationDefaults.navigationSelectedContentColor(),
             unselectedIconColor = PCNavigationDefaults.navigationUnselectedContentColor(),
@@ -194,24 +188,4 @@ class PredCompanionNavigationSuiteScope internal constructor(
         colors = navigationSuiteItemColors,
         modifier = modifier,
     )
-}
-
-/**
- * Now in Android navigation default values.
- */
-object PCNavigationDefaults {
-    @Composable
-    fun navigationContentColor() = MaterialTheme.colorScheme.secondary
-
-    @Composable
-    fun navigationSelectedContentColor() = MaterialTheme.colorScheme.primary
-
-    @Composable
-    fun navigationSelectedTextColor() = MaterialTheme.colorScheme.secondary
-
-    @Composable
-    fun navigationUnselectedContentColor() = MaterialTheme.colorScheme.tertiary
-
-    @Composable
-    fun navigationIndicatorColor() = MaterialTheme.colorScheme.secondary
 }

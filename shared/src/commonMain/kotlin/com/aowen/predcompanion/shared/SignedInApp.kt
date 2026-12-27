@@ -91,13 +91,14 @@ private fun Screens(userName: String, onSignOut: () -> Unit) {
     Scaffold(
         bottomBar = {
             if (navigationState.currentKey in navigationState.topLevelKeys) {
-                NavigationBar {
+                NavigationBar(contentColor = PCNavigationDefaults.navigationContentColor()) {
                     tabs.forEach { (key, icon, label) ->
                         NavigationBarItem(
                             selected = key == navigationState.currentTopLevelKey,
                             onClick = { navigator.navigate(key) },
                             icon = { Icon(icon, contentDescription = null) },
                             label = { Text(label) },
+                            colors = PCNavigationDefaults.navigationBarItemColors(),
                         )
                     }
                 }
