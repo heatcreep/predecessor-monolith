@@ -18,7 +18,11 @@ fun rememberPredCompanionAppState(
     snackbarHostState: SnackbarHostState = remember { SnackbarHostState() },
     coroutineScope: CoroutineScope = rememberCoroutineScope(),
 ): PredCompanionAppState {
-    val navigationState = rememberNavigationState(HomeNavKey, TOP_LEVEL_NAV_ITEMS.keys)
+    val navigationState = rememberNavigationState(
+        startKey = HomeNavKey,
+        topLevelKeys = TOP_LEVEL_NAV_ITEMS.keys,
+        navKeys = predCompanionNavKeys,
+    )
 
     return remember(
         navigationState,

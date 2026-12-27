@@ -17,7 +17,6 @@ package com.aowen.predcompanion.core.navigation
  */
 
 
-import androidx.annotation.VisibleForTesting
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
@@ -31,6 +30,8 @@ import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.rememberDecoratedNavEntries
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
+import androidx.savedstate.serialization.SavedStateConfiguration
+import kotlinx.serialization.modules.SerializersModule
 
 /**
  * Create a navigation state that persists config changes and process death.
@@ -39,9 +40,13 @@ import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 fun rememberNavigationState(
     startKey: NavKey,
     topLevelKeys: Set<NavKey>,
+    navKeys: SerializersModule,
 ): NavigationState {
-    val topLevelStack = rememberNavBackStack(startKey)
-    val subStacks = topLevelKeys.associateWith { key -> rememberNavBackStack(key) }
+    val configuration = remember(navKeys) {
+        SavedStateConfiguration { serializersModule = navKeys }
+    }
+    val topLevelStack = rememberNavBackStack(configuration, startKey)
+    val subStacks = topLevelKeys.associateWith { key -> rememberNavBackStack(configuration, key) }
 
     return remember(startKey, topLevelKeys) {
         NavigationState(
@@ -73,7 +78,6 @@ class NavigationState(
     val entryKeys: List<NavKey>
         get() = listOf(currentTopLevelKey)
 
-    @get:VisibleForTesting
     val currentSubStack: NavBackStack<NavKey>
         get() = subStacks[currentTopLevelKey]
             ?: error("Sub stack for $currentTopLevelKey does not exist")
