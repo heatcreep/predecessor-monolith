@@ -44,7 +44,7 @@ fun MatchPlayerFragment.asMatchPlayerDetails(duration: Int = 0): MatchDetails.Ma
         deaths = deaths,
         assists = assists,
         minionsKilled = minionsKilled,
-        minionsKilledPerMin = (minionsKilled.toFloat() / duration.toFloat()),
+        minionsKilledPerMin = perMinute(minionsKilled, duration),
         laneMinionsKilled = this.laneMinionsKilled,
         neutralMinionsKilled = this.neutralMinionsKilled,
         neutralMinionsTeamJungle = this.neutralMinionsTeamJungle,
@@ -79,7 +79,7 @@ fun MatchPlayerFragment.asMatchPlayerDetails(duration: Int = 0): MatchDetails.Ma
         wardsPlaced = this.wardsPlaced,
         wardsDestroyed = this.wardsDestroyed,
         goldEarned = this.gold,
-        goldEarnedPerMin = (this.gold.toFloat() / duration.toFloat()),
+        goldEarnedPerMin = perMinute(this.gold, duration),
         goldSpent = this.goldSpent,
         itemIds = itemIds,
         crestId = crestId,
@@ -90,6 +90,9 @@ fun MatchPlayerFragment.asMatchPlayerDetails(duration: Int = 0): MatchDetails.Ma
         minorBlessing2 = this.perkData?.toPerk(PerkSlot.BLESSING_MINOR_2)
     )
 }
+
+private fun perMinute(total: Int, durationSeconds: Int): Float =
+    if (durationSeconds > 0) total * 60f / durationSeconds else 0f
 
 private fun List<MatchPlayerFragment.PerkDatum?>?.toPerk(slot: PerkSlot): Perk? {
     return this?.firstOrNull { it?.slot == slot }?.let {
