@@ -41,17 +41,20 @@ object PredGGMarkup {
         for (matchInfo in matches) {
             if (matchInfo.range.first < lastIndex) continue
             if (matchInfo.range.first > lastIndex) {
-                nodes += MarkupNode.Text(input.substring(lastIndex, matchInfo.range.first))
+                nodes += textNode(input.substring(lastIndex, matchInfo.range.first))
             }
             nodes += matchInfo.node
             lastIndex = matchInfo.range.last + 1
         }
 
         if (lastIndex < input.length) {
-            nodes += MarkupNode.Text(input.substring(lastIndex))
+            nodes += textNode(input.substring(lastIndex))
         }
         return nodes
     }
+
+    // Some game text closes a tag twice; the extra closer is not meant to be shown
+    private fun textNode(text: String) = MarkupNode.Text(text.replace("</>", ""))
 
     fun buildMarkupAnnotatedString(
         nodes: List<MarkupNode>,

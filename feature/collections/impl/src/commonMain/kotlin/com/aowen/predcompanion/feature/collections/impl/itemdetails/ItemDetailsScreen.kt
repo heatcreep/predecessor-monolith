@@ -1,5 +1,7 @@
 package com.aowen.predcompanion.feature.collections.impl.itemdetails
 
+import com.aowen.predcompanion.feature.collections.impl.resources.feature_collection_item_details
+import com.aowen.predcompanion.feature.collections.impl.resources.Res
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -15,9 +17,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
+import org.jetbrains.compose.resources.stringResource
 import com.aowen.predcompanion.core.ui.shared.ItemDetailsContent
-import com.aowen.predcompanion.feature.collections.impl.R
 import com.aowen.predcompanion.core.ui.components.FullScreenLoadingIndicator
 import com.aowen.predcompanion.ui.components.MonolithTopAppBar
 
@@ -31,7 +32,7 @@ fun ItemDetailsScreen(
     Scaffold(
         topBar = {
             MonolithTopAppBar(
-                title = stringResource(R.string.feature_collection_item_details),
+                title = stringResource(Res.string.feature_collection_item_details),
                 titleStyle = MaterialTheme.typography.bodyLarge,
                 backAction = {
                     IconButton(onClick = navigateBack) {

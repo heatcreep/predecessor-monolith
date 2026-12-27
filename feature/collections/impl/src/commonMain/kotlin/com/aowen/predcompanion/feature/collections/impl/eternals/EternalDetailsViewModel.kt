@@ -1,10 +1,11 @@
 package com.aowen.predcompanion.feature.collections.impl.eternals
 
-import androidx.annotation.StringRes
+import com.aowen.predcompanion.feature.collections.impl.resources.feature_collections_eternal_details_error
+import com.aowen.predcompanion.feature.collections.impl.resources.Res
+import org.jetbrains.compose.resources.StringResource
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.aowen.predcompanion.core.data.repository.eternals.EternalRepository
-import com.aowen.predcompanion.feature.collections.impl.R
 import com.aowen.predcompanion.feature.collections.impl.ui.data.toDetailsUi
 import com.aowen.predcompanion.feature.collections.impl.ui.model.EternalDetailsUiModel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -14,7 +15,7 @@ import kotlinx.coroutines.launch
 sealed interface EternalDetailsUiState {
     data object Loading: EternalDetailsUiState
     data class Loaded(val content: EternalDetailsUiModel) : EternalDetailsUiState
-    data class Error(@param:StringRes val messageResId: Int) : EternalDetailsUiState
+    data class Error(val messageResId: StringResource) : EternalDetailsUiState
 }
 
 class EternalDetailsViewModel(
@@ -42,7 +43,7 @@ class EternalDetailsViewModel(
                 )
             } else {
                 _uiState.value = EternalDetailsUiState.Error(
-                    messageResId = R.string.feature_collections_eternal_details_error
+                    messageResId = Res.string.feature_collections_eternal_details_error
                 )
             }
         }

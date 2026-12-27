@@ -26,6 +26,7 @@ kotlin {
             implementation(project(":core:ui"))
             implementation(projects.feature.builds.api)
             implementation(projects.feature.collections.api)
+            implementation(projects.feature.collections.impl)
             implementation(projects.feature.home.api)
             implementation(projects.feature.home.impl)
             implementation(projects.feature.search.api)

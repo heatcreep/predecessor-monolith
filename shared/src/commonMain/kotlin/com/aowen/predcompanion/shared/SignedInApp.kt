@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
@@ -31,6 +32,8 @@ import com.aowen.predcompanion.core.navigation.rememberNavigationState
 import com.aowen.predcompanion.core.navigation.toEntries
 import com.aowen.predcompanion.ui.components.FullScreenErrorWithRetry
 import com.aowen.predcompanion.core.ui.components.FullScreenLoadingIndicator
+import com.aowen.predcompanion.feature.collections.api.navigation.CollectionsNavKey
+import com.aowen.predcompanion.feature.collections.impl.navigation.collectionsEntry
 import com.aowen.predcompanion.feature.home.api.navigation.HomeNavKey
 import com.aowen.predcompanion.feature.home.impl.navigation.homeEntry
 import com.aowen.predcompanion.feature.home.impl.navigation.matchesEntry
@@ -71,6 +74,7 @@ private fun Screens(userName: String, onSignOut: () -> Unit) {
     val tabs = remember {
         listOf(
             Triple(HomeNavKey, Icons.Filled.Home, "Home"),
+            Triple(CollectionsNavKey, Icons.Filled.Star, "Collections"),
             Triple(AccountNavKey, Icons.Filled.Person, "Account"),
         )
     }
@@ -85,6 +89,7 @@ private fun Screens(userName: String, onSignOut: () -> Unit) {
     ) {
         homeEntry(navigator)
         matchesEntry(navigator)
+        collectionsEntry(navigator)
         entry<AccountNavKey> { Account(userName, onSignOut) }
     }
 

@@ -5,6 +5,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -34,21 +35,22 @@ fun rememberMarkupImageAltText(): Map<String, ImageAltInfo> {
 fun rememberMarkupStyles(): Map<String, SpanStyle> {
     val colors = MaterialTheme.colorScheme
     return remember(colors) {
+        val highlight = highlightColor(colors.background)
         mapOf(
             "AbilityName" to AbilityTextPurple,
             "AbilityPowerText" to ManaBlue,
             "ArmorText" to Silver,
             "AttackDamageText" to AttackDamageRed,
             "CC_Text" to DebuffPink,
-            "Condition" to Color.White,
+            "Condition" to highlight,
             "CritChanceText" to CritChanceText,
-            "EffectText" to Color.White,
+            "EffectText" to highlight,
             "GoldText" to GoldText,
             "HealthText" to GreenHighlight,
             "ManaText" to ManaBlue,
             "PenDamageText" to AbilityTextPurple,
             "RageText" to colors.tertiary,
-            "ShieldText" to Color.White,
+            "ShieldText" to highlight,
         ).mapValues { (label, color) ->
             SpanStyle(
                 color = color,
@@ -58,3 +60,6 @@ fun rememberMarkupStyles(): Map<String, SpanStyle> {
         }
     }
 }
+/** Plain highlighted words have no color of their own, so they must contrast with the theme. */
+internal fun highlightColor(background: Color): Color =
+    if (background.luminance() < 0.5f) Color.White else Color.Black

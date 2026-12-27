@@ -1,5 +1,11 @@
 package com.aowen.predcompanion.feature.collections.impl.herodetails
 
+import coil3.compose.LocalPlatformContext
+import com.aowen.predcompanion.core.ui.shared.PredGGMarkupText
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.unit.sp
+import com.aowen.predcompanion.feature.collections.impl.resources.feature_collections_hero_details
+import com.aowen.predcompanion.feature.collections.impl.resources.Res as CollectionsRes
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.DrawableResource
 import com.aowen.predcompanion.core.resources.Res
@@ -14,7 +20,6 @@ import com.aowen.predcompanion.core.resources.max_mana
 import com.aowen.predcompanion.core.resources.movement_speed
 import com.aowen.predcompanion.core.resources.physical_armor
 import com.aowen.predcompanion.core.resources.physical_power
-import android.widget.TextView
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -63,16 +68,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.toArgb
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.stringResource
+import org.jetbrains.compose.resources.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.tooling.preview.PreviewParameter
-import androidx.compose.ui.tooling.preview.datasource.CollectionPreviewParameterProvider
+import androidx.compose.ui.tooling.preview.PreviewParameterProvider
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.viewinterop.AndroidView
-import androidx.core.text.HtmlCompat
 import coil3.compose.AsyncImagePainter
 import coil3.compose.SubcomposeAsyncImage
 import coil3.compose.SubcomposeAsyncImageContent
@@ -96,15 +97,14 @@ import com.aowen.predcompanion.ui.components.PlayerLoadingCard
 import com.aowen.predcompanion.ui.theme.BadgeBlueGreen
 import com.aowen.predcompanion.ui.theme.NeroBlack
 import kotlinx.coroutines.launch
-import com.aowen.predcompanion.feature.collections.impl.R as collectionsR
 
 class SampleHeroDetailsScreenUiStateProvider :
-    CollectionPreviewParameterProvider<HeroDetailsUiState>(
-        collection = listOf(
+    PreviewParameterProvider<HeroDetailsUiState> {
+    override val values = sequenceOf(
             heroBuildsLoadingState,
-            heroBuildsState
-        )
+            heroBuildsState,
     )
+}
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
@@ -131,7 +131,7 @@ fun HeroDetailsScreen(
     Scaffold(
         topBar = {
             MonolithTopAppBar(
-                title = stringResource(collectionsR.string.feature_collections_hero_details),
+                title = stringResource(CollectionsRes.string.feature_collections_hero_details),
                 titleStyle = MaterialTheme.typography.bodyLarge,
                 backAction = {
                     IconButton(onClick = navigateBack) {
@@ -518,7 +518,7 @@ fun HeroAbilitiesScreen(
     uiState: HeroDetailsUiState,
     console: Console
 ) {
-    val context = LocalContext.current
+    val context = LocalPlatformContext.current
     Column(
         modifier = Modifier
             .verticalScroll(rememberScrollState())
@@ -575,24 +575,11 @@ fun HeroAbilitiesScreen(
                         )
                         ability.menuDescription?.let {
                             val imgRegex = "<img[^>]*>".toRegex()
-                            val resultString = it.replace(imgRegex, "")
-                            val textColor = MaterialTheme.colorScheme.secondary
-                            AndroidView(
-                                factory = { context ->
-                                    TextView(context).apply {
-                                        textSize = 14f
-                                    }
-                                },
-                                update = { tv ->
-                                    tv.text = HtmlCompat.fromHtml(resultString, 0)
-                                    tv.setTextColor(textColor.toArgb())
-                                }
+                            PredGGMarkupText(
+                                text = it.replace(imgRegex, ""),
+                                style = TextStyle(fontSize = 14.sp),
+                                color = MaterialTheme.colorScheme.secondary,
                             )
-//                            Text(
-//                                text = HtmlCompat.fromHtml(it, 0),
-//                                style = MaterialTheme.typography.bodySmall,
-//                                color = MaterialTheme.colorScheme.secondary
-//                            )
                         }
                     }
                 }

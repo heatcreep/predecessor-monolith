@@ -1,6 +1,10 @@
 package com.aowen.predcompanion.feature.collections.impl
 
-import androidx.annotation.StringRes
+import com.aowen.predcompanion.feature.collections.impl.resources.feature_collections_eternals_error
+import com.aowen.predcompanion.feature.collections.impl.resources.feature_collections_heroes_error
+import com.aowen.predcompanion.feature.collections.impl.resources.feature_collections_items_error
+import com.aowen.predcompanion.feature.collections.impl.resources.Res
+import org.jetbrains.compose.resources.StringResource
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.aowen.predcompanion.core.data.repository.eternals.EternalRepository
@@ -23,19 +27,19 @@ import kotlinx.coroutines.flow.update
 sealed interface HeroCollectionState {
     data object Loading : HeroCollectionState
     data class Success(val content: List<HeroDetails>) : HeroCollectionState
-    data class Error(@param:StringRes val messageRes: Int) : HeroCollectionState
+    data class Error(val messageRes: StringResource) : HeroCollectionState
 }
 
 sealed interface EternalCollectionState {
     data object Loading : EternalCollectionState
     data class Success(val content: List<EternalListItemUiModel>) : EternalCollectionState
-    data class Error(@param:StringRes val messageRes: Int) : EternalCollectionState
+    data class Error(val messageRes: StringResource) : EternalCollectionState
 }
 
 sealed interface ItemCollectionState {
     data object Loading : ItemCollectionState
     data class Success(val content: List<ItemDetails>) : ItemCollectionState
-    data class Error(@param:StringRes val messageRes: Int) : ItemCollectionState
+    data class Error(val messageRes: StringResource) : ItemCollectionState
 }
 
 data class CollectionScreenUiState(
@@ -68,7 +72,7 @@ class CollectionsScreenViewModel(
         val sortedEternals = eternals.values.sortedBy { it.displayName }
         val sortedItems = items.values.sortedBy { it.displayName }
         val heroesState = when {
-            sortedHeroes.isEmpty() -> HeroCollectionState.Error(messageRes = R.string.feature_collections_heroes_error)
+            sortedHeroes.isEmpty() -> HeroCollectionState.Error(messageRes = Res.string.feature_collections_heroes_error)
             else -> {
                 val filteredHeroes = sortedHeroes.filterOrOriginal { heroDetails ->
                     heroDetails.roles.any { role ->
@@ -80,11 +84,11 @@ class CollectionsScreenViewModel(
             }
         }
         val eternalsState = when {
-            sortedEternals.isEmpty() -> EternalCollectionState.Error(messageRes = R.string.feature_collections_eternals_error)
+            sortedEternals.isEmpty() -> EternalCollectionState.Error(messageRes = Res.string.feature_collections_eternals_error)
             else -> EternalCollectionState.Success(sortedEternals.map { it.toUiModel() })
         }
         val itemsState = when {
-            sortedItems.isEmpty() -> ItemCollectionState.Error(messageRes = R.string.feature_collections_items_error)
+            sortedItems.isEmpty() -> ItemCollectionState.Error(messageRes = Res.string.feature_collections_items_error)
             else -> ItemCollectionState.Success(sortedItems.filterOrOriginal { it.matchesFilters() })
         }
         val currentHeroes =

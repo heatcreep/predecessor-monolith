@@ -1,5 +1,11 @@
 package com.aowen.predcompanion.feature.collections.impl
 
+import com.aowen.predcompanion.feature.collections.impl.resources.feature_collection_title
+import com.aowen.predcompanion.feature.collections.impl.resources.feature_collections_eternals
+import com.aowen.predcompanion.feature.collections.impl.resources.feature_collections_heroes
+import com.aowen.predcompanion.feature.collections.impl.resources.feature_collections_items
+import com.aowen.predcompanion.feature.collections.impl.resources.Res as CollectionsRes
+import coil3.compose.LocalPlatformContext
 import com.aowen.predcompanion.core.resources.Res
 import com.aowen.predcompanion.core.resources.all_roles
 import com.aowen.predcompanion.core.ui.resources.simpleDrawableId
@@ -55,10 +61,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalWindowInfo
-import androidx.compose.ui.res.stringResource
+import org.jetbrains.compose.resources.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -129,9 +134,9 @@ fun CollectionsScreen(
     val rotationAngle = remember { Animatable(0f) }
 
     val tabs = listOf(
-        stringResource(R.string.feature_collections_heroes),
-        stringResource(R.string.feature_collections_eternals),
-        stringResource(R.string.feature_collections_items)
+        stringResource(CollectionsRes.string.feature_collections_heroes),
+        stringResource(CollectionsRes.string.feature_collections_eternals),
+        stringResource(CollectionsRes.string.feature_collections_items)
     )
     val pageCount = tabs.size
 
@@ -168,7 +173,7 @@ fun CollectionsScreen(
                 contentWindowInsets = WindowInsets(0, 0, 0, 0),
                 topBar = {
                     MonolithTopAppBar(
-                        title = stringResource(R.string.feature_collection_title),
+                        title = stringResource(CollectionsRes.string.feature_collection_title),
                         actions = {
                             IconButton(onClick = navigateToSearch) {
                                 Icon(
@@ -301,7 +306,7 @@ fun HeroesCollection(
         }
         when (heroCollectionState) {
             is HeroCollectionState.Loading -> {
-                FullScreenLoadingIndicator(stringResource(R.string.feature_collections_heroes))
+                FullScreenLoadingIndicator(stringResource(CollectionsRes.string.feature_collections_heroes))
             }
 
             is HeroCollectionState.Error -> {
@@ -355,7 +360,7 @@ fun EternalsCollection(
 
     when (eternalCollectionState) {
         is EternalCollectionState.Loading -> {
-            FullScreenLoadingIndicator(stringResource(R.string.feature_collections_eternals))
+            FullScreenLoadingIndicator(stringResource(CollectionsRes.string.feature_collections_eternals))
         }
 
         is EternalCollectionState.Error -> {
@@ -476,7 +481,7 @@ fun ItemsCollection(
         Spacer(modifier = Modifier.size(8.dp))
         when (itemCollectionState) {
             is ItemCollectionState.Loading -> {
-                FullScreenLoadingIndicator(stringResource(R.string.feature_collections_items))
+                FullScreenLoadingIndicator(stringResource(CollectionsRes.string.feature_collections_items))
             }
 
             is ItemCollectionState.Error -> {
@@ -493,7 +498,7 @@ fun ItemsCollection(
                 ) {
                     items(itemCollectionState.content) { item ->
                         SubcomposeAsyncImage(
-                            model = ImageRequest.Builder(LocalContext.current)
+                            model = ImageRequest.Builder(LocalPlatformContext.current)
                                 .data(item.imageSrc)
                                 .crossfade(true)
                                 .build(),
