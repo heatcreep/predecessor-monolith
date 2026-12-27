@@ -1,5 +1,6 @@
 package com.aowen.predcompanion.feature.collections.impl.eternals
 
+import androidx.compose.foundation.layout.FlowRow
 import com.aowen.predcompanion.feature.collections.impl.resources.feature_collection_eternal_details
 import com.aowen.predcompanion.feature.collections.impl.resources.feature_collection_eternal_details_loading
 import com.aowen.predcompanion.feature.collections.impl.resources.feature_collection_minor_blessing_1
@@ -115,9 +116,11 @@ fun EternalDetailsScreen(
                                 Column(
                                     verticalArrangement = Arrangement.spacedBy(4.dp)
                                 ) {
-                                    Row(
-                                        verticalAlignment = Alignment.CenterVertically,
-                                        horizontalArrangement = Arrangement.spacedBy(4.dp)
+                                    // The category moves below the name as a whole when both don't fit
+                                    FlowRow(
+                                        itemVerticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.spacedBy(4.dp),
+                                        verticalArrangement = Arrangement.spacedBy(4.dp)
                                     ) {
                                         Text(
                                             text = eternalDetails.displayName,
