@@ -2,8 +2,6 @@ package com.aowen.predcompanion.core.ui.shared
 
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -12,8 +10,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -87,97 +83,79 @@ fun ItemSearchSection(
 fun ItemResultCard(
     modifier: Modifier = Modifier,
     itemDetails: ItemDetails,
-    navigateToItemDetails: (String) -> Unit = {}
+    navigateToItemDetails: (String) -> Unit = {},
+    onRemove: (() -> Unit)? = null
 ) {
-
-
-    Card(
-        modifier = modifier
-            .fillMaxWidth()
-            .clickable {
-                navigateToItemDetails(itemDetails.name)
-            }
-            .border(
-                1.dp,
-                MaterialTheme.colorScheme.secondary,
-                RoundedCornerShape(4.dp)
-            ),
-        shape = RoundedCornerShape(4.dp),
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.primaryContainer,
-
-            )
+    SearchResultCard(
+        modifier = modifier,
+        onClick = { navigateToItemDetails(itemDetails.name) }
     ) {
         Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(8.dp),
-            horizontalArrangement = Arrangement.SpaceBetween,
+            modifier = Modifier.weight(1f),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Row(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                // Item Image
-                AsyncImage(
-                    model = itemDetails.imageSrc,
-                    contentDescription = null
+            // Item Image
+            AsyncImage(
+                // The same size as the image in a hero row
+                modifier = Modifier.size(SearchResultImageSize),
+                model = itemDetails.imageSrc,
+                contentDescription = null
+            )
+            Column {
+                // Item Name
+                Text(
+                    text = itemDetails.displayName,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.secondary
                 )
-                Column {
-                    // Item Name
+                Spacer(modifier = Modifier.size(4.dp))
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    // Item Rarity (e.g. Tier III)
                     Text(
-                        text = itemDetails.displayName,
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.secondary
+                        text = itemDetails.rarity.value,
+                        modifier = Modifier.background(
+                            BadgePurple,
+                            RoundedCornerShape(4.dp)
+                        )
+                            .padding(4.dp),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = WarmWhite
                     )
-                    Spacer(modifier = Modifier.size(4.dp))
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(4.dp)
-                    ) {
-                        // Item Rarity (e.g. Tier III)
-                        Text(
-                            text = itemDetails.rarity.value,
-                            modifier = Modifier.background(
-                                BadgePurple,
+                    // Hero Class (e.g. Support, Mage, etc.)
+
+                    Text(
+                        text = itemDetails.heroClass.label,
+                        modifier = Modifier
+                            .background(
+                                BadgeBlueGreen,
                                 RoundedCornerShape(4.dp)
                             )
-                                .padding(4.dp),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = WarmWhite
-                        )
-                        // Hero Class (e.g. Support, Mage, etc.)
+                            .padding(4.dp),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = NeroBlack
+                    )
 
+                    // Aggression Type (e.g. Scaling, Mobility, etc.)
+                    itemDetails.aggressionType?.let { aggressionType ->
                         Text(
-                            text = itemDetails.heroClass.label,
+                            text = aggressionType.value,
                             modifier = Modifier
                                 .background(
-                                    BadgeBlueGreen,
+                                    MaterialTheme.colorScheme.secondary,
                                     RoundedCornerShape(4.dp)
                                 )
                                 .padding(4.dp),
                             style = MaterialTheme.typography.bodySmall,
-                            color = NeroBlack
+                            color = MaterialTheme.colorScheme.primary
                         )
-
-                        // Aggression Type (e.g. Scaling, Mobility, etc.)
-                        itemDetails.aggressionType?.let { aggressionType ->
-                            Text(
-                                text = aggressionType.value,
-                                modifier = Modifier
-                                    .background(
-                                        MaterialTheme.colorScheme.secondary,
-                                        RoundedCornerShape(4.dp)
-                                    )
-                                    .padding(4.dp),
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.primary
-                            )
-                        }
                     }
                 }
             }
         }
+        onRemove?.let { RemoveSearchButton(it) }
     }
 }

@@ -12,6 +12,7 @@ import com.aowen.predcompanion.core.model.data.HeroDetails
 import com.aowen.predcompanion.core.model.data.ItemDetails
 import com.aowen.predcompanion.core.model.data.MatchDetails
 import com.aowen.predcompanion.core.model.data.PlayerInfo
+import com.aowen.predcompanion.core.model.data.RecentSearch
 import com.aowen.predcompanion.core.network.Resource
 import com.aowen.predcompanion.core.ui.model.mapper.BuildListItemUiMapper
 import com.aowen.predcompanion.core.ui.model.mapper.BuildUiListItem
@@ -81,7 +82,8 @@ data class SearchScreenUiState(
     val foundMatch: MatchSearchState = MatchSearchState.None,
     val matchesError: String? = null,
     val playersList: PlayersListState = PlayersListState.Empty,
-    val recentSearchesList: List<PlayerInfo.PlayerDetails?> = emptyList(),
+    val savedSearches: List<RecentSearch> = emptyList(),
+    val recentSearchesList: List<RecentSearchResult> = emptyList(),
 )
 
 class SearchScreenViewModel(
@@ -104,7 +106,11 @@ class SearchScreenViewModel(
             allItems = if (items.isEmpty()) AllItemsState.Empty else AllItemsState.Success(items.values.toList()),
             allHeroes = if (heroes.isEmpty()) AllHeroesState.Empty else AllHeroesState.Success(
                 heroes.values.toList()
-            )
+            ),
+            // Entries whose hero or item no longer exists are left out
+            recentSearchesList = state.savedSearches.mapNotNull { search ->
+                search.toResult(items.values, heroes)
+            }
         )
     }.stateIn(
         viewModelScope,
@@ -128,7 +134,7 @@ class SearchScreenViewModel(
                     isLoading = false,
                     isLoadingRecentSearches = false,
                     isLoadingItemsAndHeroes = false,
-                    recentSearchesList = recentSearches,
+                    savedSearches = recentSearches,
                 )
             }
         }
@@ -152,21 +158,8 @@ class SearchScreenViewModel(
         }
     }
 
-    fun handleClearSingleRecentSearch(playerId: String) {
-        viewModelScope.launch {
-            try {
-                userRecentSearchesRepository.removeRecentSearch(playerId)
-                _uiState.update {
-                    it.copy(
-                        recentSearchesList = it.recentSearchesList.filter { player ->
-                            player?.playerId != playerId
-                        }
-                    )
-                }
-            } catch (e: Exception) {
-                logDebug(e.toString())
-            }
-        }
+    fun handleClearSingleRecentSearch(search: RecentSearch) {
+        updateRecentSearches { removeRecentSearch(search) }
     }
 
     fun handleClearAllRecentSearches() {
@@ -178,7 +171,7 @@ class SearchScreenViewModel(
                 removeAllResult.await()
                 _uiState.update {
                     it.copy(
-                        recentSearchesList = emptyList()
+                        savedSearches = emptyList()
                     )
                 }
             } catch (e: Exception) {
@@ -189,19 +182,38 @@ class SearchScreenViewModel(
     }
 
     fun handleAddToRecentSearch(playerDetails: PlayerInfo.PlayerDetails) {
+        addRecentSearch(RecentSearch.Player(playerDetails))
+    }
+
+    fun handleAddHeroToRecentSearch(heroId: String) {
+        addRecentSearch(RecentSearch.Hero(heroId))
+    }
+
+    fun handleAddItemToRecentSearch(itemName: String) {
+        addRecentSearch(RecentSearch.Item(itemName))
+    }
+
+    fun handleAddBuildToRecentSearch(buildId: String) {
+        // A build opened from the recent list isn't in the results, but is already saved
+        val found = (_uiState.value.filteredBuilds as? BuildsListState.Success)
+            ?.builds?.firstOrNull { it.buildId == buildId }
+        val search = found?.toRecentSearch()
+            ?: _uiState.value.savedSearches.filterIsInstance<RecentSearch.Build>()
+                .firstOrNull { it.buildId == buildId }
+            ?: return
+        addRecentSearch(search)
+    }
+
+    private fun addRecentSearch(search: RecentSearch) {
+        updateRecentSearches { addRecentSearch(search) }
+    }
+
+    private fun updateRecentSearches(change: suspend UserRecentSearchRepository.() -> Unit) {
         viewModelScope.launch {
             try {
-                val addRecentSearchDeferred =
-                    async { userRecentSearchesRepository.addRecentSearch(playerDetails) }
-                addRecentSearchDeferred.await()
-                if (!uiState.value.recentSearchesList.any { it?.playerId == playerDetails.playerId }) {
-                    _uiState.update {
-                        it.copy(
-                            recentSearchesList = it.recentSearchesList.plus(playerDetails)
-                        )
-                    }
-                }
-
+                userRecentSearchesRepository.change()
+                val saved = userRecentSearchesRepository.getRecentSearches()
+                _uiState.update { it.copy(savedSearches = saved) }
             } catch (e: Exception) {
                 logDebug(e.toString())
             }
@@ -326,3 +338,41 @@ class SearchScreenViewModel(
         }
     }
 }
+
+private fun RecentSearch.toResult(
+    items: Collection<ItemDetails>,
+    heroes: Map<String, HeroDetails>
+): RecentSearchResult? = when (this) {
+    is RecentSearch.Player -> RecentSearchResult.Player(this)
+    is RecentSearch.Hero -> heroes[heroId]?.let { RecentSearchResult.Hero(this, it) }
+    is RecentSearch.Item -> items.firstOrNull { it.name == itemName }
+        ?.let { RecentSearchResult.Item(this, it) }
+
+    is RecentSearch.Build -> RecentSearchResult.Build(this, toBuildUiListItem())
+}
+
+private fun BuildUiListItem.toRecentSearch() = RecentSearch.Build(
+    buildId = buildId,
+    title = title,
+    author = author,
+    heroId = heroId,
+    heroImageUrl = heroImageUrl,
+    role = role,
+    version = version,
+    fiveStarScore = fiveStarScore,
+    crestImage = crest.imageSrc,
+    itemImages = buildItems.map { it.imageSrc },
+)
+
+private fun RecentSearch.Build.toBuildUiListItem() = BuildUiListItem(
+    buildId = buildId,
+    title = title,
+    author = author,
+    heroId = heroId,
+    heroImageUrl = heroImageUrl,
+    role = role,
+    version = version,
+    fiveStarScore = fiveStarScore,
+    crest = ItemDetails(imageSrc = crestImage),
+    buildItems = itemImages.map { ItemDetails(imageSrc = it) },
+)

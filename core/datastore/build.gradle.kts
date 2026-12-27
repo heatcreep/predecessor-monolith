@@ -13,6 +13,7 @@ kotlin {
 
     sourceSets {
         commonMain.dependencies {
+            implementation(libs.kotlinx.serialization.json)
             implementation(project(":core:model"))
             api(libs.androidx.datastore.preferences.core)
             implementation(libs.koin.core)

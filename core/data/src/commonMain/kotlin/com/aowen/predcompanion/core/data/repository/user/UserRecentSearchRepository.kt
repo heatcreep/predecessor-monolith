@@ -1,23 +1,12 @@
 package com.aowen.predcompanion.core.data.repository.user
 
-import com.aowen.predcompanion.core.model.data.PlayerInfo
+import com.aowen.predcompanion.core.model.data.RecentSearch
 
 interface UserRecentSearchRepository {
 
-    suspend fun getRecentSearches(): List<PlayerInfo.PlayerDetails>
-    suspend fun addRecentSearch(playerDetails: PlayerInfo.PlayerDetails)
-    suspend fun removeRecentSearch(playerId: String)
+    suspend fun getRecentSearches(): List<RecentSearch>
+    suspend fun addRecentSearch(search: RecentSearch)
+    suspend fun removeRecentSearch(search: RecentSearch)
 
     suspend fun removeAllRecentSearches()
-}
-
-class NetworkUserRecentSearchRepository() : UserRecentSearchRepository {
-
-    override suspend fun getRecentSearches(): List<PlayerInfo.PlayerDetails> = emptyList()
-
-    override suspend fun addRecentSearch(playerDetails: PlayerInfo.PlayerDetails) {}
-
-    override suspend fun removeRecentSearch(playerId: String) {}
-
-    override suspend fun removeAllRecentSearches() {}
 }

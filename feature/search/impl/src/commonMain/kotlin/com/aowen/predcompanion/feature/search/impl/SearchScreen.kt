@@ -1,5 +1,6 @@
 package com.aowen.predcompanion.feature.search.impl
 
+import com.aowen.predcompanion.core.model.data.RecentSearch
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -39,7 +40,10 @@ internal fun SearchScreen(
     handleSubmitSearch: () -> Unit,
     handleClearSearch: () -> Unit,
     handleAddToRecentSearch: (PlayerInfo.PlayerDetails) -> Unit,
-    handleClearSingleRecentSearch: (String) -> Unit,
+    handleAddHeroToRecentSearch: (String) -> Unit,
+    handleAddItemToRecentSearch: (String) -> Unit,
+    handleAddBuildToRecentSearch: (String) -> Unit,
+    handleClearSingleRecentSearch: (RecentSearch) -> Unit,
     handleClearAllRecentSearches: () -> Unit,
     handlePullRefresh: () -> Unit,
     navigateToPlayerDetails: (String) -> Unit,
@@ -49,6 +53,20 @@ internal fun SearchScreen(
     navigateToBuildDetails: (String) -> Unit,
     navigateBack: () -> Unit
 ) {
+
+    // Opening a result records it, from the results and from the recent list alike
+    val openHero: (String) -> Unit = {
+        handleAddHeroToRecentSearch(it)
+        navigateToHeroDetails(it)
+    }
+    val openItem: (String) -> Unit = {
+        handleAddItemToRecentSearch(it)
+        navigateToItemDetails(it)
+    }
+    val openBuild: (String) -> Unit = {
+        handleAddBuildToRecentSearch(it)
+        navigateToBuildDetails(it)
+    }
 
     var clearAllRecentSearchesDialogIsOpen by remember {
         mutableStateOf(false)
@@ -112,6 +130,9 @@ internal fun SearchScreen(
                         uiState = uiState,
                         handleAddToRecentSearch = handleAddToRecentSearch,
                         navigateToPlayerDetails = navigateToPlayerDetails,
+                        navigateToHeroDetails = openHero,
+                        navigateToItemDetails = openItem,
+                        navigateToBuildDetails = openBuild,
                         handleClearSingleSearch = handleClearSingleRecentSearch,
                         handleOpenAlertDialog = { clearAllRecentSearchesDialogIsOpen = true }
                     )
@@ -130,12 +151,12 @@ internal fun SearchScreen(
                             HeroSearchSection(
                                 isLoading = uiState.isLoadingItemsAndHeroes,
                                 filteredHeroes = uiState.filteredHeroes,
-                                navigateToHeroDetails = navigateToHeroDetails
+                                navigateToHeroDetails = openHero
                             )
                             ItemSearchSection(
                                 isLoading = uiState.isLoadingItemsAndHeroes,
                                 filteredItems = uiState.filteredItems,
-                                navigateToItemDetails = navigateToItemDetails
+                                navigateToItemDetails = openItem
                             )
                             PlayerSearchSection(
                                 uiState = uiState,
@@ -144,7 +165,7 @@ internal fun SearchScreen(
                             )
                             BuildsSearchSection(
                                 uiState = uiState,
-                                navigateToBuildDetails = navigateToBuildDetails,
+                                navigateToBuildDetails = openBuild,
                             )
                         }
                     }
@@ -166,6 +187,9 @@ private fun SearchScreenPreview() {
             handleSubmitSearch = {},
             handleClearSearch = {},
             handleAddToRecentSearch = {},
+            handleAddHeroToRecentSearch = {},
+            handleAddItemToRecentSearch = {},
+            handleAddBuildToRecentSearch = {},
             handleClearSingleRecentSearch = {},
             handleClearAllRecentSearches = {},
             handlePullRefresh = {},

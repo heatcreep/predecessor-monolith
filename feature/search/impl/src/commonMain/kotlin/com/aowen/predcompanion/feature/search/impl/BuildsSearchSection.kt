@@ -44,7 +44,8 @@ fun BuildsSearchSection(
                     buildsState.builds.forEach { build ->
                         BuildListCard(
                             build = build,
-                            navigateToBuildDetails = navigateToBuildDetails
+                            navigateToBuildDetails = navigateToBuildDetails,
+                            outlined = true
                         )
                     }
                 }

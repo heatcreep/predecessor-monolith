@@ -6,6 +6,7 @@ import com.aowen.predcompanion.core.model.data.HeroDetails
 import com.aowen.predcompanion.core.model.data.ItemDetails
 import com.aowen.predcompanion.core.model.data.MatchDetails
 import com.aowen.predcompanion.core.model.data.PlayerInfo
+import com.aowen.predcompanion.core.model.data.RecentSearch
 import com.aowen.predcompanion.core.network.Resource
 import com.aowen.predcompanion.core.testing.fakes.repository.FakeBuildRepository
 import com.aowen.predcompanion.core.testing.fakes.repository.FakeHeroRepository
@@ -47,6 +48,13 @@ class SearchScreenViewModelTest {
         playerName = "TestPlayer",
     )
 
+    private val testPlayer get() = RecentSearch.Player(testPlayerDetails)
+    private val secondPlayer = RecentSearch.Player(
+        PlayerInfo.PlayerDetails(playerId = "player-2", playerName = "OtherPlayer")
+    )
+
+    private fun SearchScreenUiState.recentKeys() = recentSearchesList.map { it.search.key }
+
     @Before
     fun setUp() {
         buildRepository = FakeBuildRepository()
@@ -72,13 +80,13 @@ class SearchScreenViewModelTest {
 
     @Test
     fun `initial state loads recent searches`() = runTest {
-        userRecentSearchRepository.recentSearches.add(testPlayerDetails)
+        userRecentSearchRepository.recentSearches.add(testPlayer)
 
         val viewModel = createViewModel()
 
         viewModel.uiState.test {
             val state = awaitItem()
-            assertEquals(listOf(testPlayerDetails), state.recentSearchesList)
+            assertEquals(listOf(testPlayer.key), state.recentKeys())
             assertEquals(false, state.isLoadingRecentSearches)
         }
     }
@@ -256,29 +264,25 @@ class SearchScreenViewModelTest {
 
     @Test
     fun `handleClearSingleRecentSearch removes from list`() = runTest {
-        val secondPlayer = testPlayerDetails.copy(playerId = "player-2", playerName = "OtherPlayer")
-        userRecentSearchRepository.recentSearches.add(testPlayerDetails)
+        userRecentSearchRepository.recentSearches.add(testPlayer)
         userRecentSearchRepository.recentSearches.add(secondPlayer)
 
         val viewModel = createViewModel()
 
         viewModel.uiState.test {
             val initial = awaitItem()
-            assertEquals(
-                listOf(testPlayerDetails, secondPlayer),
-                initial.recentSearchesList
-            )
+            assertEquals(listOf(testPlayer.key, secondPlayer.key), initial.recentKeys())
 
-            viewModel.handleClearSingleRecentSearch(testPlayerDetails.playerId)
+            viewModel.handleClearSingleRecentSearch(testPlayer)
 
             val state = awaitItem()
-            assertEquals(listOf(secondPlayer), state.recentSearchesList)
+            assertEquals(listOf(secondPlayer.key), state.recentKeys())
         }
     }
 
     @Test
     fun `handleClearAllRecentSearches clears list`() = runTest {
-        userRecentSearchRepository.recentSearches.add(testPlayerDetails)
+        userRecentSearchRepository.recentSearches.add(testPlayer)
 
         val viewModel = createViewModel()
 
@@ -305,7 +309,84 @@ class SearchScreenViewModelTest {
             viewModel.handleAddToRecentSearch(testPlayerDetails)
 
             val state = awaitItem()
-            assertEquals(listOf(testPlayerDetails), state.recentSearchesList)
+            assertEquals(listOf(testPlayer.key), state.recentKeys())
+        }
+    }
+
+    @Test
+    fun `searching a recent player again moves them to the top`() = runTest {
+        userRecentSearchRepository.recentSearches.add(testPlayer)
+        userRecentSearchRepository.recentSearches.add(secondPlayer)
+
+        val viewModel = createViewModel()
+
+        viewModel.uiState.test {
+            awaitItem()
+
+            viewModel.handleAddToRecentSearch(secondPlayer.details)
+
+            assertEquals(listOf(secondPlayer.key, testPlayer.key), awaitItem().recentKeys())
+        }
+    }
+
+    @Test
+    fun `opening a hero or an item adds it to recent searches`() = runTest {
+        heroRepository.emitHeroes(listOf(HeroDetails(id = "1", displayName = "Dekker")))
+        itemRepository.emitItems(listOf(ItemDetails(id = "7", name = "blade", displayName = "Blade")))
+        val viewModel = createViewModel()
+
+        viewModel.uiState.test {
+            awaitItem()
+
+            viewModel.handleAddHeroToRecentSearch("1")
+            assertEquals(listOf("hero:1"), awaitItem().recentKeys())
+
+            viewModel.handleAddItemToRecentSearch("blade")
+            val results = awaitItem().recentSearchesList
+            assertEquals("Blade", (results[0] as RecentSearchResult.Item).item.displayName)
+            assertEquals("Dekker", (results[1] as RecentSearchResult.Hero).hero.displayName)
+        }
+    }
+
+    @Test
+    fun `opening a found build adds it to recent searches`() = runTest {
+        buildRepository.buildsToReturn = Resource.Success(listOf(mockk<HeroBuild>(relaxed = true)))
+        every { buildListItemUiMapper.buildFrom(any()) } returns BuildUiListItem(
+            buildId = "9",
+            title = "My build",
+            author = "someone",
+            role = null,
+            heroId = 1,
+            buildItems = listOf(ItemDetails(imageSrc = "item.png")),
+        )
+        heroRepository.emitHeroes(listOf(HeroDetails(id = "1", displayName = "Dekker")))
+        itemRepository.emitItems(listOf(ItemDetails(id = "7", name = "blade", displayName = "Blade")))
+        val viewModel = createViewModel()
+
+        viewModel.uiState.test {
+            awaitItem()
+            viewModel.setSearchValue("build")
+            viewModel.handleSubmitSearch()
+            advanceUntilIdle()
+
+            viewModel.handleAddBuildToRecentSearch("9")
+            advanceUntilIdle()
+
+            val result = expectMostRecentItem().recentSearchesList.single() as RecentSearchResult.Build
+            assertEquals("My build", result.build.title)
+            assertEquals(listOf("item.png"), result.build.buildItems.map { it.imageSrc })
+        }
+    }
+
+    @Test
+    fun `a saved hero the game no longer has is not shown`() = runTest {
+        userRecentSearchRepository.recentSearches.add(RecentSearch.Hero("gone"))
+        userRecentSearchRepository.recentSearches.add(testPlayer)
+
+        val viewModel = createViewModel()
+
+        viewModel.uiState.test {
+            assertEquals(listOf(testPlayer.key), awaitItem().recentKeys())
         }
     }
 

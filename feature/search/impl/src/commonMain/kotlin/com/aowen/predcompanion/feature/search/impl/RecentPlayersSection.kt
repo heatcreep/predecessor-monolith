@@ -1,5 +1,9 @@
 package com.aowen.predcompanion.feature.search.impl
 
+import com.aowen.predcompanion.core.model.data.RecentSearch
+import com.aowen.predcompanion.core.ui.cards.builds.BuildListCard
+import com.aowen.predcompanion.core.ui.shared.HeroResultCard
+import com.aowen.predcompanion.core.ui.shared.ItemResultCard
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -24,8 +28,11 @@ fun RecentPlayersSection(
     uiState: SearchScreenUiState,
     handleOpenAlertDialog: () -> Unit = {},
     handleAddToRecentSearch: (PlayerInfo.PlayerDetails) -> Unit = {},
-    handleClearSingleSearch: (String) -> Unit = {},
-    navigateToPlayerDetails: (String) -> Unit = {}
+    handleClearSingleSearch: (RecentSearch) -> Unit = {},
+    navigateToPlayerDetails: (String) -> Unit = {},
+    navigateToHeroDetails: (String) -> Unit = {},
+    navigateToItemDetails: (String) -> Unit = {},
+    navigateToBuildDetails: (String) -> Unit = {}
 ) {
     Column {
         Row(
@@ -72,19 +79,36 @@ fun RecentPlayersSection(
                     Column(
                         verticalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
-                        uiState.recentSearchesList.forEach { player ->
-                            player?.let {
-                                PlayerResultCard(
-                                    playerDetails = player,
-                                    handleClearSingleSearch = {
-                                        handleClearSingleSearch(player.playerId)
-                                    },
+                        uiState.recentSearchesList.forEach { result ->
+                            val remove = { handleClearSingleSearch(result.search) }
+                            when (result) {
+                                is RecentSearchResult.Player -> PlayerResultCard(
+                                    playerDetails = result.details,
+                                    handleClearSingleSearch = remove,
                                     navigateToPlayerDetails = {
-                                        handleAddToRecentSearch(player)
-                                        navigateToPlayerDetails(player.playerId)
+                                        handleAddToRecentSearch(result.details)
+                                        navigateToPlayerDetails(it)
                                     }
                                 )
 
+                                is RecentSearchResult.Hero -> HeroResultCard(
+                                    heroDetails = result.hero,
+                                    navigateToHeroDetails = navigateToHeroDetails,
+                                    onRemove = remove
+                                )
+
+                                is RecentSearchResult.Item -> ItemResultCard(
+                                    itemDetails = result.item,
+                                    navigateToItemDetails = navigateToItemDetails,
+                                    onRemove = remove
+                                )
+
+                                is RecentSearchResult.Build -> BuildListCard(
+                                    build = result.build,
+                                    navigateToBuildDetails = navigateToBuildDetails,
+                                    onRemove = remove,
+                                    outlined = true
+                                )
                             }
                         }
                     }

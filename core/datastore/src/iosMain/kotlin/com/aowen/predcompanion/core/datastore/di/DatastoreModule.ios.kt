@@ -3,6 +3,8 @@ package com.aowen.predcompanion.core.datastore.di
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.core.Preferences
+import com.aowen.predcompanion.core.datastore.RecentSearchPreferences
+import com.aowen.predcompanion.core.datastore.RecentSearchPreferencesImpl
 import com.aowen.predcompanion.core.datastore.ThemePreferences
 import com.aowen.predcompanion.core.datastore.ThemePreferencesImpl
 import com.aowen.predcompanion.core.datastore.UserPreferencesManager
@@ -18,6 +20,9 @@ import platform.Foundation.NSUserDomainMask
 actual val datastoreModule: Module = module {
     single<UserPreferencesManager> {
         UserPreferencesManagerImpl(createPreferences("user_preferences"))
+    }
+    single<RecentSearchPreferences> {
+        RecentSearchPreferencesImpl(createPreferences("recent_searches"))
     }
     single<ThemePreferences> { ThemePreferencesImpl(createPreferences("theme_preferences")) }
 }

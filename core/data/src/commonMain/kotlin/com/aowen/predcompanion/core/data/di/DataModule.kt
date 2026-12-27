@@ -15,7 +15,7 @@ import com.aowen.predcompanion.core.data.repository.matches.MatchRepository
 import com.aowen.predcompanion.core.data.repository.matches.OmedaCityMatchRepository
 import com.aowen.predcompanion.core.data.repository.players.OmedaCityPlayerRepository
 import com.aowen.predcompanion.core.data.repository.players.PlayerRepository
-import com.aowen.predcompanion.core.data.repository.user.NetworkUserRecentSearchRepository
+import com.aowen.predcompanion.core.data.repository.user.LocalUserRecentSearchRepository
 import com.aowen.predcompanion.core.data.repository.user.OfflineFirstUserRepository
 import com.aowen.predcompanion.core.data.repository.user.UserRecentSearchRepository
 import com.aowen.predcompanion.core.data.repository.user.UserRepository
@@ -36,7 +36,7 @@ val dataModule = module {
 
     singleOf(::PredGgAuthTokenProvider) bind AuthTokenProvider::class
     singleOf(::OfflineFirstUserRepository) bind UserRepository::class
-    singleOf(::NetworkUserRecentSearchRepository) bind UserRecentSearchRepository::class
+    singleOf(::LocalUserRecentSearchRepository) bind UserRecentSearchRepository::class
     singleOf(::OmedaCityHeroRepository) bind HeroRepository::class
     singleOf(::OmedaCityPlayerRepository) bind PlayerRepository::class
     singleOf(::OmedaCityMatchRepository) bind MatchRepository::class

@@ -3,7 +3,6 @@ package com.aowen.predcompanion.core.ui.shared
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -13,8 +12,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -88,96 +85,74 @@ fun HeroSearchSection(
 fun HeroResultCard(
     modifier: Modifier = Modifier,
     heroDetails: HeroDetails,
-    navigateToHeroDetails: (String) -> Unit = { _ -> }
+    navigateToHeroDetails: (String) -> Unit = { _ -> },
+    onRemove: (() -> Unit)? = null
 ) {
-
-
-    Card(
-        modifier = modifier
-            .fillMaxWidth()
-            .clickable {
-                navigateToHeroDetails(
-                    heroDetails.id
-                )
-            }
-            .border(
-                1.dp,
-                MaterialTheme.colorScheme.secondary,
-                RoundedCornerShape(4.dp)
-            ),
-        shape = RoundedCornerShape(4.dp),
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.primaryContainer,
-
-            )
+    SearchResultCard(
+        modifier = modifier,
+        onClick = { navigateToHeroDetails(heroDetails.id) }
     ) {
         Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(8.dp),
-            horizontalArrangement = Arrangement.SpaceBetween,
+            modifier = Modifier.weight(1f),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Row(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                // Hero Image
-                AsyncImage(
-                    modifier = Modifier
-                        .size(64.dp)
-                        .clip(CircleShape)
-                        .border(
-                            width = 1.dp,
-                            color = MaterialTheme.colorScheme.secondary,
-                            shape = CircleShape
-                        ),
-                    contentScale = ContentScale.Crop,
-                    model = heroDetails.imageUrl,
-                    contentDescription = null
+            // Hero Image
+            AsyncImage(
+                modifier = Modifier
+                    .size(SearchResultImageSize)
+                    .clip(CircleShape)
+                    .border(
+                        width = 1.dp,
+                        color = MaterialTheme.colorScheme.secondary,
+                        shape = CircleShape
+                    ),
+                contentScale = ContentScale.Crop,
+                model = heroDetails.imageUrl,
+                contentDescription = null
+            )
+            Column {
+                // Hero Name
+                Text(
+                    text = heroDetails.displayName,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.secondary
                 )
-                Column {
-                    // Hero Name
-                    Text(
-                        text = heroDetails.displayName,
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.secondary
-                    )
-                    Spacer(modifier = Modifier.size(4.dp))
-                    Row(
-                        horizontalArrangement = Arrangement.spacedBy(4.dp)
-                    ) {
-                        // Carry, Offlane, etc.
-                        heroDetails.roles.forEach { role ->
-                            Text(
-                                text = role.name,
-                                modifier = Modifier
-                                    .background(
-                                        MaterialTheme.colorScheme.secondary,
-                                        RoundedCornerShape(4.dp)
-                                    )
-                                    .padding(4.dp),
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.primary
-                            )
-                        }
-                        // Sharpshooter, Fighter, etc.
-                        heroDetails.classes.forEach { heroClass ->
-                            Text(
-                                text = heroClass.name,
-                                modifier = Modifier
-                                    .background(
-                                        BadgeBlueGreen,
-                                        RoundedCornerShape(4.dp)
-                                    )
-                                    .padding(4.dp),
-                                style = MaterialTheme.typography.bodySmall,
-                                color = NeroBlack
-                            )
-                        }
+                Spacer(modifier = Modifier.size(4.dp))
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    // Carry, Offlane, etc.
+                    heroDetails.roles.forEach { role ->
+                        Text(
+                            text = role.name,
+                            modifier = Modifier
+                                .background(
+                                    MaterialTheme.colorScheme.secondary,
+                                    RoundedCornerShape(4.dp)
+                                )
+                                .padding(4.dp),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.primary
+                        )
+                    }
+                    // Sharpshooter, Fighter, etc.
+                    heroDetails.classes.forEach { heroClass ->
+                        Text(
+                            text = heroClass.name,
+                            modifier = Modifier
+                                .background(
+                                    BadgeBlueGreen,
+                                    RoundedCornerShape(4.dp)
+                                )
+                                .padding(4.dp),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = NeroBlack
+                        )
                     }
                 }
             }
         }
+        onRemove?.let { RemoveSearchButton(it) }
     }
 }
