@@ -18,6 +18,7 @@ fragment GuideFragment on Guide {
         id
         title
         primary
+        abilityOrder
         items {
             id
         }

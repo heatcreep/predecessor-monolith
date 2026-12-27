@@ -190,19 +190,19 @@ fun BuildDetailsScreen(
                     }
                     Spacer(modifier = Modifier.size(16.dp))
                     // Skill Order Row
-                    Text(
-                        text = "Skill Order",
-                        style = MaterialTheme.typography.titleSmall,
-                        color = MaterialTheme.colorScheme.secondary
-                    )
-                    Spacer(modifier = Modifier.size(8.dp))
                     buildDetails.skillOrder?.let {
+                        Text(
+                            text = "Skill Order",
+                            style = MaterialTheme.typography.titleSmall,
+                            color = MaterialTheme.colorScheme.secondary
+                        )
+                        Spacer(modifier = Modifier.size(8.dp))
                         SkillOrderScrollableRow(
                             skillOrder = it,
                             console = console
                         )
+                        Spacer(modifier = Modifier.size(16.dp))
                     }
-                    Spacer(modifier = Modifier.size(16.dp))
                     // Modules Section
                     buildDetails.modules.forEach { module ->
                         Text(

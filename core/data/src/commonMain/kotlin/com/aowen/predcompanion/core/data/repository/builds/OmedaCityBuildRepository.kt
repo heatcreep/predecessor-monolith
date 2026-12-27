@@ -8,6 +8,7 @@ import kotlin.time.Clock
 import com.aowen.predcompanion.core.network.BuildsRequest
 import com.aowen.predcompanion.core.network.BuildSort
 import com.aowen.predcompanion.core.network.apollo.fragment.GuideFragment
+import com.aowen.predcompanion.core.network.apollo.type.AbilityKey
 import com.aowen.predcompanion.core.network.safeGraphQlCall
 import com.aowen.predcompanion.core.model.data.toOneDecimalString
 
@@ -93,5 +94,20 @@ private fun GuideFragment.asHeroBuild(): HeroBuild {
         createdAt = createdAt.toString(),
         updatedAt = updatedAt.toString(),
         version = version.name,
+        skillOrder = skillOrderOf(
+            (listOfNotNull(primaryModule) + modules).map { it.abilityOrder }
+        ),
     )
 }
+
+/** The rows of the skill grid, from the first of [abilityOrders] that has one. */
+internal fun skillOrderOf(abilityOrders: List<List<AbilityKey>?>): List<Int>? =
+    abilityOrders.firstOrNull { !it.isNullOrEmpty() }?.map {
+        when (it) {
+            AbilityKey.PRIMARY -> 1
+            AbilityKey.SECONDARY -> 2
+            AbilityKey.ULTIMATE -> 3
+            AbilityKey.ALTERNATE -> 4
+            else -> 0
+        }
+    }
