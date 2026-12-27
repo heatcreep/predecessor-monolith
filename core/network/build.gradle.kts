@@ -1,38 +1,32 @@
-import com.android.build.api.variant.BuildConfigField
 import com.aowen.predcompanion.getEnvironmentVariable
 
 plugins {
-    alias(libs.plugins.predcompanion.android.library)
-    alias(libs.plugins.predcompanion.koin)
+    alias(libs.plugins.predcompanion.kmp.library)
     alias(libs.plugins.apollo.graphql)
-    id("kotlinx-serialization")
+    alias(libs.plugins.kotlin.serialization)
 }
 
 kotlin {
     compilerOptions {
         freeCompilerArgs.add("-opt-in=kotlin.time.ExperimentalTime")
     }
-}
 
-android {
-    buildFeatures {
-        buildConfig = true
+    android {
+        namespace = "com.aowen.predcompanion.core.network"
     }
-    namespace = "com.aowen.predcompanion.core.network"
-}
 
-dependencies {
-    implementation(project(":core:model"))
-    implementation(project(":core:common"))
-
-    implementation(libs.kotlinx.serialization.json)
-
-    // AppAuth
-    implementation("net.openid:appauth:0.11.1")
-
-    // apollo
-    api(libs.apollo.runtime)
-
+    sourceSets {
+        commonMain.dependencies {
+            implementation(project(":core:model"))
+            implementation(project(":core:common"))
+            implementation(libs.kotlinx.serialization.json)
+            implementation(libs.koin.core)
+            api(libs.apollo.runtime)
+        }
+        commonTest.dependencies {
+            implementation(libs.kotlinx.coroutines.test)
+        }
+    }
 }
 
 val predGgToken = project.provider {
@@ -45,22 +39,8 @@ apollo {
         introspection {
             headers.put("Authorization", predGgToken.map { "Bearer $it" })
             endpointUrl.set("https://pred.gg/gql")
-            schemaFile.set(file("src/main/graphql/schema.graphqls"))
+            schemaFile.set(file("src/commonMain/graphql/schema.graphqls"))
         }
         mapScalar("DateTime", "kotlin.time.Instant")
-    }
-}
-
-val authBaseUrl = project.provider {
-    project.getEnvironmentVariable("AUTH_BASE_URL") ?: "http://example.com"
-}
-
-
-
-androidComponents {
-    onVariants {
-        it.buildConfigFields!!.put("AUTH_BASE_URL", authBaseUrl.map { value ->
-            BuildConfigField(type = "String", value = "\"$value\"", comment = null)
-        })
     }
 }

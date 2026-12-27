@@ -25,6 +25,8 @@ import com.aowen.predcompanion.core.database.di.databaseModule
 import com.aowen.predcompanion.core.datastore.di.datastoreModule
 import com.aowen.predcompanion.core.network.AuthTokenProvider
 import com.aowen.predcompanion.core.network.di.networkModule
+import net.openid.appauth.AuthorizationService
+import org.koin.android.ext.koin.androidContext
 import org.koin.core.module.dsl.singleOf
 import org.koin.dsl.bind
 import org.koin.dsl.module
@@ -32,6 +34,7 @@ import org.koin.dsl.module
 val dataModule = module {
     includes(networkModule, databaseModule, datastoreModule)
 
+    single { AuthorizationService(androidContext()) }
     singleOf(::AppAuthRepository) bind NewAuthRepository::class
     singleOf(::PredGgAuthTokenProvider) bind AuthTokenProvider::class
     singleOf(::OfflineFirstUserRepository) bind UserRepository::class

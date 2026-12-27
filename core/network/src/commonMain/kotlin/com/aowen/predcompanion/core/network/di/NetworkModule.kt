@@ -10,14 +10,11 @@ import com.apollographql.apollo.api.CustomScalarAdapters
 import com.apollographql.apollo.api.json.JsonReader
 import com.apollographql.apollo.api.json.JsonWriter
 import kotlin.time.Instant
-import net.openid.appauth.AuthorizationService
-import org.koin.android.ext.koin.androidContext
 import org.koin.core.module.dsl.singleOf
 import org.koin.dsl.bind
 import org.koin.dsl.module
 
 val networkModule = module {
-    single { AuthorizationService(androidContext()) }
     singleOf(::AuthApolloInterceptor)
     single<ApolloClient> {
         ApolloClient.Builder()
