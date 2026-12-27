@@ -35,8 +35,6 @@ include(":core:testing")
 include(":core:ui")
 
 // Feature module scaffolding (ready for extraction after core layer decoupling)
-include(":feature:auth:api")
-include(":feature:auth:impl")
 include(":feature:builds:api")
 include(":feature:builds:impl")
 include(":feature:collections:api")
