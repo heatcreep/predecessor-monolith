@@ -8,7 +8,6 @@ import com.aowen.predcompanion.core.data.model.MatchHistoryTarget
 import com.aowen.predcompanion.core.model.data.MatchHistoryItem
 import com.apollographql.apollo.ApolloClient
 import kotlinx.coroutines.flow.Flow
-import javax.inject.Inject
 
 interface MatchHistoryRepository {
     fun getMatchHistoryFor(
@@ -18,7 +17,7 @@ interface MatchHistoryRepository {
     fun invalidate()
 }
 
-class MatchHistoryRepositoryImpl @Inject constructor(
+class MatchHistoryRepositoryImpl(
     private val apolloClient: ApolloClient,
 ) : MatchHistoryRepository {
 

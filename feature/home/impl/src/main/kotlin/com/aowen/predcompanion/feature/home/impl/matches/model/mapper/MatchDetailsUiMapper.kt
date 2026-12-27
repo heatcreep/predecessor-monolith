@@ -4,9 +4,8 @@ import com.aowen.predcompanion.core.model.data.MatchDetails
 import com.aowen.predcompanion.core.ui.model.mapper.MatchDetailsPlayerCardUiMapper
 import com.aowen.predcompanion.feature.home.impl.matches.model.MatchDetailsUiModel
 import com.aowen.predcompanion.feature.home.impl.matches.model.MatchTeamUiModel
-import javax.inject.Inject
 
-class MatchDetailsUiMapper @Inject constructor(
+class MatchDetailsUiMapper(
     private val matchDetailsPlayerCardUiMapper: MatchDetailsPlayerCardUiMapper
 ) {
 

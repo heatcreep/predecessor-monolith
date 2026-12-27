@@ -13,14 +13,12 @@ import com.aowen.predcompanion.core.model.data.ItemDetails
 import com.aowen.predcompanion.core.ui.utils.filterOrOriginal
 import com.aowen.predcompanion.feature.collections.impl.ui.data.toUiModel
 import com.aowen.predcompanion.feature.collections.impl.ui.model.EternalListItemUiModel
-import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
-import javax.inject.Inject
 
 sealed interface HeroCollectionState {
     data object Loading : HeroCollectionState
@@ -53,8 +51,7 @@ data class CollectionScreenUiState(
     val selectedTabIndex: Int = 0
 )
 
-@HiltViewModel
-class CollectionsScreenViewModel @Inject constructor(
+class CollectionsScreenViewModel(
     omedaCityHeroRepository: HeroRepository,
     eternalRepository: EternalRepository,
     itemRepository: ItemRepository,

@@ -1,5 +1,6 @@
 package com.aowen.predcompanion.core.ui.model.mapper
 
+import com.aowen.predcompanion.core.ui.resources.drawableId
 import android.content.Context
 import com.aowen.predcompanion.core.data.model.getKda
 import com.aowen.predcompanion.core.data.repository.heroes.HeroRepository
@@ -10,13 +11,11 @@ import com.aowen.predcompanion.core.ui.R
 import com.aowen.predcompanion.core.ui.model.MatchListItemUiModel
 import com.aowen.predcompanion.core.ui.model.VpChangeUiModel
 import com.aowen.predcompanion.ui.utils.handleTimeSinceMatch
-import dagger.hilt.android.qualifiers.ApplicationContext
 import java.util.Locale
-import javax.inject.Inject
 import com.aowen.predcompanion.core.resources.R as coreResources
 
-class MatchListItemUiMapper @Inject constructor(
-    @param:ApplicationContext private val context: Context,
+class MatchListItemUiMapper(
+    private val context: Context,
     private val heroRepository: HeroRepository,
 ) {
 

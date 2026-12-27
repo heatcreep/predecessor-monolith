@@ -2,20 +2,7 @@ package com.aowen.predcompanion.core.database.model
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey
-import kotlinx.serialization.KSerializer
 import kotlinx.serialization.Serializable
-import kotlinx.serialization.descriptors.PrimitiveKind
-import kotlinx.serialization.descriptors.PrimitiveSerialDescriptor
-import kotlinx.serialization.encoding.Decoder
-import kotlinx.serialization.encoding.Encoder
-import java.math.BigDecimal
-
-private object BigDecimalSerializer : KSerializer<BigDecimal> {
-    override val descriptor = PrimitiveSerialDescriptor("BigDecimal", PrimitiveKind.STRING)
-    override fun deserialize(decoder: Decoder): BigDecimal = BigDecimal(decoder.decodeString())
-    override fun serialize(encoder: Encoder, value: BigDecimal) =
-        encoder.encodeString(value.toPlainString())
-}
 
 @Serializable
 @Entity(tableName = "hero_details")
@@ -44,14 +31,14 @@ data class AbilityDetailsEntity(
 
 @Serializable
 data class HeroBaseStatsEntity(
-    val maxHealth: List<@Serializable(with = BigDecimalSerializer::class) BigDecimal> = emptyList(),
-    val healthRegen: List<@Serializable(with = BigDecimalSerializer::class) BigDecimal> = emptyList(),
-    val maxMana: List<@Serializable(with = BigDecimalSerializer::class) BigDecimal> = emptyList(),
-    val manaRegen: List<@Serializable(with = BigDecimalSerializer::class) BigDecimal> = emptyList(),
-    val attackSpeed: List<@Serializable(with = BigDecimalSerializer::class) BigDecimal> = emptyList(),
-    val physicalArmor: List<@Serializable(with = BigDecimalSerializer::class) BigDecimal> = emptyList(),
-    val magicalArmor: List<@Serializable(with = BigDecimalSerializer::class) BigDecimal> = emptyList(),
-    val physicalPower: List<@Serializable(with = BigDecimalSerializer::class) BigDecimal> = emptyList(),
+    val maxHealth: List<Double> = emptyList(),
+    val healthRegen: List<Double> = emptyList(),
+    val maxMana: List<Double> = emptyList(),
+    val manaRegen: List<Double> = emptyList(),
+    val attackSpeed: List<Double> = emptyList(),
+    val physicalArmor: List<Double> = emptyList(),
+    val magicalArmor: List<Double> = emptyList(),
+    val physicalPower: List<Double> = emptyList(),
     val movementSpeed: Float = 0f,
     val cleave: Float = 0f,
     val attackRange: Float = 0f,

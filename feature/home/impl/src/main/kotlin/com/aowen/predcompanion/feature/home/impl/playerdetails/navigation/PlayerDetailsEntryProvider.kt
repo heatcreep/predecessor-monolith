@@ -1,6 +1,7 @@
 package com.aowen.predcompanion.feature.home.impl.playerdetails.navigation
 
-import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import org.koin.compose.viewmodel.koinViewModel
+import org.koin.core.parameter.parametersOf
 import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavKey
 import com.aowen.predcompanion.feature.collections.api.navigation.navigateToHeroDetails
@@ -14,7 +15,7 @@ import com.aowen.predcompanion.navigation.Navigator
 fun EntryProviderScope<NavKey>.playerDetailsEntry(navigator: Navigator) {
     entry<PlayerDetailsNavKey> { navKey ->
         val viewModel =
-            hiltViewModel<PlayerDetailsViewModel, PlayerDetailsViewModel.Factory> { it.create(navKey.playerId) }
+            koinViewModel<PlayerDetailsViewModel> { parametersOf(navKey.playerId) }
         PlayerDetailsRoute(
             viewModel = viewModel,
             navigateBack = { navigator.goBack() },

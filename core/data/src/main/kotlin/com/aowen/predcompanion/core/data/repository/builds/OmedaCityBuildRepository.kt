@@ -6,9 +6,8 @@ import com.aowen.predcompanion.core.network.Resource
 import com.aowen.predcompanion.core.network.apollo.fragment.GuideFragment
 import com.aowen.predcompanion.core.network.safeGraphQlCall
 import java.util.Locale
-import javax.inject.Inject
 
-class OmedaCityBuildRepository @Inject constructor(
+class OmedaCityBuildRepository(
     private val predGGNetwork: PredGGNetworkDataSource,
 ) : BuildRepository {
 

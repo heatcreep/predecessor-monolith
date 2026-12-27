@@ -1,6 +1,6 @@
 plugins {
     alias(libs.plugins.predcompanion.android.library)
-    alias(libs.plugins.predcompanion.hilt)
+    alias(libs.plugins.predcompanion.koin)
 }
 
 android {

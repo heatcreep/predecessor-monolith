@@ -1,5 +1,6 @@
 package com.aowen.predcompanion.core.ui.cards.builds
 
+import com.aowen.predcompanion.core.ui.resources.drawableId
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border

@@ -1,5 +1,7 @@
 package com.aowen.predcompanion.feature.home.impl.navigation
 
+import org.koin.compose.viewmodel.koinViewModel
+import org.koin.core.parameter.parametersOf
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -8,7 +10,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.ui.Modifier
-import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavKey
 import com.aowen.predcompanion.feature.collections.api.navigation.navigateToHeroDetails
@@ -22,9 +23,7 @@ import com.aowen.predcompanion.ui.components.MonolithTopAppBar
 
 fun EntryProviderScope<NavKey>.matchesEntry(navigator: Navigator) {
     entry<MatchDetailsNavKey> { navKey ->
-        val viewModel = hiltViewModel<MatchDetailsViewModel, MatchDetailsViewModel.Factory> {
-            it.create(navKey.matchId)
-        }
+        val viewModel = koinViewModel<MatchDetailsViewModel> { parametersOf(navKey.matchId) }
         Scaffold(
             topBar = {
                 MonolithTopAppBar(

@@ -16,8 +16,6 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
-import javax.inject.Inject
-import javax.inject.Singleton
 
 sealed interface UserState {
     data object Loading : UserState
@@ -40,8 +38,7 @@ interface UserRepository {
 }
 
 @OptIn(ExperimentalCoroutinesApi::class)
-@Singleton
-class OfflineFirstUserRepository @Inject constructor(
+class OfflineFirstUserRepository(
     private val predGGNetwork: PredGGNetworkDataSource,
     private val currentUserDao: CurrentUserDao,
     private val authStore: AuthStateDataStore,

@@ -1,5 +1,7 @@
 package com.aowen.predcompanion.feature.collections.impl
 
+import com.aowen.predcompanion.core.ui.resources.simpleDrawableId
+import com.aowen.predcompanion.core.ui.resources.iconRes
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing

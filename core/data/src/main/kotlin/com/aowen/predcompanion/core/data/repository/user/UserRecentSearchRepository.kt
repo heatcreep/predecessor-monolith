@@ -1,7 +1,6 @@
 package com.aowen.predcompanion.core.data.repository.user
 
 import com.aowen.predcompanion.core.model.data.PlayerInfo
-import javax.inject.Inject
 
 interface UserRecentSearchRepository {
 
@@ -12,7 +11,7 @@ interface UserRecentSearchRepository {
     suspend fun removeAllRecentSearches()
 }
 
-class NetworkUserRecentSearchRepository @Inject constructor() : UserRecentSearchRepository {
+class NetworkUserRecentSearchRepository() : UserRecentSearchRepository {
 
     override suspend fun getRecentSearches(): List<PlayerInfo.PlayerDetails> = emptyList()
 

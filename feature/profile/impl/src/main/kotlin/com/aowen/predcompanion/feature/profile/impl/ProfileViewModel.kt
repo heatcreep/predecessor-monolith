@@ -19,7 +19,6 @@ import com.aowen.predcompanion.core.ui.model.PlayerProfileCardUiModel
 import com.aowen.predcompanion.core.ui.model.mapper.MatchListItemUiMapper
 import com.aowen.predcompanion.core.ui.model.toHeroStatisticsUiModel
 import com.aowen.predcompanion.core.ui.model.toPlayerProfileCardUiModel
-import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -32,7 +31,6 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 sealed interface HeroStatsUiState {
     data object Loading : HeroStatsUiState
@@ -65,8 +63,7 @@ sealed interface UserUiState {
     ) : UserUiState
 }
 
-@HiltViewModel
-class ProfileViewModel @Inject constructor(
+class ProfileViewModel(
     private val userPreferencesDataStore: UserPreferencesManager,
     private val themePreferences: ThemePreferences,
     private val userRepository: UserRepository,

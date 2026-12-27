@@ -15,7 +15,6 @@ import net.openid.appauth.AuthorizationResponse
 import net.openid.appauth.AuthorizationService
 import net.openid.appauth.AuthorizationServiceConfiguration
 import net.openid.appauth.ResponseTypeValues
-import javax.inject.Inject
 import kotlin.coroutines.resume
 
 interface NewAuthRepository {
@@ -29,7 +28,7 @@ interface NewAuthRepository {
     suspend fun freshAccessToken(): String?
 }
 
-class AppAuthRepository @Inject constructor(
+class AppAuthRepository(
     private val authService: AuthorizationService,
     private val store: AuthStateDataStore,
 ) : NewAuthRepository {

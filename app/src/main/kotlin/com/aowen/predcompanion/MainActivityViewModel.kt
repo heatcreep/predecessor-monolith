@@ -5,11 +5,9 @@ import androidx.lifecycle.viewModelScope
 import com.aowen.predcompanion.core.data.repository.eternals.EternalRepository
 import com.aowen.predcompanion.core.data.repository.heroes.HeroRepository
 import com.aowen.predcompanion.core.data.repository.items.ItemRepository
-import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 sealed interface AppDataState {
     data class Loading(val message: String) : AppDataState
@@ -17,8 +15,7 @@ sealed interface AppDataState {
     data class Error(val message: String) : AppDataState
 }
 
-@HiltViewModel
-class MainActivityViewModel @Inject constructor(
+class MainActivityViewModel(
     private val itemRepository: ItemRepository,
     private val heroRepository: HeroRepository,
     private val eternalRepository: EternalRepository

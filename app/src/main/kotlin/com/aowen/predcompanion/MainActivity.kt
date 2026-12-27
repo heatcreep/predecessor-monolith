@@ -4,7 +4,8 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.activity.viewModels
+import org.koin.android.ext.android.inject
+import org.koin.androidx.viewmodel.ext.android.viewModel
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -28,23 +29,14 @@ import com.aowen.predcompanion.ui.MonolithApp
 import com.aowen.predcompanion.ui.SignInScreen
 import com.aowen.predcompanion.ui.components.FullScreenErrorWithRetry
 import com.aowen.predcompanion.core.ui.components.FullScreenLoadingIndicator
-import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
-@AndroidEntryPoint
 class MainActivity : ComponentActivity() {
 
-    @Inject
-    lateinit var userRepository: UserRepository
-
-    @Inject
-    lateinit var newAuthRepository: NewAuthRepository
-
-    @Inject
-    lateinit var themePreferences: ThemePreferences
-
-    private val viewModel: MainActivityViewModel by viewModels()
+    private val userRepository: UserRepository by inject()
+    private val newAuthRepository: NewAuthRepository by inject()
+    private val themePreferences: ThemePreferences by inject()
+    private val viewModel: MainActivityViewModel by viewModel()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()

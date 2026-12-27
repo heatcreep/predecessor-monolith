@@ -5,7 +5,7 @@ plugins {
     alias(libs.plugins.predcompanion.android.application)
     alias(libs.plugins.predcompanion.android.application.compose)
     alias(libs.plugins.predcompanion.android.application.firebase)
-    alias(libs.plugins.predcompanion.hilt)
+    alias(libs.plugins.predcompanion.koin)
     alias(libs.plugins.firebase.crashlytics)
     alias(libs.plugins.google.services)
     alias(libs.plugins.kotlin.serialization)
@@ -106,13 +106,12 @@ dependencies {
     // Navigation
     implementation(libs.androidx.navigation3.ui)
 
-    // Glance (App Widget)
-    implementation(libs.androidx.glance.appwidget)
-    implementation(libs.androidx.glance.material3)
+    testImplementation(libs.junit4)
+    testImplementation(libs.koin.test)
+    testImplementation("net.openid:appauth:0.11.1")
 
-    // Hilt
-    ksp(libs.hilt.compiler)
-    implementation(libs.hilt.work)
+    // Koin
+    implementation(libs.koin.compose.viewmodel)
 
     // Serialization
     implementation(libs.kotlinx.serialization.json)
@@ -120,7 +119,4 @@ dependencies {
     // Image Loading
     implementation(libs.coil.compose)
     implementation(libs.coil.network.okhttp)
-
-    // WorkManager
-    implementation(libs.androidx.work)
 }

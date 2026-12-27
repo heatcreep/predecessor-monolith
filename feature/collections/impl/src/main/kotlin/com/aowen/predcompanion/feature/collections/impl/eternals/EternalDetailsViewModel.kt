@@ -7,10 +7,6 @@ import com.aowen.predcompanion.core.data.repository.eternals.EternalRepository
 import com.aowen.predcompanion.feature.collections.impl.R
 import com.aowen.predcompanion.feature.collections.impl.ui.data.toDetailsUi
 import com.aowen.predcompanion.feature.collections.impl.ui.model.EternalDetailsUiModel
-import dagger.assisted.Assisted
-import dagger.assisted.AssistedFactory
-import dagger.assisted.AssistedInject
-import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
@@ -21,16 +17,10 @@ sealed interface EternalDetailsUiState {
     data class Error(@param:StringRes val messageResId: Int) : EternalDetailsUiState
 }
 
-@HiltViewModel(assistedFactory = EternalDetailsViewModel.Factory::class)
-class EternalDetailsViewModel @AssistedInject constructor(
-    @Assisted private val eternalId: String,
+class EternalDetailsViewModel(
+    private val eternalId: String,
     private val eternalRepository: EternalRepository
 ) : ViewModel() {
-
-    @AssistedFactory
-    interface Factory {
-        fun create(eternalId: String): EternalDetailsViewModel
-    }
 
     private var _uiState = MutableStateFlow<EternalDetailsUiState>(EternalDetailsUiState.Loading)
     val uiState: StateFlow<EternalDetailsUiState> = _uiState

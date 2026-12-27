@@ -11,7 +11,6 @@ android {
 dependencies {
     // TODO: Remove
     api(libs.androidx.compose.navigation)
-    api(libs.androidx.hilt.navigation.compose)
 
     api(libs.androidx.navigation3.runtime)
     api(libs.androidx.navigation3.ui)

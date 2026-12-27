@@ -1,5 +1,6 @@
 package com.aowen.predcompanion.core.ui.model.mapper
 
+import com.aowen.predcompanion.core.ui.resources.drawableId
 import android.content.Context
 import com.aowen.predcompanion.core.data.model.getKda
 import com.aowen.predcompanion.core.data.repository.heroes.HeroRepository
@@ -12,12 +13,10 @@ import com.aowen.predcompanion.core.ui.model.MatchDetailsPlayerCardUiModel
 import com.aowen.predcompanion.core.ui.model.PlayerPerkUiModel
 import com.aowen.predcompanion.core.ui.model.PlayerStatsUiModel
 import com.aowen.predcompanion.core.ui.model.VpChangeUiModel
-import dagger.hilt.android.qualifiers.ApplicationContext
 import java.util.Locale
-import javax.inject.Inject
 
-class MatchDetailsPlayerCardUiMapper @Inject constructor(
-    @param:ApplicationContext private val context: Context,
+class MatchDetailsPlayerCardUiMapper(
+    private val context: Context,
     private val heroRepository: HeroRepository,
     private val itemRepository: ItemRepository
 ) {

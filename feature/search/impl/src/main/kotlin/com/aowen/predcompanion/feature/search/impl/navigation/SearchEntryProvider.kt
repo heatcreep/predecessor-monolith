@@ -1,7 +1,7 @@
 package com.aowen.predcompanion.feature.search.impl.navigation
 
+import org.koin.compose.viewmodel.koinViewModel
 import androidx.compose.runtime.getValue
-import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavKey
@@ -18,7 +18,7 @@ import com.aowen.predcompanion.navigation.Navigator
 
 fun EntryProviderScope<NavKey>.searchEntry(navigator: Navigator) {
     entry<SearchNavKey> {
-        val viewModel = hiltViewModel<SearchScreenViewModel>()
+        val viewModel = koinViewModel<SearchScreenViewModel>()
         val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
         SearchScreen(

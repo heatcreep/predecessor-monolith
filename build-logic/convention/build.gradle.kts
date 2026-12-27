@@ -70,9 +70,9 @@ gradlePlugin {
             id = libs.plugins.predcompanion.jvm.library.get().pluginId
             implementationClass = "JvmLibraryConventionPlugin"
         }
-        register("hilt") {
-            id = libs.plugins.predcompanion.hilt.get().pluginId
-            implementationClass = "HiltConventionPlugin"
+        register("koin") {
+            id = libs.plugins.predcompanion.koin.get().pluginId
+            implementationClass = "KoinConventionPlugin"
         }
         register("root") {
             id = libs.plugins.predcompanion.root.get().pluginId

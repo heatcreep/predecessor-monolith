@@ -1,6 +1,5 @@
 plugins {
     alias(libs.plugins.predcompanion.android.library)
-    alias(libs.plugins.predcompanion.hilt)
 }
 
 android {
@@ -15,6 +14,4 @@ dependencies {
 
     implementation(libs.androidx.paging.runtime)
     implementation(libs.androidx.test.rules)
-    implementation(libs.hilt.android)
-    implementation(libs.hilt.android.testing)
 }

@@ -11,10 +11,6 @@ import com.aowen.predcompanion.core.model.ui.theme.Console
 import com.aowen.predcompanion.core.network.getOrThrow
 import com.aowen.predcompanion.core.ui.model.mapper.BuildListItemUiMapper
 import com.aowen.predcompanion.core.ui.model.mapper.BuildUiListItem
-import dagger.assisted.Assisted
-import dagger.assisted.AssistedFactory
-import dagger.assisted.AssistedInject
-import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -40,19 +36,13 @@ data class HeroDetailsUiState(
     val statistics: HeroStatistics = HeroStatistics(),
 )
 
-@HiltViewModel(assistedFactory = HeroDetailsViewModel.Factory::class)
-class HeroDetailsViewModel @AssistedInject constructor(
-    @Assisted private val heroId: String,
+class HeroDetailsViewModel(
+    private val heroId: String,
     private val userPreferencesDataStore: UserPreferencesManager,
     private val omedaCityHeroRepository: HeroRepository,
     private val omedaCityBuildRepository: BuildRepository,
     private val buildListItemUiMapper: BuildListItemUiMapper
 ) : ViewModel() {
-
-    @AssistedFactory
-    interface Factory {
-        fun create(heroId: String): HeroDetailsViewModel
-    }
 
     private val _uiState = MutableStateFlow(HeroDetailsUiState())
     val uiState: StateFlow<HeroDetailsUiState> = combine(

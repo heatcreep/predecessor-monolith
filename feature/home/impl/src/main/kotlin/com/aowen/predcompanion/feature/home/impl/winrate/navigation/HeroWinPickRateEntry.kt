@@ -1,7 +1,7 @@
 package com.aowen.predcompanion.feature.home.impl.winrate.navigation
 
+import org.koin.compose.viewmodel.koinViewModel
 import androidx.compose.runtime.getValue
-import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavKey
@@ -14,7 +14,7 @@ import com.aowen.predcompanion.navigation.Navigator
 
 fun EntryProviderScope<NavKey>.heroPickWinRateEntry(navigator: Navigator) {
     entry<HeroWinPickRateNavKey> {
-        val viewModel = hiltViewModel<HomeScreenViewModel>()
+        val viewModel = koinViewModel<HomeScreenViewModel>()
         val uiState by viewModel.uiState.collectAsStateWithLifecycle()
         HeroWinPickRateScreen(
             uiState = uiState,

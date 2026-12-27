@@ -5,7 +5,6 @@ import com.aowen.predcompanion.core.data.repository.items.ItemRepository
 import com.aowen.predcompanion.core.model.data.HeroBuild
 import com.aowen.predcompanion.core.model.data.HeroRole
 import com.aowen.predcompanion.core.model.data.ItemDetails
-import javax.inject.Inject
 
 data class ItemModuleUi(
     val id: String? = null,
@@ -33,7 +32,7 @@ data class BuildUiListItem(
 )
 
 
-class BuildListItemUiMapper @Inject constructor(
+class BuildListItemUiMapper(
     itemRepository: ItemRepository,
     private val heroRepository: HeroRepository,
 ) {

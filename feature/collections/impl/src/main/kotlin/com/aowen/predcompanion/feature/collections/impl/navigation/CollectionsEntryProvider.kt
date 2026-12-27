@@ -1,5 +1,7 @@
 package com.aowen.predcompanion.feature.collections.impl.navigation
 
+import org.koin.compose.viewmodel.koinViewModel
+import org.koin.core.parameter.parametersOf
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.core.tween
@@ -8,7 +10,6 @@ import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavKey
@@ -37,7 +38,7 @@ private const val ANIMATION_SPEED = 300
 
 fun EntryProviderScope<NavKey>.collectionsEntry(navigator: Navigator) {
     entry<CollectionsNavKey> {
-        val viewModel = hiltViewModel<CollectionsScreenViewModel>()
+        val viewModel = koinViewModel<CollectionsScreenViewModel>()
         val heroesScreenUiState by viewModel.uiState.collectAsStateWithLifecycle()
         CollectionsScreen(
             uiState = heroesScreenUiState,
@@ -81,9 +82,7 @@ fun EntryProviderScope<NavKey>.collectionsEntry(navigator: Navigator) {
         }
     ) { key ->
         val viewModel: HeroDetailsViewModel =
-            hiltViewModel<HeroDetailsViewModel, HeroDetailsViewModel.Factory> {
-                it.create(key.heroId)
-            }
+            koinViewModel<HeroDetailsViewModel> { parametersOf(key.heroId) }
         val uiState by viewModel.uiState.collectAsState()
         val console by viewModel.console.collectAsState()
         HeroDetailsScreen(
@@ -122,9 +121,7 @@ fun EntryProviderScope<NavKey>.collectionsEntry(navigator: Navigator) {
         }
     ) { key ->
         val viewModel: EternalDetailsViewModel =
-            hiltViewModel<EternalDetailsViewModel, EternalDetailsViewModel.Factory> {
-                it.create(key.eternalId)
-            }
+            koinViewModel<EternalDetailsViewModel> { parametersOf(key.eternalId) }
         val uiState by viewModel.uiState.collectAsStateWithLifecycle()
         EternalDetailsScreen(
             eternalDetailsUiState = uiState,
@@ -160,9 +157,7 @@ fun EntryProviderScope<NavKey>.collectionsEntry(navigator: Navigator) {
         }
     ) {
         val viewModel =
-            hiltViewModel<ItemDetailsViewModel, ItemDetailsViewModel.Factory> { factory ->
-                factory.create(it.itemName)
-            }
+            koinViewModel<ItemDetailsViewModel> { parametersOf(it.itemName) }
         val uiState by viewModel.uiState.collectAsStateWithLifecycle()
         ItemDetailsScreen(
             uiState = uiState,

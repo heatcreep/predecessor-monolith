@@ -1,5 +1,6 @@
 package com.aowen.predcompanion.feature.profile.impl.navigation
 
+import org.koin.compose.viewmodel.koinViewModel
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Search
@@ -18,7 +19,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavKey
@@ -42,7 +42,7 @@ fun EntryProviderScope<NavKey>.profileEntry(
     entry<ProfileNavKey> {
         val sheetState = rememberModalBottomSheetState()
         var showBottomSheet by remember { mutableStateOf(false) }
-        val viewModel = hiltViewModel<ProfileViewModel>()
+        val viewModel = koinViewModel<ProfileViewModel>()
         val uiState by viewModel.uiState.collectAsState()
         val matches = viewModel.matchHistory.collectAsLazyPagingItems()
         val heroStatsState by viewModel.heroStats.collectAsStateWithLifecycle()

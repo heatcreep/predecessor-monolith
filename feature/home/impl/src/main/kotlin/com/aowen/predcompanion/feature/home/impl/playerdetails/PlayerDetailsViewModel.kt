@@ -16,10 +16,6 @@ import com.aowen.predcompanion.core.ui.model.mapper.MatchListItemUiMapper
 import com.aowen.predcompanion.core.ui.model.toHeroStatisticsUiModel
 import com.aowen.predcompanion.core.ui.model.toPlayerProfileCardUiModel
 import com.apollographql.apollo.api.Optional
-import dagger.assisted.Assisted
-import dagger.assisted.AssistedFactory
-import dagger.assisted.AssistedInject
-import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -32,18 +28,12 @@ sealed interface PlayerDetailsState {
     data class Error(val errorMessage: String?) : PlayerDetailsState
 }
 
-@HiltViewModel(assistedFactory = PlayerDetailsViewModel.Factory::class)
-class PlayerDetailsViewModel @AssistedInject constructor(
-    @Assisted private val playerId: String,
+class PlayerDetailsViewModel(
+    private val playerId: String,
     private val matchHistoryRepository: MatchHistoryRepository,
     private val omedaCityPlayerRepository: PlayerRepository,
     private val matchListItemUiMapper: MatchListItemUiMapper,
 ) : ViewModel() {
-
-    @AssistedFactory
-    interface Factory {
-        fun create(@Assisted playerId: String): PlayerDetailsViewModel
-    }
 
     // Internal state only holds the one-shot data
     private val _uiState = MutableStateFlow<PlayerDetailsState>(PlayerDetailsState.Loading)

@@ -8,7 +8,6 @@ import com.aowen.predcompanion.core.model.data.HeroStatistics
 import com.aowen.predcompanion.core.model.data.ItemDetails
 import com.aowen.predcompanion.core.ui.model.mapper.BuildUiListItem
 import com.aowen.predcompanion.feature.collections.impl.herodetails.HeroDetailsUiState
-import java.math.BigDecimal
 
 val heroBuildsLoadingState = HeroDetailsUiState(
     isLoading = false,
@@ -31,14 +30,14 @@ val heroBuildsLoadingState = HeroDetailsUiState(
             )
         ),
         baseStats = HeroDetails.HeroBaseStats(
-            maxHealth = listOf(BigDecimal.TEN),
-            healthRegen = listOf(BigDecimal.TEN),
-            maxMana = listOf(BigDecimal.TEN),
-            manaRegen = listOf(BigDecimal.TEN),
-            attackSpeed = listOf(BigDecimal.TEN),
-            physicalArmor = listOf(BigDecimal.TEN),
-            magicalArmor = listOf(BigDecimal.TEN),
-            physicalPower = listOf(BigDecimal.TEN),
+            maxHealth = listOf(10.0),
+            healthRegen = listOf(10.0),
+            maxMana = listOf(10.0),
+            manaRegen = listOf(10.0),
+            attackSpeed = listOf(10.0),
+            physicalArmor = listOf(10.0),
+            magicalArmor = listOf(10.0),
+            physicalPower = listOf(10.0),
             movementSpeed = 11f,
             cleave = 1f,
             attackRange = 1f
@@ -89,14 +88,14 @@ val heroBuildsState = HeroDetailsUiState(
             )
         ),
         baseStats = HeroDetails.HeroBaseStats(
-            maxHealth = listOf(BigDecimal.TEN),
-            healthRegen = listOf(BigDecimal.TEN),
-            maxMana = listOf(BigDecimal.TEN),
-            manaRegen = listOf(BigDecimal.TEN),
-            attackSpeed = listOf(BigDecimal.TEN),
-            physicalArmor = listOf(BigDecimal.TEN),
-            magicalArmor = listOf(BigDecimal.TEN),
-            physicalPower = listOf(BigDecimal.TEN),
+            maxHealth = listOf(10.0),
+            healthRegen = listOf(10.0),
+            maxMana = listOf(10.0),
+            manaRegen = listOf(10.0),
+            attackSpeed = listOf(10.0),
+            physicalArmor = listOf(10.0),
+            magicalArmor = listOf(10.0),
+            physicalPower = listOf(10.0),
             movementSpeed = 11f,
             cleave = 1f,
             attackRange = 1f

@@ -2,7 +2,6 @@ package com.aowen.predcompanion.core.ui.model.mapper
 
 
 import com.aowen.predcompanion.core.model.data.PlayerInfo
-import javax.inject.Inject
 
 sealed interface StatLine {
 
@@ -28,7 +27,7 @@ data class PlayerProfileUiModel(
         )
 }
 
-class PlayerProfileUiMapper @Inject constructor() {
+class PlayerProfileUiMapper() {
 
     fun buildFrom(playerDetails: PlayerInfo.PlayerDetails, playerStats: PlayerInfo.PlayerStats): PlayerProfileUiModel =
         PlayerProfileUiModel(

@@ -1,5 +1,6 @@
 package com.aowen.predcompanion.feature.builds.builddetails
 
+import com.aowen.predcompanion.core.ui.resources.drawableId
 import android.content.res.Configuration
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn

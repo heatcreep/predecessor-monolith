@@ -5,9 +5,8 @@ import com.apollographql.apollo.api.http.HttpRequest
 import com.apollographql.apollo.api.http.HttpResponse
 import com.apollographql.apollo.network.http.HttpInterceptor
 import com.apollographql.apollo.network.http.HttpInterceptorChain
-import javax.inject.Inject
 
-class AuthApolloInterceptor @Inject constructor(
+class AuthApolloInterceptor(
     private val tokenProvider: AuthTokenProvider,
 ) : HttpInterceptor {
     override suspend fun intercept(

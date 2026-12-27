@@ -9,14 +9,12 @@ import com.aowen.predcompanion.core.data.repository.builds.BuildRepository
 import com.aowen.predcompanion.core.data.repository.heroes.HeroRepository
 import com.aowen.predcompanion.core.model.data.HeroRole
 import com.aowen.predcompanion.core.ui.model.mapper.BuildListItemUiMapper
-import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
-import javax.inject.Inject
 
 data class HeroDropDownUiModel(
     val id: Long,
@@ -36,8 +34,7 @@ data class BuildsUiState(
     val error: String? = null
 )
 
-@HiltViewModel
-class BuildsScreenViewModel @Inject constructor(
+class BuildsScreenViewModel(
     private val omedaCityBuildRepository: BuildRepository,
     private val omedaCityHeroRepository: HeroRepository,
     private val buildListItemUiMapper: BuildListItemUiMapper

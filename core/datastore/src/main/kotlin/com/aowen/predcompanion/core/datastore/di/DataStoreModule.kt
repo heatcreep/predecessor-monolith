@@ -1,37 +1,16 @@
 package com.aowen.predcompanion.core.datastore.di
 
-import android.content.Context
-import com.aowen.predcompanion.core.common.di.IoDispatcher
+import com.aowen.predcompanion.core.datastore.AuthStateDataStore
 import com.aowen.predcompanion.core.datastore.ThemePreferences
 import com.aowen.predcompanion.core.datastore.ThemePreferencesImpl
 import com.aowen.predcompanion.core.datastore.UserPreferencesManager
 import com.aowen.predcompanion.core.datastore.UserPreferencesManagerImpl
-import dagger.Module
-import dagger.Provides
-import dagger.hilt.InstallIn
-import dagger.hilt.android.qualifiers.ApplicationContext
-import dagger.hilt.components.SingletonComponent
-import kotlinx.coroutines.CoroutineDispatcher
-import kotlinx.coroutines.Dispatchers
-import javax.inject.Singleton
+import org.koin.android.ext.koin.androidContext
+import org.koin.core.module.dsl.singleOf
+import org.koin.dsl.module
 
-@Module
-@InstallIn(SingletonComponent::class)
-object DataStoreModule {
-
-    @Provides
-    @IoDispatcher
-    fun providesIoDispatcher(): CoroutineDispatcher = Dispatchers.IO
-
-    @Provides
-    @Singleton
-    fun providesUserPreferencesManager(@ApplicationContext appContext: Context): UserPreferencesManager {
-        return UserPreferencesManagerImpl(appContext)
-    }
-
-    @Provides
-    @Singleton
-    fun providesThemePreferences(@ApplicationContext appContext: Context): ThemePreferences {
-        return ThemePreferencesImpl(appContext)
-    }
+val datastoreModule = module {
+    singleOf(::AuthStateDataStore)
+    single<UserPreferencesManager> { UserPreferencesManagerImpl(androidContext()) }
+    single<ThemePreferences> { ThemePreferencesImpl(androidContext()) }
 }

@@ -1,6 +1,6 @@
 package com.aowen.predcompanion.feature.home.impl.navigation
 
-import androidx.hilt.navigation.compose.hiltViewModel
+import org.koin.compose.viewmodel.koinViewModel
 import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavKey
 import com.aowen.predcompanion.feature.collections.api.navigation.navigateToHeroDetails
@@ -15,7 +15,7 @@ import com.aowen.predcompanion.navigation.Navigator
 
 fun EntryProviderScope<NavKey>.homeEntry(navigator: Navigator) {
     entry<HomeNavKey> {
-        val viewModel: HomeScreenViewModel = hiltViewModel()
+        val viewModel: HomeScreenViewModel = koinViewModel()
        HomeScreenRoute(
             navigateToSearch = navigator::navigateToSearch,
             navigateToHeroDetails = navigator::navigateToHeroDetails,

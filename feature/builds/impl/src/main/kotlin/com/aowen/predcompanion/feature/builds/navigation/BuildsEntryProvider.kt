@@ -1,5 +1,7 @@
 package com.aowen.predcompanion.feature.builds.navigation
 
+import org.koin.compose.viewmodel.koinViewModel
+import org.koin.core.parameter.parametersOf
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -10,7 +12,6 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavKey
 import com.aowen.predcompanion.feature.builds.BuildsScreenRoute
@@ -32,9 +33,7 @@ fun EntryProviderScope<NavKey>.buildsEntry(navigator: Navigator) {
     }
     entry<BuildDetailsNavKey> { key ->
         val viewModel: BuildDetailsScreenViewModel =
-            hiltViewModel<BuildDetailsScreenViewModel, BuildDetailsScreenViewModel.Factory> {
-                it.create(key.buildId)
-            }
+            koinViewModel<BuildDetailsScreenViewModel> { parametersOf(key.buildId) }
         val uiState by viewModel.uiState.collectAsState()
 
         Scaffold(

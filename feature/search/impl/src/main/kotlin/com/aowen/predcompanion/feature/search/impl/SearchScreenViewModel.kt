@@ -16,7 +16,6 @@ import com.aowen.predcompanion.core.network.Resource
 import com.aowen.predcompanion.core.ui.model.mapper.BuildListItemUiMapper
 import com.aowen.predcompanion.core.ui.model.mapper.BuildUiListItem
 import com.aowen.predcompanion.logDebug
-import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -25,7 +24,6 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 sealed interface AllItemsState {
     data class Success(val items: List<ItemDetails>) : AllItemsState
@@ -86,8 +84,7 @@ data class SearchScreenUiState(
     val recentSearchesList: List<PlayerInfo.PlayerDetails?> = emptyList(),
 )
 
-@HiltViewModel
-class SearchScreenViewModel @Inject constructor(
+class SearchScreenViewModel(
     private val omedaCityBuildRepository: BuildRepository,
     private val omedaCityHeroRepository: HeroRepository,
     private val omedaCityItemRepository: ItemRepository,

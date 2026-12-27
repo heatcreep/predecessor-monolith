@@ -24,7 +24,7 @@ fun HeroFragment.asHeroDetails(): HeroDetails {
     val attributesByType = heroData.attributes.associateBy { it.stat }
 
     fun attributeValues(stat: BaseAttribute) =
-        attributesByType[stat]?.values?.map { it.toBigDecimal() } ?: emptyList()
+        attributesByType[stat]?.values ?: emptyList()
 
     fun attributeFirst(stat: BaseAttribute) =
         attributesByType[stat]?.values?.firstOrNull()?.toFloat() ?: 0f
@@ -85,7 +85,7 @@ fun HeroFragment.asEntity(): HeroDetailsEntity? {
     val attributesByType = heroData.attributes.associateBy { it.stat }
 
     fun attributeValues(stat: BaseAttribute) =
-        attributesByType[stat]?.values?.map { it.toBigDecimal() } ?: emptyList()
+        attributesByType[stat]?.values ?: emptyList()
 
     fun attributeFirst(stat: BaseAttribute) =
         attributesByType[stat]?.values?.firstOrNull()?.toFloat() ?: 0f

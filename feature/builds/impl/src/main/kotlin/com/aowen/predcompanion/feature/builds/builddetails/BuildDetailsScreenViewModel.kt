@@ -8,10 +8,6 @@ import com.aowen.predcompanion.core.model.data.ItemDetails
 import com.aowen.predcompanion.core.network.getOrThrow
 import com.aowen.predcompanion.core.ui.model.mapper.BuildListItemUiMapper
 import com.aowen.predcompanion.core.ui.model.mapper.BuildUiListItem
-import dagger.assisted.Assisted
-import dagger.assisted.AssistedFactory
-import dagger.assisted.AssistedInject
-import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -35,18 +31,12 @@ data class BuildDetailsUiState(
     val selectedItemDetails: ItemDetails? = null,
 )
 
-@HiltViewModel(assistedFactory = BuildDetailsScreenViewModel.Factory::class)
-class BuildDetailsScreenViewModel @AssistedInject constructor(
-    @Assisted private val buildId: String,
+class BuildDetailsScreenViewModel(
+    private val buildId: String,
     private val omedaCityItemRepository: ItemRepository,
     private val omedaCityBuildRepository: BuildRepository,
     private val buildDetailsUiMapper: BuildListItemUiMapper
 ) : ViewModel() {
-
-    @AssistedFactory
-    interface Factory {
-        fun create(buildId: String): BuildDetailsScreenViewModel
-    }
 
     private val _uiState: MutableStateFlow<BuildDetailsUiState> = MutableStateFlow(
         BuildDetailsUiState()

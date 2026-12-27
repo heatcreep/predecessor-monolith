@@ -5,12 +5,10 @@ import androidx.lifecycle.viewModelScope
 import com.aowen.predcompanion.core.data.repository.heroes.HeroRepository
 import com.aowen.predcompanion.core.model.data.HeroStatistics
 import com.aowen.predcompanion.core.network.getOrThrow
-import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 enum class TimeFrame(val value: String) {
     ALL("ALL"),
@@ -39,8 +37,7 @@ data class HomeScreenUiState(
     val topFiveHeroesByPickRate: List<HeroStatistics> = emptyList(),
 )
 
-@HiltViewModel
-class HomeScreenViewModel @Inject constructor(
+class HomeScreenViewModel(
     private val omedaCityHeroRepository: HeroRepository,
 ) : ViewModel() {
 

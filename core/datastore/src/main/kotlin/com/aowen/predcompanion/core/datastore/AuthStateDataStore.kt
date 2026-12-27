@@ -4,17 +4,15 @@ import android.content.Context
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
-import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import net.openid.appauth.AuthState
-import javax.inject.Inject
 
 private val Context.authDataStore by preferencesDataStore("auth")
 
-class AuthStateDataStore @Inject constructor(
-    @param:ApplicationContext private val context: Context,
+class AuthStateDataStore(
+    private val context: Context,
 ) {
     private val key = stringPreferencesKey("auth_state")
 

@@ -1,5 +1,7 @@
 package com.aowen.predcompanion.feature.builds
 
+import org.koin.compose.viewmodel.koinViewModel
+import com.aowen.predcompanion.core.ui.resources.simpleDrawableId
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Animatable
@@ -51,7 +53,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.unit.dp
-import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.paging.LoadState
 import androidx.paging.compose.LazyPagingItems
 import androidx.paging.compose.collectAsLazyPagingItems
@@ -74,7 +75,7 @@ import kotlinx.coroutines.launch
 fun BuildsScreenRoute(
     navigateToBuildDetails: (String) -> Unit,
     navigateToSearch: () -> Unit,
-    viewModel: BuildsScreenViewModel = hiltViewModel()
+    viewModel: BuildsScreenViewModel = koinViewModel()
 ) {
 
     val uiState by viewModel.uiState.collectAsState()

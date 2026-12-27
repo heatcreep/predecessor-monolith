@@ -11,9 +11,8 @@ import com.aowen.predcompanion.core.network.Resource
 import com.aowen.predcompanion.core.network.apollo.type.Role
 import com.aowen.predcompanion.core.network.safeGraphQlCall
 import com.aowen.predcompanion.data.PlayerHeroStats
-import javax.inject.Inject
 
-class OmedaCityPlayerRepository @Inject constructor(
+class OmedaCityPlayerRepository(
     private val predGGNetwork: PredGGNetworkDataSource,
 ) : PlayerRepository {
 

@@ -3,7 +3,7 @@ import com.aowen.predcompanion.getEnvironmentVariable
 
 plugins {
     alias(libs.plugins.predcompanion.android.library)
-    alias(libs.plugins.predcompanion.hilt)
+    alias(libs.plugins.predcompanion.koin)
     alias(libs.plugins.apollo.graphql)
     id("kotlinx-serialization")
 }

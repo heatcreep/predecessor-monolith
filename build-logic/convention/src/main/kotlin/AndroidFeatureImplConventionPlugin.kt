@@ -12,7 +12,7 @@ class AndroidFeatureImplConventionPlugin : Plugin<Project> {
         with(target) {
             apply(plugin = "predcompanion.android.library")
             apply(plugin = "predcompanion.android.library.compose")
-            apply(plugin = "predcompanion.hilt")
+            apply(plugin = "predcompanion.koin")
 
             extensions.configure<LibraryExtension> {
                 testOptions {
@@ -27,7 +27,7 @@ class AndroidFeatureImplConventionPlugin : Plugin<Project> {
 
                 "implementation"(libs.findLibrary("androidx.lifecycle.runtimeCompose").get())
                 "implementation"(libs.findLibrary("androidx.lifecycle.viewModelCompose").get())
-                "implementation"(libs.findLibrary("androidx.hilt.lifecycle.viewModelCompose").get())
+                "implementation"(libs.findLibrary("koin.compose.viewmodel").get())
                 "implementation"(libs.findLibrary("androidx.navigation3.runtime").get())
                 "implementation"(libs.findLibrary("androidx.navigation3.ui").get())
             }

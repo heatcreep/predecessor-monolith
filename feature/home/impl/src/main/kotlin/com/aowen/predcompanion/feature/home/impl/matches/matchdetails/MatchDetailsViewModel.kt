@@ -7,10 +7,6 @@ import com.aowen.predcompanion.core.network.getOrThrow
 import com.aowen.predcompanion.feature.home.impl.matches.model.MatchDetailsUiModel
 import com.aowen.predcompanion.feature.home.impl.matches.model.MatchTeamUiModel
 import com.aowen.predcompanion.feature.home.impl.matches.model.mapper.MatchDetailsUiMapper
-import dagger.assisted.Assisted
-import dagger.assisted.AssistedFactory
-import dagger.assisted.AssistedInject
-import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -31,17 +27,11 @@ sealed interface MatchDetailsUiState {
     ) : MatchDetailsUiState
 }
 
-@HiltViewModel(assistedFactory = MatchDetailsViewModel.Factory::class)
-class MatchDetailsViewModel @AssistedInject constructor(
-    @Assisted private val matchId: String,
+class MatchDetailsViewModel(
+    private val matchId: String,
     private val matchRepository: MatchRepository,
     private val matchDetailsUiMapper: MatchDetailsUiMapper
 ) : ViewModel() {
-
-    @AssistedFactory
-    interface Factory {
-        fun create(@Assisted matchId: String): MatchDetailsViewModel
-    }
 
     private val _matchDetails = MutableStateFlow<MatchDetailsUiModel?>(null)
     private val _selectedTeamIsDusk = MutableStateFlow(false)

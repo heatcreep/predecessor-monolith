@@ -1,5 +1,6 @@
 package com.aowen.predcompanion.feature.home.impl.matches.model.mapper
 
+import com.aowen.predcompanion.core.ui.resources.drawableId
 import android.content.Context
 import com.aowen.predcompanion.core.data.model.getKda
 import com.aowen.predcompanion.core.data.model.toDecimal
@@ -10,12 +11,10 @@ import com.aowen.predcompanion.core.model.data.MatchDetails
 import com.aowen.predcompanion.core.ui.model.MatchPlayerCardUiModel
 import com.aowen.predcompanion.core.ui.model.VpChangeUiModel
 import com.aowen.predcompanion.core.ui.model.toRankColor
-import dagger.hilt.android.qualifiers.ApplicationContext
-import javax.inject.Inject
 import com.aowen.predcompanion.core.ui.R as coreUiResources
 
-class MatchPlayerCardUiModelMapper @Inject constructor(
-    @param:ApplicationContext private val context: Context,
+class MatchPlayerCardUiModelMapper(
+    private val context: Context,
     private val itemRepository: ItemRepository,
     private val heroRepository: HeroRepository,
 ) {
