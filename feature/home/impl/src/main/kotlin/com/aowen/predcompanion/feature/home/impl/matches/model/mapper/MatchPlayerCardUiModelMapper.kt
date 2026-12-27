@@ -1,7 +1,6 @@
 package com.aowen.predcompanion.feature.home.impl.matches.model.mapper
 
 import com.aowen.predcompanion.core.ui.resources.drawableId
-import android.content.Context
 import com.aowen.predcompanion.core.data.model.getKda
 import com.aowen.predcompanion.core.data.model.toDecimal
 import com.aowen.predcompanion.core.data.repository.heroes.HeroRepository
@@ -11,10 +10,8 @@ import com.aowen.predcompanion.core.model.data.MatchDetails
 import com.aowen.predcompanion.core.ui.model.MatchPlayerCardUiModel
 import com.aowen.predcompanion.core.ui.model.VpChangeUiModel
 import com.aowen.predcompanion.core.ui.model.toRankColor
-import com.aowen.predcompanion.core.ui.R as coreUiResources
 
 class MatchPlayerCardUiModelMapper(
-    private val context: Context,
     private val itemRepository: ItemRepository,
     private val heroRepository: HeroRepository,
 ) {
@@ -31,13 +28,7 @@ class MatchPlayerCardUiModelMapper(
                 rankColor = matchPlayer.rank.toRankColor(),
                 vpTotal = matchPlayer.vpTotal,
                 vpChange = matchPlayer.vpChange?.let {
-                    VpChangeUiModel(
-                        text = context.getString(
-                            coreUiResources.string.core_ui_vp_change,
-                            it
-                        ),
-                        isPositive = it >= 0
-                    )
+                    VpChangeUiModel(amount = it)
                 },
                 heroImageUrl = heroRepository.getHeroImageSrcById(matchPlayer.heroId),
                 items = matchPlayer.itemIds.mapNotNull {

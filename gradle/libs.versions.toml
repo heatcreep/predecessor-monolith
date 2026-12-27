@@ -12,7 +12,7 @@ androidxLifecycleViewModelNavigation3 = "2.10.0"
 androidxComposeMaterial3Adaptive = "1.1.0-rc01"
 androidxComposeMaterial3AdaptiveNavigation3 = "1.3.0-alpha04"
 androidxNavigation3 = "1.1.6"
-androidXPaging = "3.3.2"
+androidXPaging = "3.4.2"
 androidxTestCore = "1.7.0-rc01"
 androidXTestExt = "1.3.0-rc01"
 androidxTestRules = "1.7.0-rc01"
@@ -112,6 +112,7 @@ androidx-sqlite-bundled = { group = "androidx.sqlite", name = "sqlite-bundled", 
 compose-multiplatform-runtime = { module = "org.jetbrains.compose.runtime:runtime", version.ref = "composeMultiplatform" }
 compose-multiplatform-resources = { module = "org.jetbrains.compose.components:components-resources", version.ref = "composeMultiplatform" }
 
+compose-multiplatform-ui-tooling-preview = { module = "org.jetbrains.compose.ui:ui-tooling-preview", version.ref = "composeMultiplatform" }
 compose-multiplatform-foundation = { module = "org.jetbrains.compose.foundation:foundation", version.ref = "composeMultiplatform" }
 compose-multiplatform-material3 = { module = "org.jetbrains.compose.material3:material3", version.ref = "composeMultiplatformMaterial3" }
 compose-multiplatform-material-icons-extended = { module = "org.jetbrains.compose.material:material-icons-extended", version.ref = "composeMultiplatformMaterialIcons" }

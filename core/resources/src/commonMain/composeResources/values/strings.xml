@@ -31,4 +31,7 @@
     <string name="core_resources_privacy_policy">Privacy Policy</string>
     <string name="core_resources_player_profile_coming_soon">Coming Soon!</string>
 
+    <string name="core_ui_minions_killed">%1$d CS</string>
+    <string name="core_ui_cs_per_min">%1$s CS/min</string>
+    <string name="core_ui_vp_change">%1$s VP</string>
 </resources>
