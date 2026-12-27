@@ -1,8 +1,12 @@
 package com.aowen.predcompanion.feature.builds.builddetails
 
+import androidx.compose.ui.unit.min
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.ui.tooling.preview.AndroidUiModes
 import org.jetbrains.compose.resources.painterResource
 import com.aowen.predcompanion.core.ui.resources.drawableId
-import android.content.res.Configuration
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -67,7 +71,6 @@ import com.aowen.predcompanion.core.ui.model.mapper.BuildUiListItem
 import com.aowen.predcompanion.core.ui.model.mapper.ItemModuleUi
 import com.aowen.predcompanion.core.ui.shared.ItemDetailsBottomSheet
 import com.aowen.predcompanion.ui.components.FullScreenErrorWithRetry
-import com.meetup.twain.MarkdownText
 
 
 @OptIn(ExperimentalLayoutApi::class, ExperimentalMaterial3Api::class)
@@ -135,6 +138,9 @@ fun BuildDetailsScreen(
                             ) {
                                 Text(
                                     text = "Author: ${buildDetails.author}",
+                                    modifier = Modifier.weight(1f, fill = false),
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.secondary
                                 )
@@ -205,22 +211,28 @@ fun BuildDetailsScreen(
                             color = MaterialTheme.colorScheme.secondary
                         )
                         Spacer(modifier = Modifier.size(8.dp))
-                        FlowRow(
-                            horizontalArrangement = Arrangement.spacedBy(12.dp)
-                        ) {
-                            module.items.forEach { item ->
-                                Box(
-                                    modifier = Modifier
-                                        .background(MaterialTheme.colorScheme.primaryContainer)
-                                        .clickable {
-                                            openItemDetailsBottomSheet(item.id)
-                                        },
-                                ) {
-                                    AsyncImage(
-                                        modifier = Modifier.size(48.dp),
-                                        model = item.imageSrc,
-                                        contentDescription = null
-                                    )
+                        BoxWithConstraints {
+                            // Shrink on narrow screens so seven items stay on one row
+                            // Whole dp, so pixel rounding cannot push the seventh item off
+                            val itemSize = min(48.dp, ((maxWidth - 12.dp * 6) / 7).value.toInt().dp)
+                            FlowRow(
+                                horizontalArrangement = Arrangement.spacedBy(12.dp)
+                            ) {
+                                module.items.forEach { item ->
+                                    Box(
+                                        modifier = Modifier
+                                            .size(itemSize)
+                                            .background(MaterialTheme.colorScheme.primaryContainer)
+                                            .clickable {
+                                                openItemDetailsBottomSheet(item.id)
+                                            },
+                                    ) {
+                                        AsyncImage(
+                                            modifier = Modifier.fillMaxSize(),
+                                            model = item.imageSrc,
+                                            contentDescription = null
+                                        )
+                                    }
                                 }
                             }
                         }
@@ -237,8 +249,8 @@ fun BuildDetailsScreen(
                             color = MaterialTheme.colorScheme.secondary
                         )
                         Spacer(modifier = Modifier.size(8.dp))
-                        MarkdownText(
-                            markdown = it
+                        Text(
+                            text = it
                                 .replace("\\n", "\n")
                                 .replace("# ", "## ")
                                 .replace("_________________________________", "")
@@ -423,7 +435,7 @@ fun SkillLevelColumn(
 
 @Preview(
     showBackground = true,
-    uiMode = Configuration.UI_MODE_NIGHT_YES
+    uiMode = AndroidUiModes.UI_MODE_NIGHT_YES
 )
 @Composable
 fun BuildDetailsScreenPreview() {
@@ -470,7 +482,7 @@ fun BuildDetailsScreenPreview() {
 
 @Preview(
     showBackground = true,
-    uiMode = Configuration.UI_MODE_NIGHT_YES
+    uiMode = AndroidUiModes.UI_MODE_NIGHT_YES
 )
 @Composable
 fun SkillOrderScrollableRowPreview() {
@@ -490,7 +502,7 @@ fun SkillOrderScrollableRowPreview() {
 
 @Preview(
     showBackground = true,
-    uiMode = Configuration.UI_MODE_NIGHT_YES
+    uiMode = AndroidUiModes.UI_MODE_NIGHT_YES
 )
 @Composable
 fun SkillLevelColumnPreview() {

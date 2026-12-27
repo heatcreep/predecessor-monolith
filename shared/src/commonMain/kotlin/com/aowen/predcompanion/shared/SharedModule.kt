@@ -3,6 +3,7 @@ package com.aowen.predcompanion.shared
 import androidx.navigation3.runtime.NavKey
 import com.aowen.predcompanion.core.navigation.navKeySerializers
 import com.aowen.predcompanion.feature.builds.api.navigation.buildsNavKeys
+import com.aowen.predcompanion.feature.builds.impl.di.buildsModule
 import com.aowen.predcompanion.feature.collections.api.navigation.collectionsNavKeys
 import com.aowen.predcompanion.feature.collections.impl.di.collectionsModule
 import com.aowen.predcompanion.feature.home.api.navigation.homeNavKeys
@@ -21,7 +22,7 @@ internal data object AccountNavKey : NavKey
 
 /** Everything the shared screens need. Grows as features are converted. */
 val sharedModule = module {
-    includes(homeModule, collectionsModule, searchModule)
+    includes(homeModule, collectionsModule, buildsModule, searchModule)
 
     viewModelOf(::AppDataViewModel)
 }

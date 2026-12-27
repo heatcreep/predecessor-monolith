@@ -35,7 +35,6 @@ kotlinTest = "1.7.3"
 kotlinImmutableCollections = "0.3.7"
 kotlinXDateTime = "0.8.0"
 ksp = "2.3.4"
-meetupMarkdown = "0.2.2"
 mockk = "1.14.9"
 turbine = "1.2.0"
 ktor = "3.1.3"
@@ -111,7 +110,6 @@ kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-t
 kotlinx-immutable-collections = { module = "org.jetbrains.kotlinx:kotlinx-collections-immutable", version.ref = "kotlinImmutableCollections" }
 ktor-client-android = { group = "io.ktor", name = "ktor-client-android", version.ref = "ktor" }
 ktor-client-okhttp = { group = "io.ktor", name = "ktor-client-okhttp", version.ref = "ktor" }
-meetup-markdown = { module = "com.meetup:twain", version.ref = "meetupMarkdown" }
 
 androidx-datastore-preferences-core = { group = "androidx.datastore", name = "datastore-preferences-core", version.ref = "androidXDatastore" }
 androidx-sqlite-bundled = { group = "androidx.sqlite", name = "sqlite-bundled", version.ref = "sqlite" }

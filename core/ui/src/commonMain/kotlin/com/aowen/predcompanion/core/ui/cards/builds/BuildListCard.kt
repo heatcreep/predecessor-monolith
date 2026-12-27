@@ -150,6 +150,7 @@ private fun RowScope.BuildListContent(
             ) {
                 Text(
                     text = "Author: ${build.author}",
+                    modifier = Modifier.weight(1f, fill = false),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.secondary,
                     maxLines = 1,

@@ -1,6 +1,10 @@
 package com.aowen.predcompanion.shared
 
 import androidx.navigation3.runtime.NavKey
+import com.aowen.predcompanion.feature.builds.BuildsScreenViewModel
+import com.aowen.predcompanion.feature.builds.api.navigation.BuildDetailsNavKey
+import com.aowen.predcompanion.feature.builds.api.navigation.BuildsListNavKey
+import com.aowen.predcompanion.feature.builds.builddetails.BuildDetailsScreenViewModel
 import com.aowen.predcompanion.feature.collections.api.navigation.CollectionsNavKey
 import com.aowen.predcompanion.feature.collections.api.navigation.HeroDetailsNavKey
 import com.aowen.predcompanion.feature.collections.impl.CollectionsScreenViewModel
@@ -49,6 +53,8 @@ class IosAppGraphTest {
         assertNotNull(koin.get<PlayerDetailsViewModel> { parametersOf("1") })
         assertNotNull(koin.get<CollectionsScreenViewModel>())
         assertNotNull(koin.get<SearchScreenViewModel>())
+        assertNotNull(koin.get<BuildsScreenViewModel>())
+        assertNotNull(koin.get<BuildDetailsScreenViewModel> { parametersOf("1") })
         assertNotNull(koin.get<HeroDetailsViewModel> { parametersOf("1") })
         assertNotNull(koin.get<ItemDetailsViewModel> { parametersOf("item") })
         assertNotNull(koin.get<EternalDetailsViewModel> { parametersOf("1") })
@@ -59,7 +65,7 @@ class IosAppGraphTest {
         val json = Json { serializersModule = sharedNavKeys }
         val serializer = PolymorphicSerializer(NavKey::class)
 
-        listOf(HomeNavKey, HeroWinPickRateNavKey("win"), CollectionsNavKey, HeroDetailsNavKey("1"), SearchNavKey, AccountNavKey)
+        listOf(HomeNavKey, HeroWinPickRateNavKey("win"), CollectionsNavKey, BuildsListNavKey, BuildDetailsNavKey("1"), HeroDetailsNavKey("1"), SearchNavKey, AccountNavKey)
             .forEach { key ->
                 assertEquals(key, json.decodeFromString(serializer, json.encodeToString(serializer, key)))
             }
