@@ -5,14 +5,14 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -44,31 +44,34 @@ fun PredCompanionApp(userRepository: UserRepository, authRepository: BrowserAuth
     var signInError by remember { mutableStateOf<String?>(null) }
 
     MonolithTheme {
-        Scaffold(containerColor = MaterialTheme.colorScheme.background) { padding ->
-            Column(
-                modifier = Modifier.fillMaxSize().padding(padding),
-                verticalArrangement = Arrangement.spacedBy(24.dp, Alignment.CenterVertically),
-                horizontalAlignment = Alignment.CenterHorizontally,
-            ) {
-                when (val state = userState) {
-                    UserState.Loading -> CircularProgressIndicator()
-                    is UserState.SignedIn -> SignedInPlaceholder(
-                        userName = state.currentUser.name,
-                        onSignOut = { scope.launch { userRepository.clearUser() } },
-                    )
-                    else -> SignIn(
-                        errorMessage = signInError,
-                        onSignIn = {
-                            scope.launch {
-                                signInError = null
-                                authRepository.signIn()
-                                    .onSuccess { userRepository.sync() }
-                                    .onFailure {
-                                        if (it !is SignInCancelledException) signInError = it.message
-                                    }
-                            }
-                        },
-                    )
+        Surface(color = MaterialTheme.colorScheme.background, modifier = Modifier.fillMaxSize()) {
+            when (val state = userState) {
+                is UserState.SignedIn -> SignedInApp(
+                    userName = state.currentUser.name,
+                    onSignOut = { scope.launch { userRepository.clearUser() } },
+                )
+                else -> Column(
+                    modifier = Modifier.fillMaxSize().safeDrawingPadding(),
+                    verticalArrangement = Arrangement.spacedBy(24.dp, Alignment.CenterVertically),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
+                    if (state == UserState.Loading) {
+                        CircularProgressIndicator()
+                    } else {
+                        SignIn(
+                            errorMessage = signInError,
+                            onSignIn = {
+                                scope.launch {
+                                    signInError = null
+                                    authRepository.signIn()
+                                        .onSuccess { userRepository.sync() }
+                                        .onFailure {
+                                            if (it !is SignInCancelledException) signInError = it.message
+                                        }
+                                }
+                            },
+                        )
+                    }
                 }
             }
         }
@@ -103,18 +106,5 @@ private fun SignIn(errorMessage: String?, onSignIn: () -> Unit) {
             textAlign = TextAlign.Center,
             modifier = Modifier.padding(horizontal = 32.dp),
         )
-    }
-}
-
-/** Stands in for the app until its screens are ported. */
-@Composable
-private fun SignedInPlaceholder(userName: String, onSignOut: () -> Unit) {
-    Text(
-        text = "Signed in as $userName",
-        style = MaterialTheme.typography.titleSmall,
-        color = MaterialTheme.colorScheme.secondary,
-    )
-    TextButton(onClick = onSignOut) {
-        Text("Sign out", color = MaterialTheme.colorScheme.secondary)
     }
 }

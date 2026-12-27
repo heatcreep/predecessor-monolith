@@ -1,17 +1,16 @@
 import org.gradle.api.Plugin
 import org.gradle.api.Project
-import org.gradle.internal.Actions.with
 import org.gradle.kotlin.dsl.apply
 import org.gradle.kotlin.dsl.dependencies
 
-class AndroidFeatureApiConventionPlugin: Plugin<Project> {
+class KmpFeatureApiConventionPlugin : Plugin<Project> {
     override fun apply(target: Project) {
         with(target) {
-            apply(plugin = "predcompanion.android.library")
+            apply(plugin = "predcompanion.kmp.library")
             apply(plugin = "org.jetbrains.kotlin.plugin.serialization")
 
             dependencies {
-                "api"(project(":core:navigation"))
+                "commonMainApi"(project(":core:navigation"))
             }
         }
     }

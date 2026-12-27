@@ -2,6 +2,7 @@ plugins {
     alias(libs.plugins.predcompanion.kmp.library)
     alias(libs.plugins.compose.multiplatform)
     alias(libs.plugins.compose)
+    alias(libs.plugins.kotlin.serialization)
 }
 
 kotlin {
@@ -20,8 +21,30 @@ kotlin {
         commonMain.dependencies {
             implementation(project(":core:data"))
             implementation(project(":core:designsystem"))
+            implementation(project(":core:navigation"))
             implementation(project(":core:resources"))
-            implementation(libs.koin.core)
+            implementation(project(":core:ui"))
+            implementation(projects.feature.builds.api)
+            implementation(projects.feature.collections.api)
+            implementation(projects.feature.home.api)
+            implementation(projects.feature.home.impl)
+            implementation(projects.feature.search.api)
+            implementation(libs.jetbrains.lifecycle.viewModel.compose)
+            implementation(libs.jetbrains.navigation3.ui)
+            api(libs.koin.core)
+            implementation(libs.koin.compose.viewmodel)
+        }
+        iosTest.dependencies {
+            implementation(libs.kotlinx.coroutines.test)
+        }
+        iosMain.dependencies {
+            implementation(libs.coil.network.ktor3)
+            implementation(libs.ktor.client.darwin)
+        }
+        getByName("androidHostTest").dependencies {
+            implementation(projects.core.testing)
+            implementation(libs.junit4)
+            implementation(libs.mockk)
         }
     }
 }

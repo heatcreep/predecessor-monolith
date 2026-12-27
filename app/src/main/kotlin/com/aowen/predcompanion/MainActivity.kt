@@ -1,5 +1,7 @@
 package com.aowen.predcompanion
 
+import com.aowen.predcompanion.shared.AppDataState
+import com.aowen.predcompanion.shared.AppDataViewModel
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -36,7 +38,7 @@ class MainActivity : ComponentActivity() {
     private val userRepository: UserRepository by inject()
     private val newAuthRepository: NewAuthRepository by inject()
     private val themePreferences: ThemePreferences by inject()
-    private val viewModel: MainActivityViewModel by viewModel()
+    private val viewModel: AppDataViewModel by viewModel()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()

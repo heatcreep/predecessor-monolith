@@ -1,5 +1,8 @@
 package com.aowen.predcompanion.feature.home.impl
 
+import com.aowen.predcompanion.feature.home.impl.resources.Res
+import com.aowen.predcompanion.feature.home.impl.resources.feature_home_impl_most_played_heroes
+import com.aowen.predcompanion.feature.home.impl.resources.feature_home_impl_top_heroes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
@@ -24,7 +27,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.res.stringResource
+import org.jetbrains.compose.resources.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
@@ -107,7 +110,7 @@ fun HomeScreen(
                 item {
                     HomeScreenHeroesCard(
                         modifier = Modifier.animateItem(),
-                        cardTitle = stringResource(R.string.feature_home_impl_top_heroes),
+                        cardTitle = stringResource(Res.string.feature_home_impl_top_heroes),
                         heroUiInfo = uiState.topFiveHeroesByWinRate.map { heroStats ->
                             HeroUiInfo(
                                 heroName = heroStats.heroName,
@@ -125,7 +128,7 @@ fun HomeScreen(
                 item {
                     HomeScreenHeroesCard(
                         modifier = Modifier.animateItem(),
-                        cardTitle = stringResource(R.string.feature_home_impl_most_played_heroes),
+                        cardTitle = stringResource(Res.string.feature_home_impl_most_played_heroes),
                         heroUiInfo = uiState.topFiveHeroesByPickRate.map { heroStats ->
                             HeroUiInfo(
                                 heroName = heroStats.heroName,

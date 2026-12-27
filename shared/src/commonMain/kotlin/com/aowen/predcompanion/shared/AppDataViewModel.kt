@@ -1,4 +1,4 @@
-package com.aowen.predcompanion
+package com.aowen.predcompanion.shared
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -15,7 +15,7 @@ sealed interface AppDataState {
     data class Error(val message: String) : AppDataState
 }
 
-class MainActivityViewModel(
+class AppDataViewModel(
     private val itemRepository: ItemRepository,
     private val heroRepository: HeroRepository,
     private val eternalRepository: EternalRepository

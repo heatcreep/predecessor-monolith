@@ -54,9 +54,9 @@ gradlePlugin {
             id = libs.plugins.predcompanion.android.library.asProvider().get().pluginId
             implementationClass = "AndroidLibraryConventionPlugin"
         }
-        register("androidFeatureApi") {
-            id = libs.plugins.predcompanion.android.feature.api.get().pluginId
-            implementationClass = "AndroidFeatureApiConventionPlugin"
+        register("kmpFeatureApi") {
+            id = libs.plugins.predcompanion.kmp.feature.api.get().pluginId
+            implementationClass = "KmpFeatureApiConventionPlugin"
         }
         register("androidFeatureImpl") {
             id = libs.plugins.predcompanion.android.feature.impl.get().pluginId

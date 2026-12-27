@@ -86,6 +86,7 @@ dependencies {
     implementation(projects.feature.profile.impl)
     implementation(projects.feature.search.api)
     implementation(projects.feature.search.impl)
+    implementation(projects.shared)
 
     // Core modules
     implementation(projects.core.analytics)
