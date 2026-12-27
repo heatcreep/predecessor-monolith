@@ -22,6 +22,7 @@ kotlin {
             api(project(":core:network"))
             api(libs.androidx.paging.common)
             implementation(libs.kotlinx.datetime)
+            implementation(libs.kotlinx.serialization.json)
             implementation(libs.koin.core)
         }
         commonTest.dependencies {
