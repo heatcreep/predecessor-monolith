@@ -1,5 +1,6 @@
 package com.aowen.predcompanion.ui.components
 
+import org.jetbrains.compose.resources.painterResource
 import android.content.res.Configuration
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Row
@@ -16,7 +17,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -35,7 +35,7 @@ fun ItemStatRow(stat: ItemDetails.StatDetails) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
-            painter = painterResource(id = stat.stat.iconRes),
+            painter = painterResource(stat.stat.iconRes),
             modifier = Modifier
                 .size(40.dp)
                 .clip(CircleShape)

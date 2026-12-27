@@ -1,5 +1,6 @@
 package com.aowen.predcompanion.feature.builds.builddetails
 
+import org.jetbrains.compose.resources.painterResource
 import com.aowen.predcompanion.core.ui.resources.drawableId
 import android.content.res.Configuration
 import androidx.compose.animation.AnimatedVisibility
@@ -51,7 +52,6 @@ import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -278,7 +278,7 @@ fun PlayerCardWithRole(
                 contentScale = ContentScale.Crop,
                 colorFilter = ColorFilter.tint(MaterialTheme.colorScheme.secondary),
                 painter = painterResource(
-                    id = role.drawableId
+                    role.drawableId
                 ),
                 contentDescription = null
             )

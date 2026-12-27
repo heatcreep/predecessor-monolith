@@ -1,5 +1,19 @@
 package com.aowen.predcompanion.feature.collections.impl.herodetails
 
+import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.DrawableResource
+import com.aowen.predcompanion.core.resources.Res
+import com.aowen.predcompanion.core.resources.attack_range
+import com.aowen.predcompanion.core.resources.attack_speed
+import com.aowen.predcompanion.core.resources.cleave
+import com.aowen.predcompanion.core.resources.health_regen
+import com.aowen.predcompanion.core.resources.magical_armor
+import com.aowen.predcompanion.core.resources.mana_regen
+import com.aowen.predcompanion.core.resources.max_health
+import com.aowen.predcompanion.core.resources.max_mana
+import com.aowen.predcompanion.core.resources.movement_speed
+import com.aowen.predcompanion.core.resources.physical_armor
+import com.aowen.predcompanion.core.resources.physical_power
 import android.widget.TextView
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.animateFloatAsState
@@ -51,7 +65,6 @@ import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.PreviewLightDark
@@ -74,7 +87,6 @@ import com.aowen.predcompanion.core.model.ui.theme.Console
 import com.aowen.predcompanion.core.ui.cards.builds.BuildListCard
 import com.aowen.predcompanion.core.ui.common.PlayerIcon
 import com.aowen.predcompanion.core.ui.components.SpiderChart
-import com.aowen.predcompanion.feature.collections.api.R
 import com.aowen.predcompanion.feature.collections.impl.herodetails.preview.heroBuildsLoadingState
 import com.aowen.predcompanion.feature.collections.impl.herodetails.preview.heroBuildsState
 import com.aowen.predcompanion.ui.components.FullScreenErrorWithRetry
@@ -393,67 +405,67 @@ fun HeroStatsScreen(
         // Max Health
         StatRow(
             statName = "Max Health",
-            painterId = R.drawable.max_health,
+            painterId = Res.drawable.max_health,
             statValue = uiState.hero.baseStats.maxHealth[sliderValue.toInt()].toString()
         )
         // Health Regen
         StatRow(
             statName = "Health Regeneration",
-            painterId = R.drawable.health_regen,
+            painterId = Res.drawable.health_regen,
             statValue = uiState.hero.baseStats.healthRegen[sliderValue.toInt()].toString()
         )
         // Max Mana
         StatRow(
             statName = "Max Mana",
-            painterId = R.drawable.max_mana,
+            painterId = Res.drawable.max_mana,
             statValue = uiState.hero.baseStats.maxMana[sliderValue.toInt()].toString()
         )
         // Mana Regen
         StatRow(
             statName = "Mana Regeneration",
-            painterId = R.drawable.mana_regen,
+            painterId = Res.drawable.mana_regen,
             statValue = uiState.hero.baseStats.manaRegen[sliderValue.toInt()].toString()
         )
         // Attack Speed
         StatRow(
             statName = "Attack Speed",
-            painterId = R.drawable.attack_speed,
+            painterId = Res.drawable.attack_speed,
             statValue = uiState.hero.baseStats.attackSpeed[sliderValue.toInt()].toString()
         )
         // Physical Armor
         StatRow(
             statName = "Physical Armor",
-            painterId = R.drawable.physical_armor,
+            painterId = Res.drawable.physical_armor,
             statValue = uiState.hero.baseStats.physicalArmor[sliderValue.toInt()].toString()
         )
         // Magical Armor
         StatRow(
             statName = "Magical Armor",
-            painterId = R.drawable.magical_armor,
+            painterId = Res.drawable.magical_armor,
             statValue = uiState.hero.baseStats.magicalArmor[sliderValue.toInt()].toString()
         )
         // Physical Power
         StatRow(
             statName = "Physical Power",
-            painterId = R.drawable.physical_power,
+            painterId = Res.drawable.physical_power,
             statValue = uiState.hero.baseStats.physicalPower[sliderValue.toInt()].toString()
         )
         // Movement Speed
         StatRow(
             statName = "Movement Speed",
-            painterId = R.drawable.movement_speed,
+            painterId = Res.drawable.movement_speed,
             statValue = uiState.hero.baseStats.movementSpeed.toString()
         )
         // Cleave
         StatRow(
             statName = "Cleave",
-            painterId = R.drawable.cleave,
+            painterId = Res.drawable.cleave,
             statValue = uiState.hero.baseStats.cleave.toString()
         )
         // Attack Range
         StatRow(
             statName = "Attack Range",
-            painterId = R.drawable.attack_range,
+            painterId = Res.drawable.attack_range,
             statValue = uiState.hero.baseStats.attackRange.toString(),
             isLastRow = true
         )
@@ -464,7 +476,7 @@ fun HeroStatsScreen(
 @Composable
 fun StatRow(
     statName: String,
-    painterId: Int,
+    painterId: DrawableResource,
     statValue: String,
     isLastRow: Boolean = false
 ) {
@@ -477,7 +489,7 @@ fun StatRow(
             Icon(
                 modifier = Modifier.size(32.dp),
                 tint = MaterialTheme.colorScheme.secondary,
-                painter = painterResource(id = painterId),
+                painter = painterResource(painterId),
                 contentDescription = null
             )
             Text(

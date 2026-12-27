@@ -1,5 +1,14 @@
 package com.aowen.predcompanion.core.ui.model
 
+import org.jetbrains.compose.resources.DrawableResource
+import com.aowen.predcompanion.core.resources.Res
+import com.aowen.predcompanion.core.resources.bronze_200
+import com.aowen.predcompanion.core.resources.diamond_200
+import com.aowen.predcompanion.core.resources.gold_200
+import com.aowen.predcompanion.core.resources.paragon_200
+import com.aowen.predcompanion.core.resources.platinum_200
+import com.aowen.predcompanion.core.resources.silver_200
+import com.aowen.predcompanion.core.resources.unknown
 import androidx.compose.ui.graphics.Color
 import com.aowen.predcompanion.ui.theme.Bronze
 import com.aowen.predcompanion.ui.theme.Diamond
@@ -9,31 +18,30 @@ import com.aowen.predcompanion.ui.theme.Paragon
 import com.aowen.predcompanion.ui.theme.Platinum
 import com.aowen.predcompanion.ui.theme.Silver
 import kotlinx.serialization.Serializable
-import com.aowen.predcompanion.core.resources.R as coreResources
 
 @Serializable
 enum class RankDetails(
     val rankText: String = "",
-    val rankImageAssetId: Int,
+    val rankImageAssetId: DrawableResource,
     val rankColor: Color = LightKhaki
 ) {
-    UNRANKED("Unranked", coreResources.drawable.unknown, LightKhaki),
-    BRONZE_III("Bronze III", coreResources.drawable.bronze_200, Bronze),
-    BRONZE_II("Bronze II", coreResources.drawable.bronze_200, Bronze),
-    BRONZE_I("Bronze I", coreResources.drawable.bronze_200, Bronze),
-    SILVER_III("Silver III", coreResources.drawable.silver_200, Silver),
-    SILVER_II("Silver II", coreResources.drawable.silver_200, Silver),
-    SILVER_I("Silver I", coreResources.drawable.silver_200, Silver),
-    GOLD_III("Gold III", coreResources.drawable.gold_200, Gold),
-    GOLD_II("Gold II", coreResources.drawable.gold_200, Gold),
-    GOLD_I("Gold I", coreResources.drawable.gold_200, Gold),
-    PLATINUM_III("Platinum III", coreResources.drawable.platinum_200, Platinum),
-    PLATINUM_II("Platinum II", coreResources.drawable.platinum_200, Platinum),
-    PLATINUM_I("Platinum I", coreResources.drawable.platinum_200, Platinum),
-    DIAMOND_III("Diamond III", coreResources.drawable.diamond_200, Diamond),
-    DIAMOND_II("Diamond II", coreResources.drawable.diamond_200, Diamond),
-    DIAMOND_I("Diamond I", coreResources.drawable.diamond_200, Diamond),
-    PARAGON("Paragon", coreResources.drawable.paragon_200, Paragon),
+    UNRANKED("Unranked", Res.drawable.unknown, LightKhaki),
+    BRONZE_III("Bronze III", Res.drawable.bronze_200, Bronze),
+    BRONZE_II("Bronze II", Res.drawable.bronze_200, Bronze),
+    BRONZE_I("Bronze I", Res.drawable.bronze_200, Bronze),
+    SILVER_III("Silver III", Res.drawable.silver_200, Silver),
+    SILVER_II("Silver II", Res.drawable.silver_200, Silver),
+    SILVER_I("Silver I", Res.drawable.silver_200, Silver),
+    GOLD_III("Gold III", Res.drawable.gold_200, Gold),
+    GOLD_II("Gold II", Res.drawable.gold_200, Gold),
+    GOLD_I("Gold I", Res.drawable.gold_200, Gold),
+    PLATINUM_III("Platinum III", Res.drawable.platinum_200, Platinum),
+    PLATINUM_II("Platinum II", Res.drawable.platinum_200, Platinum),
+    PLATINUM_I("Platinum I", Res.drawable.platinum_200, Platinum),
+    DIAMOND_III("Diamond III", Res.drawable.diamond_200, Diamond),
+    DIAMOND_II("Diamond II", Res.drawable.diamond_200, Diamond),
+    DIAMOND_I("Diamond I", Res.drawable.diamond_200, Diamond),
+    PARAGON("Paragon", Res.drawable.paragon_200, Paragon),
 }
 
 fun String.toRankColor(): Color =

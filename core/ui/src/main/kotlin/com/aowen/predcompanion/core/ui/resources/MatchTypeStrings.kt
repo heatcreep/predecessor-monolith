@@ -1,15 +1,19 @@
 package com.aowen.predcompanion.core.ui.resources
 
-import androidx.annotation.StringRes
+import org.jetbrains.compose.resources.StringResource
+import com.aowen.predcompanion.core.resources.Res
+import com.aowen.predcompanion.core.resources.core_resources_match_type_aram
+import com.aowen.predcompanion.core.resources.core_resources_match_type_daybreak
+import com.aowen.predcompanion.core.resources.core_resources_match_type_practice
+import com.aowen.predcompanion.core.resources.core_resources_match_type_ranked
+import com.aowen.predcompanion.core.resources.core_resources_match_type_unranked
 import com.aowen.predcompanion.core.model.data.MatchType
-import com.aowen.predcompanion.core.resources.R
 
-@get:StringRes
-val MatchType.stringRes: Int
+val MatchType.stringRes: StringResource
     get() = when (this) {
-        MatchType.RANKED -> R.string.core_resources_match_type_ranked
-        MatchType.UNRANKED -> R.string.core_resources_match_type_unranked
-        MatchType.ARAM -> R.string.core_resources_match_type_aram
-        MatchType.DAYBREAK -> R.string.core_resources_match_type_daybreak
-        MatchType.PRACTICE -> R.string.core_resources_match_type_practice
+        MatchType.RANKED -> Res.string.core_resources_match_type_ranked
+        MatchType.UNRANKED -> Res.string.core_resources_match_type_unranked
+        MatchType.ARAM -> Res.string.core_resources_match_type_aram
+        MatchType.DAYBREAK -> Res.string.core_resources_match_type_daybreak
+        MatchType.PRACTICE -> Res.string.core_resources_match_type_practice
     }

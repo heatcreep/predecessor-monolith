@@ -1,5 +1,10 @@
 package com.aowen.predcompanion.ui
 
+import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.painterResource
+import com.aowen.predcompanion.core.resources.Res
+import com.aowen.predcompanion.core.resources.core_resources_app_name
+import com.aowen.predcompanion.core.resources.predgg_icon_only
 import android.app.Activity.RESULT_CANCELED
 import android.content.Intent
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -40,7 +45,6 @@ import androidx.compose.ui.unit.dp
 import com.aowen.predcompanion.R
 import com.aowen.predcompanion.ui.theme.WarmWhite
 import kotlinx.coroutines.launch
-import com.aowen.predcompanion.core.resources.R as coreResources
 
 @Composable
 fun SignInScreen(
@@ -104,7 +108,7 @@ fun SignInScreen(
                 verticalArrangement = Arrangement.Center,
             ) {
                 Text(
-                    text = stringResource(coreResources.string.core_resources_app_name),
+                    text = stringResource(Res.string.core_resources_app_name),
                     style = MaterialTheme.typography.headlineMedium.copy(
                         fontWeight = FontWeight.ExtraBold
                     ),
@@ -125,7 +129,7 @@ fun SignInScreen(
                     Icon(
                         modifier = Modifier.size(36.dp),
                         tint = Color.Unspecified,
-                        painter = painterResource(id = coreResources.drawable.predgg_icon_only),
+                        painter = painterResource(Res.drawable.predgg_icon_only),
                         contentDescription = null
                     )
                     Spacer(modifier = Modifier.size(12.dp))

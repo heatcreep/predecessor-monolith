@@ -1,5 +1,9 @@
 package com.aowen.predcompanion.core.ui.common
 
+import org.jetbrains.compose.resources.painterResource
+import com.aowen.predcompanion.core.resources.Res
+import com.aowen.predcompanion.core.resources.support
+import com.aowen.predcompanion.core.resources.unknown
 import android.content.res.Configuration
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -21,13 +25,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import com.aowen.predcompanion.core.designsystem.MonolithTheme
-import com.aowen.predcompanion.core.resources.R as coreResources
 
 @Composable
 fun PlayerIcon(
@@ -67,7 +69,7 @@ fun PlayerIcon(
                 ),
             contentScale = ContentScale.Crop,
             model = heroImageUrl,
-            fallback = painterResource(id = coreResources.drawable.unknown),
+            fallback = painterResource(Res.drawable.unknown),
             contentDescription = null
         )
 
@@ -101,7 +103,7 @@ fun PlayerIconNoHeroPreview() {
                         .align(Alignment.BottomEnd),
                     contentScale = ContentScale.Crop,
                     colorFilter = ColorFilter.tint(MaterialTheme.colorScheme.secondary),
-                    painter = painterResource(id = coreResources.drawable.support),
+                    painter = painterResource(Res.drawable.support),
                     contentDescription = null
                 )
             }
@@ -133,7 +135,7 @@ fun PlayerIconPreview() {
                         .align(Alignment.BottomEnd),
                     contentScale = ContentScale.Crop,
                     colorFilter = ColorFilter.tint(MaterialTheme.colorScheme.secondary),
-                    painter = painterResource(id = coreResources.drawable.support),
+                    painter = painterResource(Res.drawable.support),
                     contentDescription = null
                 )
             }

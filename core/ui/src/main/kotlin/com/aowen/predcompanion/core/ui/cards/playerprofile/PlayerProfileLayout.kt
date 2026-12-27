@@ -1,5 +1,11 @@
 package com.aowen.predcompanion.core.ui.cards.playerprofile
 
+import org.jetbrains.compose.resources.stringResource
+import com.aowen.predcompanion.core.resources.Res
+import com.aowen.predcompanion.core.resources.core_resources_player_profile_coming_soon
+import com.aowen.predcompanion.core.resources.core_resources_player_profile_tab_friends_enemies
+import com.aowen.predcompanion.core.resources.core_resources_player_profile_tab_heroes
+import com.aowen.predcompanion.core.resources.core_resources_player_profile_tab_matches
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -19,7 +25,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.paging.compose.LazyPagingItems
 import com.aowen.predcompanion.core.ui.components.KDAText
@@ -28,7 +33,6 @@ import com.aowen.predcompanion.core.ui.filters.PredCompanionChipFilter
 import com.aowen.predcompanion.core.ui.model.HeroStatisticsUiModel
 import com.aowen.predcompanion.core.ui.model.MatchListItemUiModel
 import com.aowen.predcompanion.core.ui.model.PlayerProfileCardUiModel
-import com.aowen.predcompanion.core.resources.R as coreResources
 
 sealed interface HeroStatsTabState {
     data object Loading : HeroStatsTabState
@@ -49,9 +53,9 @@ fun PlayerProfileLayout(
     modifier: Modifier = Modifier,
 ) {
     val tabLabels = listOf(
-        coreResources.string.core_resources_player_profile_tab_matches,
-        coreResources.string.core_resources_player_profile_tab_heroes,
-        coreResources.string.core_resources_player_profile_tab_friends_enemies,
+        Res.string.core_resources_player_profile_tab_matches,
+        Res.string.core_resources_player_profile_tab_heroes,
+        Res.string.core_resources_player_profile_tab_friends_enemies,
     )
 
     Column(
@@ -81,7 +85,7 @@ fun PlayerProfileLayout(
             )
             1 -> HeroStatsTab(heroStatsTabState)
             2 -> Text(
-                text = stringResource(id = coreResources.string.core_resources_player_profile_coming_soon),
+                text = stringResource(Res.string.core_resources_player_profile_coming_soon),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.secondary,
             )

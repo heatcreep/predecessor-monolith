@@ -1,13 +1,13 @@
 package com.aowen.predcompanion.core.ui.model
 
-import androidx.annotation.DrawableRes
+import org.jetbrains.compose.resources.DrawableResource
 
 data class HeroAndItemDetailsUiModel(
     val playerId: String,
     val playerName: String,
     val heroId: String,
     val heroImageSrc: String,
-    @param:DrawableRes val heroRoleDrawableId: Int?,
+    val heroRoleDrawableId: DrawableResource?,
     val augment: PlayerPerkUiModel? = null,
     val eternal: PlayerPerkUiModel? = null,
     val minorBlessing1: PlayerPerkUiModel? = null,

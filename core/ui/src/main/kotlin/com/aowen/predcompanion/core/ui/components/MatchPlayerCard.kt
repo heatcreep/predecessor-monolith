@@ -1,5 +1,18 @@
 package com.aowen.predcompanion.core.ui.components
 
+import com.aowen.predcompanion.core.resources.core_resources_match_type_aram
+import org.jetbrains.compose.resources.getSystemResourceEnvironment
+import org.jetbrains.compose.resources.getDrawableResourceBytes
+import android.graphics.BitmapFactory
+import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.painterResource
+import com.aowen.predcompanion.core.resources.Res
+import com.aowen.predcompanion.core.resources.absolution
+import com.aowen.predcompanion.core.resources.augmentation
+import com.aowen.predcompanion.core.resources.narbash
+import com.aowen.predcompanion.core.resources.sanctification
+import com.aowen.predcompanion.core.resources.support
+import com.aowen.predcompanion.core.resources.unknown
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -27,20 +40,16 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
-import androidx.core.content.ContextCompat
 import coil3.annotation.ExperimentalCoilApi
 import coil3.asImage
 import coil3.compose.AsyncImage
 import coil3.compose.AsyncImagePreviewHandler
 import coil3.compose.LocalAsyncImagePreviewHandler
 import com.aowen.predcompanion.core.designsystem.MonolithTheme
-import com.aowen.predcompanion.core.ui.R
 import com.aowen.predcompanion.core.ui.common.PlayerIcon
 import com.aowen.predcompanion.core.ui.model.MatchListItemUiModel
 import com.aowen.predcompanion.core.ui.model.VpChangeUiModel
@@ -48,7 +57,6 @@ import com.aowen.predcompanion.ui.theme.DarkGreenHighlight35
 import com.aowen.predcompanion.ui.theme.GreenHighlight
 import com.aowen.predcompanion.ui.theme.NeroGrey
 import com.aowen.predcompanion.ui.theme.RedHighlight
-import com.aowen.predcompanion.core.resources.R as coreResources
 
 val ITEM_ICON_SIZE = 24.dp
 
@@ -98,7 +106,7 @@ fun MatchPlayerCard(
                             style = MaterialTheme.typography.bodySmall,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.tertiary,
-                            text = stringResource(id = gameMode)
+                            text = stringResource(gameMode)
                         )
                         Text(
                             style = MaterialTheme.typography.bodySmall,
@@ -152,7 +160,7 @@ fun MatchPlayerCard(
                                         .align(Alignment.BottomEnd),
                                     contentScale = ContentScale.Crop,
                                     colorFilter = ColorFilter.tint(MaterialTheme.colorScheme.secondary),
-                                    painter = painterResource(id = roleDrawableId),
+                                    painter = painterResource(roleDrawableId),
                                     contentDescription = null
                                 )
                             }
@@ -282,20 +290,21 @@ fun MatchPlayerCardPreview() {
     val previewHandler = remember {
         AsyncImagePreviewHandler { request ->
             val drawableRes = when (request.data) {
-                heroIconUrl -> coreResources.drawable.narbash
-                crestIconUrl -> coreResources.drawable.sanctification
-                item1IconUrl -> coreResources.drawable.absolution
-                item2IconUrl -> coreResources.drawable.augmentation
-                else -> 0
+                heroIconUrl -> Res.drawable.narbash
+                crestIconUrl -> Res.drawable.sanctification
+                item1IconUrl -> Res.drawable.absolution
+                item2IconUrl -> Res.drawable.augmentation
+                else -> Res.drawable.unknown
             }
-            ContextCompat.getDrawable(context, drawableRes)!!.asImage()
+            val bytes = getDrawableResourceBytes(getSystemResourceEnvironment(), drawableRes)
+            BitmapFactory.decodeByteArray(bytes, 0, bytes.size).asImage()
         }
     }
     val matchListItem = MatchListItemUiModel(
         matchId = "preview-match-id",
         playerId = "preview-player-id",
         isWinner = true,
-        gameModeStringRes = R.string.core_ui_game_mode_aram,
+        gameModeStringRes = Res.string.core_resources_match_type_aram,
         isRanked = false,
         vpChange = VpChangeUiModel(
             text = "+26 VP",
@@ -306,7 +315,7 @@ fun MatchPlayerCardPreview() {
         heroName = "Hero Name",
         crest = MatchListItemUiModel.ItemBoxUiModel(id = "crest-id", imageSrc = crestIconUrl),
         trinket = null,
-        heroRoleDrawableId = coreResources.drawable.support,
+        heroRoleDrawableId = Res.drawable.support,
         kills = "5",
         deaths = "3",
         assists = "12",

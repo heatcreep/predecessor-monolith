@@ -1,5 +1,6 @@
 package com.aowen.predcompanion.core.ui.cards.builds
 
+import org.jetbrains.compose.resources.painterResource
 import com.aowen.predcompanion.core.ui.resources.drawableId
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -30,7 +31,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.PreviewLightDark
@@ -90,7 +90,7 @@ fun BuildListCard(
                             contentScale = ContentScale.Crop,
                             colorFilter = ColorFilter.tint(MaterialTheme.colorScheme.secondary),
                             painter = painterResource(
-                                id = role.drawableId
+                                role.drawableId
                             ),
                             contentDescription = null
                         )

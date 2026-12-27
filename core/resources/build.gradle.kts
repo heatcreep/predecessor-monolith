@@ -1,9 +1,28 @@
 plugins {
-    alias(libs.plugins.predcompanion.android.library)
+    alias(libs.plugins.predcompanion.kmp.library)
+    alias(libs.plugins.compose.multiplatform)
+    alias(libs.plugins.compose)
 }
 
-android {
-    namespace = "com.aowen.predcompanion.core.resources"
+kotlin {
+    android {
+        namespace = "com.aowen.predcompanion.core.resources"
+        // Without this the Compose resources are left out of the Android package
+        androidResources.enable = true
+    }
+
+    sourceSets {
+        commonMain.dependencies {
+            api(libs.compose.multiplatform.runtime)
+            api(libs.compose.multiplatform.resources)
+        }
+        commonTest.dependencies {
+            implementation(libs.kotlinx.coroutines.test)
+        }
+    }
 }
 
-// No dependencies needed - this module only holds drawable resources
+compose.resources {
+    publicResClass = true
+    packageOfResClass = "com.aowen.predcompanion.core.resources"
+}

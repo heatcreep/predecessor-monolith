@@ -1,20 +1,20 @@
 package com.aowen.predcompanion.core.ui.model
 
-import androidx.annotation.DrawableRes
-import androidx.annotation.StringRes
+import org.jetbrains.compose.resources.StringResource
+import org.jetbrains.compose.resources.DrawableResource
 
 data class MatchListItemUiModel(
     val matchId: String,
     val playerId: String,
     val isWinner: Boolean,
-    @param:StringRes val gameModeStringRes: Int?,
+    val gameModeStringRes: StringResource?,
     val isRanked: Boolean,
     val vpChange: VpChangeUiModel? = null,
     val timeSinceMatch: String,
     val heroImageUrl: String,
     val heroName: String,
     val heroId: String,
-    @param:DrawableRes val heroRoleDrawableId: Int?,
+    val heroRoleDrawableId: DrawableResource?,
     val augmentImageSrc: String? = null,
     val eternalImageSrc: String? = null,
     val crest: ItemBoxUiModel? = null,

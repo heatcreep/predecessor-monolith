@@ -1,5 +1,9 @@
 package com.aowen.predcompanion.feature.search.impl
 
+import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.painterResource
+import com.aowen.predcompanion.core.resources.Res
+import com.aowen.predcompanion.core.resources.map_icon
 import com.aowen.predcompanion.core.ui.resources.stringRes
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.foundation.Image
@@ -24,8 +28,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -34,7 +36,6 @@ import com.aowen.predcompanion.ui.components.PlayerLoadingCard
 import com.aowen.predcompanion.ui.theme.BadgeBlueGreen
 import com.aowen.predcompanion.ui.theme.NeroBlack
 import com.aowen.predcompanion.ui.utils.handleTimeSinceMatch
-import com.aowen.predcompanion.core.resources.R as coreResources
 
 @Composable
 fun MatchSearchSection(
@@ -121,7 +122,7 @@ fun MatchSearchSection(
                                             .size(32.dp),
                                         contentScale = ContentScale.Crop,
                                         colorFilter = ColorFilter.tint(MaterialTheme.colorScheme.secondary),
-                                        painter = painterResource(id = coreResources.drawable.map_icon),
+                                        painter = painterResource(Res.drawable.map_icon),
                                         contentDescription = null
                                     )
                                     Text(

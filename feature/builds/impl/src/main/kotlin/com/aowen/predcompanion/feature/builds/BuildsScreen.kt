@@ -1,5 +1,7 @@
 package com.aowen.predcompanion.feature.builds
 
+import com.aowen.predcompanion.core.resources.Res
+import com.aowen.predcompanion.core.resources.all_roles
 import org.koin.compose.viewmodel.koinViewModel
 import com.aowen.predcompanion.core.ui.resources.simpleDrawableId
 import androidx.compose.animation.AnimatedContent
@@ -57,7 +59,6 @@ import androidx.paging.LoadState
 import androidx.paging.compose.LazyPagingItems
 import androidx.paging.compose.collectAsLazyPagingItems
 import com.aowen.predcompanion.core.model.data.HeroRole
-import com.aowen.predcompanion.core.ui.R
 import com.aowen.predcompanion.core.ui.cards.builds.BuildListCard
 import com.aowen.predcompanion.core.ui.dropdown.HeroSelectDropdown
 import com.aowen.predcompanion.core.ui.dropdown.PredCompanionSortDropdown
@@ -236,7 +237,7 @@ fun BuildsScreen(
                 item {
                     PredCompanionChipFilter(
                         text = "All",
-                        iconRes = R.drawable.all_roles,
+                        iconRes = Res.drawable.all_roles,
                         selected = uiState.selectedRoleFilter == null,
                         onClick = onClearRoleFilter
                     )

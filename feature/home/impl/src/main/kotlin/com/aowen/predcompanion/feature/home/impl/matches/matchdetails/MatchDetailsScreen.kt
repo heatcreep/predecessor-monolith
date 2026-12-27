@@ -1,5 +1,8 @@
 package com.aowen.predcompanion.feature.home.impl.matches.matchdetails
 
+import org.jetbrains.compose.resources.painterResource
+import com.aowen.predcompanion.core.resources.Res
+import com.aowen.predcompanion.core.resources.ic_monolith
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
@@ -38,7 +41,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
@@ -54,7 +56,6 @@ import com.aowen.predcompanion.ui.theme.Dawn
 import com.aowen.predcompanion.ui.theme.Dusk
 import com.aowen.predcompanion.ui.theme.WarmWhite
 import kotlinx.coroutines.launch
-import com.aowen.predcompanion.core.resources.R as coreResources
 
 @Composable
 fun MatchDetailsRoute(
@@ -266,7 +267,7 @@ fun MatchStatsTab(
                 thumbContent = {
                     Icon(
                         modifier = Modifier.size(16.dp),
-                        painter = painterResource(id = coreResources.drawable.ic_monolith),
+                        painter = painterResource(Res.drawable.ic_monolith),
                         tint = backgroundColor,
                         contentDescription = null
                     )

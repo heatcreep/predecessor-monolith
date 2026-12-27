@@ -1,5 +1,8 @@
 package com.aowen.predcompanion.core.ui.shared
 
+import org.jetbrains.compose.resources.painterResource
+import com.aowen.predcompanion.core.resources.Res
+import com.aowen.predcompanion.core.resources.ic_monolith
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.EaseInOutSine
 import androidx.compose.animation.core.LinearEasing
@@ -22,12 +25,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.aowen.predcompanion.core.designsystem.MonolithTheme
-import com.aowen.predcompanion.core.ui.R
 import kotlinx.coroutines.delay
 import kotlin.time.Duration.Companion.milliseconds
 
@@ -92,7 +93,7 @@ fun AnimatedPredLoader(
     }
 
     Icon(
-        painter = painterResource(R.drawable.ic_monolith),
+        painter = painterResource(Res.drawable.ic_monolith),
         tint = MaterialTheme.colorScheme.secondary,
         contentDescription = null,
         modifier = modifier

@@ -1,5 +1,8 @@
 package com.aowen.predcompanion.core.ui.shared
 
+import org.jetbrains.compose.resources.painterResource
+import com.aowen.predcompanion.core.resources.Res
+import com.aowen.predcompanion.core.resources.gold_per_second
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -20,7 +23,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalWindowInfo
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
@@ -28,7 +30,6 @@ import com.aowen.predcompanion.core.model.data.ItemDetails
 import com.aowen.predcompanion.ui.components.ItemEffectRow
 import com.aowen.predcompanion.ui.components.ItemStatRow
 import com.aowen.predcompanion.ui.components.TaperedItemTypeRow
-import com.aowen.predcompanion.core.resources.R as coreResources
 
 @Composable
 fun ItemDetailsContent(
@@ -79,7 +80,7 @@ fun ItemDetailsContent(
                             .size(32.dp)
                             .clip(CircleShape)
                             .border(1.dp, MaterialTheme.colorScheme.secondary, CircleShape),
-                        painter = painterResource(id = coreResources.drawable.gold_per_second),
+                        painter = painterResource(Res.drawable.gold_per_second),
                         tint = MaterialTheme.colorScheme.secondary,
                         contentDescription = null
                     )
@@ -98,7 +99,7 @@ fun ItemDetailsContent(
                             .size(32.dp)
                             .clip(CircleShape)
                             .border(1.dp, MaterialTheme.colorScheme.secondary, CircleShape),
-                        painter = painterResource(id = coreResources.drawable.gold_per_second),
+                        painter = painterResource(Res.drawable.gold_per_second),
                         tint = MaterialTheme.colorScheme.secondary,
                         contentDescription = null
                     )

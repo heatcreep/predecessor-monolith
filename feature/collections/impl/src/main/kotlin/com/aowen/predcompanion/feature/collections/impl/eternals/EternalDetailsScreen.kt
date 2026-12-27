@@ -1,5 +1,11 @@
 package com.aowen.predcompanion.feature.collections.impl.eternals
 
+import org.jetbrains.compose.resources.getSystemResourceEnvironment
+import org.jetbrains.compose.resources.getDrawableResourceBytes
+import android.graphics.BitmapFactory
+import com.aowen.predcompanion.core.resources.Res
+import com.aowen.predcompanion.core.resources.magical_power
+import com.aowen.predcompanion.core.resources.unknown
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -55,7 +61,6 @@ import com.aowen.predcompanion.feature.collections.impl.ui.model.MinorBlessingUi
 import com.aowen.predcompanion.ui.components.FullScreenErrorWithRetry
 import com.aowen.predcompanion.core.ui.components.FullScreenLoadingIndicator
 import com.aowen.predcompanion.ui.components.MonolithTopAppBar
-import com.aowen.predcompanion.core.resources.R as coreResources
 
 @Composable
 fun EternalDetailsScreen(
@@ -293,12 +298,17 @@ fun EternalDetailsScreenPreview() {
     val previewHandler = remember {
 
         AsyncImagePreviewHandler { request ->
-            val drawableRes = when (request.data) {
-                eternalImageUrl -> R.drawable.pilow
-                blessingImageUrl -> coreResources.drawable.magical_power
-                else -> coreResources.drawable.unknown
+            if (request.data == eternalImageUrl) {
+                ContextCompat.getDrawable(context, R.drawable.pilow)!!.asImage()
+            } else {
+                val icon = if (request.data == blessingImageUrl) {
+                    Res.drawable.magical_power
+                } else {
+                    Res.drawable.unknown
+                }
+                val bytes = getDrawableResourceBytes(getSystemResourceEnvironment(), icon)
+                BitmapFactory.decodeByteArray(bytes, 0, bytes.size).asImage()
             }
-            ContextCompat.getDrawable(context, drawableRes)!!.asImage()
         }
     }
     MonolithTheme {

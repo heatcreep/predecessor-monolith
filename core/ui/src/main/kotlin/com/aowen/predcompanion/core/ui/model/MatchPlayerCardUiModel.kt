@@ -1,6 +1,6 @@
 package com.aowen.predcompanion.core.ui.model
 
-import androidx.annotation.DrawableRes
+import org.jetbrains.compose.resources.DrawableResource
 import androidx.compose.ui.graphics.Color
 
 data class MatchPlayerCardUiModel(
@@ -12,7 +12,7 @@ data class MatchPlayerCardUiModel(
     val vpChange: VpChangeUiModel? = null,
     val heroImageUrl: String,
     val items: List<PlayerItem>,
-    @param:DrawableRes val heroRoleImageId: Int?,
+    val heroRoleImageId: DrawableResource?,
     val performanceTitle: String,
     val performanceScore: String,
     val minionsKilled: Int,

@@ -1,5 +1,7 @@
 package com.aowen.predcompanion.feature.collections.impl
 
+import com.aowen.predcompanion.core.resources.Res
+import com.aowen.predcompanion.core.resources.all_roles
 import com.aowen.predcompanion.core.ui.resources.simpleDrawableId
 import com.aowen.predcompanion.core.ui.resources.iconRes
 import androidx.compose.animation.AnimatedVisibility
@@ -80,7 +82,6 @@ import com.aowen.predcompanion.ui.components.FullScreenErrorWithRetry
 import com.aowen.predcompanion.core.ui.components.FullScreenLoadingIndicator
 import com.aowen.predcompanion.ui.components.MonolithTopAppBar
 import kotlinx.coroutines.launch
-import com.aowen.predcompanion.core.resources.R as coreResources
 
 val defaultStats = listOf(
     "Max Health",
@@ -441,7 +442,7 @@ fun ItemsCollection(
             item {
                 PredCompanionChipFilter(
                     text = "All",
-                    iconRes = coreResources.drawable.all_roles,
+                    iconRes = Res.drawable.all_roles,
                     selected = selectedHeroClass == null,
                     onClick = onClearSelectedHeroClass
                 )

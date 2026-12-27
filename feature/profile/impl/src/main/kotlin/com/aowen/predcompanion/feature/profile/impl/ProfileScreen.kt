@@ -1,5 +1,13 @@
 package com.aowen.predcompanion.feature.profile.impl
 
+import org.jetbrains.compose.resources.stringResource
+import com.aowen.predcompanion.core.resources.Res
+import com.aowen.predcompanion.core.resources.core_resources_player_profile_claim_instructions_claim_player
+import com.aowen.predcompanion.core.resources.core_resources_player_profile_claim_instructions_complete_claim
+import com.aowen.predcompanion.core.resources.core_resources_player_profile_claim_instructions_search_player
+import com.aowen.predcompanion.core.resources.core_resources_player_profile_claim_instructions_visit_predgg
+import com.aowen.predcompanion.core.resources.core_resources_player_profile_claim_player
+import com.aowen.predcompanion.core.resources.core_resources_privacy_policy
 import android.content.res.Configuration
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -31,7 +39,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.SpanStyle
@@ -56,7 +63,6 @@ import com.aowen.predcompanion.ui.components.FullScreenErrorWithRetry
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.launch
 import com.aowen.predcompanion.core.datastore.Theme as ThemeDataStore
-import com.aowen.predcompanion.core.resources.R as coreResources
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -129,7 +135,7 @@ fun SettingsBottomSheet(
                 color = MaterialTheme.colorScheme.secondary,
             )
             val privacyPolicy =
-                stringResource(id = coreResources.string.core_resources_privacy_policy)
+                stringResource(Res.string.core_resources_privacy_policy)
             Text(
                 text = buildAnnotatedString {
                     withLink(
@@ -221,7 +227,7 @@ fun ProfileScreen(
                         verticalArrangement = Arrangement.spacedBy(16.dp)
                     ) {
                         Text(
-                            text = stringResource(id = coreResources.string.core_resources_player_profile_claim_player),
+                            text = stringResource(Res.string.core_resources_player_profile_claim_player),
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.secondary,
                         )
@@ -230,13 +236,13 @@ fun ProfileScreen(
                             verticalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
                             val claimInstructionsBulletOne =
-                                stringResource(id = coreResources.string.core_resources_player_profile_claim_instructions_visit_predgg)
+                                stringResource(Res.string.core_resources_player_profile_claim_instructions_visit_predgg)
                             val claimInstructionsBulletTwo =
-                                stringResource(id = coreResources.string.core_resources_player_profile_claim_instructions_search_player)
+                                stringResource(Res.string.core_resources_player_profile_claim_instructions_search_player)
                             val claimInstructionsBulletThree =
-                                stringResource(id = coreResources.string.core_resources_player_profile_claim_instructions_claim_player)
+                                stringResource(Res.string.core_resources_player_profile_claim_instructions_claim_player)
                             val claimInstructionsBulletFour =
-                                stringResource(id = coreResources.string.core_resources_player_profile_claim_instructions_complete_claim)
+                                stringResource(Res.string.core_resources_player_profile_claim_instructions_complete_claim)
                             BulletItem {
 
                                 append(claimInstructionsBulletOne)

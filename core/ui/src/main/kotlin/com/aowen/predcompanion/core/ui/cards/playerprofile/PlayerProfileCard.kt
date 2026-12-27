@@ -1,5 +1,15 @@
 package com.aowen.predcompanion.core.ui.cards.playerprofile
 
+import org.jetbrains.compose.resources.getSystemResourceEnvironment
+import org.jetbrains.compose.resources.getDrawableResourceBytes
+import android.graphics.BitmapFactory
+import org.jetbrains.compose.resources.stringResource
+import com.aowen.predcompanion.core.resources.Res
+import com.aowen.predcompanion.core.resources.core_resources_player_profile_region
+import com.aowen.predcompanion.core.resources.core_resources_player_profile_win_percentage
+import com.aowen.predcompanion.core.resources.gold
+import com.aowen.predcompanion.core.resources.narbash
+import com.aowen.predcompanion.core.resources.unknown
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -26,11 +36,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
-import androidx.core.content.ContextCompat
 import coil3.annotation.ExperimentalCoilApi
 import coil3.asImage
 import coil3.compose.AsyncImage
@@ -39,7 +47,6 @@ import coil3.compose.LocalAsyncImagePreviewHandler
 import com.aowen.predcompanion.core.designsystem.MonolithTheme
 import com.aowen.predcompanion.core.ui.common.PlayerIcon
 import com.aowen.predcompanion.core.ui.model.PlayerProfileCardUiModel
-import com.aowen.predcompanion.core.resources.R as coreResources
 
 @Composable
 fun PlayerProfileCard(
@@ -83,7 +90,7 @@ fun PlayerProfileCard(
                 ) {
                     Text(
                         text = stringResource(
-                            coreResources.string.core_resources_player_profile_region,
+                            Res.string.core_resources_player_profile_region,
                             playerProfileCardUiModel.region
                         ),
                         style = MaterialTheme.typography.labelSmall,
@@ -95,7 +102,7 @@ fun PlayerProfileCard(
                     )
                     Text(
                         text = stringResource(
-                            coreResources.string.core_resources_player_profile_win_percentage,
+                            Res.string.core_resources_player_profile_win_percentage,
                             playerProfileCardUiModel.winPercentage
                         ),
                         style = MaterialTheme.typography.labelSmall,
@@ -164,11 +171,12 @@ fun PlayerProfileCardPreview() {
     val previewHandler = remember {
         AsyncImagePreviewHandler { request ->
             val drawableRes = when (request.data) {
-                heroIconUrl -> coreResources.drawable.narbash
-                rankIconUrl -> coreResources.drawable.gold
-                else -> coreResources.drawable.unknown
+                heroIconUrl -> Res.drawable.narbash
+                rankIconUrl -> Res.drawable.gold
+                else -> Res.drawable.unknown
             }
-            ContextCompat.getDrawable(context, drawableRes)!!.asImage()
+            val bytes = getDrawableResourceBytes(getSystemResourceEnvironment(), drawableRes)
+            BitmapFactory.decodeByteArray(bytes, 0, bytes.size).asImage()
         }
     }
 
