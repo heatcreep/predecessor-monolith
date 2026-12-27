@@ -1,16 +1,5 @@
-package com.aowen.predcompanion.ui
+package com.aowen.predcompanion.shared
 
-import org.jetbrains.compose.resources.stringResource
-import org.jetbrains.compose.resources.painterResource
-import com.aowen.predcompanion.core.resources.Res
-import com.aowen.predcompanion.core.resources.core_resources_app_name
-import com.aowen.predcompanion.core.resources.predgg_icon_only
-import android.app.Activity.RESULT_CANCELED
-import android.content.Intent
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.component1
-import androidx.activity.result.component2
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -30,59 +19,57 @@ import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.aowen.predcompanion.R
+import com.aowen.predcompanion.core.resources.Res
+import com.aowen.predcompanion.core.resources.core_resources_app_name
+import com.aowen.predcompanion.core.resources.core_resources_sign_in_button_text
+import com.aowen.predcompanion.core.resources.core_resources_sign_in_cancelled
+import com.aowen.predcompanion.core.resources.core_resources_sign_in_error
+import com.aowen.predcompanion.core.resources.pred_background
+import com.aowen.predcompanion.core.resources.predgg_icon_only
 import com.aowen.predcompanion.ui.theme.WarmWhite
-import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
+import org.koin.compose.viewmodel.koinViewModel
+
+/**
+ * The platform's way of signing in. Given somewhere to run the sign-in, it returns the action
+ * for the sign-in button.
+ */
+typealias SignInLauncher = @Composable (finish: (suspend () -> Result<Unit>) -> Unit) -> () -> Unit
 
 @Composable
-fun SignInScreen(
-    onLoginIntent: () -> Intent,
-    onLoginResult: (Intent) -> Unit,
-    onLoginCancelled: () -> Unit,
+internal fun SignInScreen(
+    signInLauncher: SignInLauncher,
+    viewModel: SignInViewModel = koinViewModel(),
 ) {
-    val scope = rememberCoroutineScope()
+    val launchSignIn = signInLauncher(viewModel::signIn)
+    val problem by viewModel.problem.collectAsState()
     val snackbarHostState = remember { SnackbarHostState() }
 
-    val signInCancelledMessage = stringResource(R.string.app_sign_in_cancel)
-    val signInErrorMessage = stringResource(R.string.app_sign_in_error)
-    val launcher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.StartActivityForResult()
-    ) { result ->
-        val (resultCode, data) = result
-
-        when {
-            resultCode == RESULT_CANCELED -> {
-                onLoginCancelled()
-                scope.launch {
-                    snackbarHostState.showSnackbar(
-                        message = signInCancelledMessage
-                    )
-                }
-            }
-
-            data != null -> onLoginResult(data)
-            else -> {
-                onLoginCancelled()
-                scope.launch {
-                    snackbarHostState.showSnackbar(
-                        message = signInErrorMessage
-                    )
-                }
-            }
+    val cancelledMessage = stringResource(Res.string.core_resources_sign_in_cancelled)
+    val errorMessage = stringResource(Res.string.core_resources_sign_in_error)
+    LaunchedEffect(problem) {
+        val message = when (problem) {
+            SignInProblem.Cancelled -> cancelledMessage
+            SignInProblem.Failed -> errorMessage
+            null -> return@LaunchedEffect
         }
+        snackbarHostState.showSnackbar(message)
+        viewModel.problemShown()
     }
+
     Scaffold(
         snackbarHost = {
             SnackbarHost(hostState = snackbarHostState)
@@ -90,7 +77,7 @@ fun SignInScreen(
     ) { innerPadding ->
         Box(modifier = Modifier.fillMaxSize()) {
             Image(
-                painter = painterResource(R.drawable.pred_background),
+                painter = painterResource(Res.drawable.pred_background),
                 contentScale = ContentScale.Crop,
                 modifier = Modifier.fillMaxSize(),
                 colorFilter = ColorFilter.tint(
@@ -116,9 +103,7 @@ fun SignInScreen(
                 )
                 Spacer(modifier = Modifier.size(32.dp))
                 ElevatedButton(
-                    onClick = {
-                        launcher.launch(onLoginIntent())
-                    },
+                    onClick = launchSignIn,
                     modifier = Modifier.fillMaxWidth(),
                     colors = ButtonDefaults.elevatedButtonColors(
                         containerColor = MaterialTheme.colorScheme.primaryContainer,
@@ -134,7 +119,7 @@ fun SignInScreen(
                     )
                     Spacer(modifier = Modifier.size(12.dp))
                     Text(
-                        text = stringResource(R.string.app_sign_in_button_text),
+                        text = stringResource(Res.string.core_resources_sign_in_button_text),
                         style = MaterialTheme.typography.bodyLarge,
                         color = MaterialTheme.colorScheme.secondary,
                     )

@@ -15,7 +15,11 @@ class FakeUserRepository : UserRepository {
 
     override suspend fun fetchCurrentUser(): CurrentUser? = currentUserToReturn
 
-    override suspend fun sync() {}
+    var syncCount = 0
+
+    override suspend fun sync() {
+        syncCount++
+    }
 
     override suspend fun resetToSignedOut() {
         _currentUserState.value = UserState.SignedOut

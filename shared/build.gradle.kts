@@ -38,6 +38,8 @@ kotlin {
             implementation(projects.feature.search.impl)
             implementation(libs.jetbrains.lifecycle.viewModel.compose)
             implementation(libs.jetbrains.navigation3.ui)
+            implementation(libs.compose.multiplatform.material3.adaptive)
+            implementation(libs.compose.multiplatform.material3.navigationSuite)
             api(libs.koin.core)
             implementation(libs.koin.compose.viewmodel)
         }

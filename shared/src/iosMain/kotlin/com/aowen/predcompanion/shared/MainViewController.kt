@@ -4,6 +4,7 @@ import platform.Foundation.NSBundle
 import org.koin.dsl.module
 import com.aowen.predcompanion.core.datastore.ThemePreferences
 import com.aowen.predcompanion.AppVersion
+import androidx.compose.runtime.remember
 import androidx.compose.ui.window.ComposeUIViewController
 import coil3.ImageLoader
 import coil3.compose.setSingletonImageLoaderFactory
@@ -30,5 +31,8 @@ fun MainViewController() = ComposeUIViewController {
             .components { add(KtorNetworkFetcherFactory()) }
             .build()
     }
-    PredCompanionApp(userRepository, koin.get<BrowserAuthRepository>(), koin.get<ThemePreferences>())
+    PredCompanionApp(userRepository, koin.get<ThemePreferences>()) { finish ->
+        val authRepository = koin.get<BrowserAuthRepository>()
+        remember(finish) { { finish { authRepository.signIn() } } }
+    }
 }

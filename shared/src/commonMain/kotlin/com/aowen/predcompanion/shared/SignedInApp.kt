@@ -1,53 +1,51 @@
 package com.aowen.predcompanion.shared
 
-import com.aowen.predcompanion.feature.profile.impl.navigation.profileEntry
-import com.aowen.predcompanion.feature.profile.api.navigation.ProfileNavKey
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.MenuBook
-import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.Person
-import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationDrawerItemDefaults
+import androidx.compose.material3.NavigationRailItemDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
+import androidx.compose.material3.adaptive.WindowAdaptiveInfo
+import androidx.compose.material3.adaptive.currentWindowAdaptiveInfo
+import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteDefaults
+import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteItemColors
+import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScaffold
+import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScaffoldDefaults
+import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScaffoldValue
+import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScope
+import androidx.compose.material3.adaptive.navigationsuite.rememberNavigationSuiteScaffoldState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
-import androidx.navigation3.runtime.NavEntry
+import androidx.compose.ui.graphics.Color
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.ui.NavDisplay
 import com.aowen.predcompanion.core.navigation.rememberNavigationState
 import com.aowen.predcompanion.core.navigation.toEntries
-import com.aowen.predcompanion.ui.components.FullScreenErrorWithRetry
 import com.aowen.predcompanion.core.ui.components.FullScreenLoadingIndicator
-import com.aowen.predcompanion.feature.builds.api.navigation.BuildsListNavKey
-import com.aowen.predcompanion.feature.builds.navigation.buildsEntry
-import com.aowen.predcompanion.feature.collections.api.navigation.CollectionsNavKey
-import com.aowen.predcompanion.feature.collections.impl.navigation.collectionsEntry
-import com.aowen.predcompanion.feature.home.api.navigation.HomeNavKey
-import com.aowen.predcompanion.feature.home.impl.navigation.homeEntry
-import com.aowen.predcompanion.feature.home.impl.navigation.matchesEntry
-import com.aowen.predcompanion.feature.search.impl.navigation.searchEntry
-import com.aowen.predcompanion.navigation.Navigator
 import com.aowen.predcompanion.core.ui.utils.LocalMarkupImageAltText
 import com.aowen.predcompanion.core.ui.utils.LocalMarkupStyles
 import com.aowen.predcompanion.core.ui.utils.rememberMarkupImageAltText
 import com.aowen.predcompanion.core.ui.utils.rememberMarkupStyles
+import com.aowen.predcompanion.feature.builds.navigation.buildsEntry
+import com.aowen.predcompanion.feature.collections.impl.navigation.collectionsEntry
+import com.aowen.predcompanion.feature.home.api.navigation.HomeNavKey
+import com.aowen.predcompanion.feature.home.impl.navigation.homeEntry
+import com.aowen.predcompanion.feature.home.impl.navigation.matchesEntry
+import com.aowen.predcompanion.feature.profile.impl.navigation.profileEntry
+import com.aowen.predcompanion.feature.search.impl.navigation.searchEntry
+import com.aowen.predcompanion.navigation.Navigator
+import com.aowen.predcompanion.ui.components.FullScreenErrorWithRetry
+import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 
 /** The signed-in app: loads the game data, then shows the screens. */
@@ -77,23 +75,13 @@ internal fun SignedInApp() {
 
 @Composable
 private fun Screens() {
-    val tabs = remember {
-        listOf(
-            Triple(HomeNavKey, Icons.Filled.Home, "Home"),
-            Triple(CollectionsNavKey, Icons.Filled.Star, "Collections"),
-            Triple(BuildsListNavKey, Icons.AutoMirrored.Filled.MenuBook, "Builds"),
-            Triple(ProfileNavKey, Icons.Filled.Person, "Profile"),
-        )
-    }
     val navigationState = rememberNavigationState(
         startKey = HomeNavKey,
-        topLevelKeys = tabs.map { it.first }.toSet(),
+        topLevelKeys = TOP_LEVEL_NAV_ITEMS.keys,
         navKeys = sharedNavKeys,
     )
     val navigator = remember(navigationState) { Navigator(navigationState) }
-    val entries = entryProvider<NavKey>(
-        fallback = { key -> NavEntry(key) { NotOnIosYet(onBack = navigator::goBack) } }
-    ) {
+    val entries = entryProvider<NavKey> {
         homeEntry(navigator)
         matchesEntry(navigator)
         collectionsEntry(navigator)
@@ -102,45 +90,125 @@ private fun Screens() {
         profileEntry(navigator)
     }
 
-    Scaffold(
-        bottomBar = {
-            if (navigationState.currentKey in navigationState.topLevelKeys) {
-                NavigationBar(contentColor = PCNavigationDefaults.navigationContentColor()) {
-                    tabs.forEach { (key, icon, label) ->
-                        NavigationBarItem(
-                            selected = key == navigationState.currentTopLevelKey,
-                            onClick = { navigator.navigate(key) },
-                            icon = { Icon(icon, contentDescription = null) },
-                            label = { Text(label) },
-                            colors = PCNavigationDefaults.navigationBarItemColors(),
-                        )
-                    }
-                }
+    PCNavigationSuiteScaffold(
+        navigationSuiteItems = {
+            TOP_LEVEL_NAV_ITEMS.forEach { (key, item) ->
+                item(
+                    selected = key == navigationState.currentTopLevelKey,
+                    onClick = { navigator.navigate(key) },
+                    icon = { Icon(item.unselectedIcon, contentDescription = null) },
+                    selectedIcon = { Icon(item.selectedIcon, contentDescription = null) },
+                    label = { Text(stringResource(item.iconTextId)) },
+                )
             }
+        },
+        isVisible = navigationState.currentKey in navigationState.topLevelKeys,
+    ) {
+        Scaffold { padding ->
+            NavDisplay(
+                modifier = Modifier.padding(padding),
+                entries = navigationState.toEntries(entries),
+                onBack = { navigator.goBack() },
+                transitionSpec = {
+                    // Slide in from right when navigating forward
+                    slideInHorizontally(initialOffsetX = { it }) togetherWith
+                        slideOutHorizontally(targetOffsetX = { -it })
+                },
+                popTransitionSpec = {
+                    // Slide in from left when navigating back
+                    slideInHorizontally(initialOffsetX = { -it }) togetherWith
+                        slideOutHorizontally(targetOffsetX = { it })
+                },
+                predictivePopTransitionSpec = {
+                    slideInHorizontally(initialOffsetX = { -it }) togetherWith
+                        slideOutHorizontally(targetOffsetX = { it })
+                },
+            )
         }
-    ) { padding ->
-        NavDisplay(
-            modifier = Modifier.padding(padding),
-            entries = navigationState.toEntries(entries),
-            onBack = { navigator.goBack() },
-        )
     }
 }
 
 @Composable
-private fun NotOnIosYet(onBack: () -> Unit) {
-    Column(
-        modifier = Modifier.fillMaxSize(),
-        verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically),
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        Text(
-            text = "This screen isn't on iOS yet",
-            style = MaterialTheme.typography.titleSmall,
-            color = MaterialTheme.colorScheme.secondary,
-        )
-        TextButton(onClick = onBack) {
-            Text("Go back", color = MaterialTheme.colorScheme.secondary)
-        }
+private fun PCNavigationSuiteScaffold(
+    modifier: Modifier = Modifier,
+    navigationSuiteItems: PredCompanionNavigationSuiteScope.() -> Unit,
+    isVisible: Boolean,
+    windowAdaptiveInfo: WindowAdaptiveInfo = currentWindowAdaptiveInfo(),
+    content: @Composable () -> Unit,
+) {
+    val layoutType = NavigationSuiteScaffoldDefaults
+        .calculateFromAdaptiveInfo(windowAdaptiveInfo)
+
+    val state = rememberNavigationSuiteScaffoldState(
+        initialValue = if (isVisible) NavigationSuiteScaffoldValue.Visible
+        else NavigationSuiteScaffoldValue.Hidden
+    )
+
+    LaunchedEffect(isVisible) {
+        if (isVisible) state.show() else state.hide()
     }
+    val navigationSuiteItemColors = NavigationSuiteItemColors(
+        navigationBarItemColors = PCNavigationDefaults.navigationBarItemColors(),
+        navigationRailItemColors = NavigationRailItemDefaults.colors(
+            selectedIconColor = PCNavigationDefaults.navigationSelectedContentColor(),
+            unselectedIconColor = PCNavigationDefaults.navigationUnselectedContentColor(),
+            selectedTextColor = PCNavigationDefaults.navigationSelectedContentColor(),
+            unselectedTextColor = PCNavigationDefaults.navigationUnselectedContentColor(),
+            indicatorColor = PCNavigationDefaults.navigationIndicatorColor()
+        ),
+        navigationDrawerItemColors = NavigationDrawerItemDefaults.colors(
+            selectedIconColor = PCNavigationDefaults.navigationSelectedContentColor(),
+            unselectedIconColor = PCNavigationDefaults.navigationUnselectedContentColor(),
+            selectedTextColor = PCNavigationDefaults.navigationSelectedContentColor(),
+            unselectedTextColor = PCNavigationDefaults.navigationUnselectedContentColor(),
+        )
+    )
+    NavigationSuiteScaffold(
+        state = state,
+        modifier = modifier,
+        navigationSuiteItems = {
+            PredCompanionNavigationSuiteScope(
+                navigationSuiteScope = this,
+                navigationSuiteItemColors = navigationSuiteItemColors
+            ).run(navigationSuiteItems)
+        },
+        layoutType = layoutType,
+        containerColor = Color.Transparent,
+        navigationSuiteColors = NavigationSuiteDefaults.colors(
+            navigationBarContentColor = PCNavigationDefaults.navigationContentColor(),
+            navigationRailContainerColor = Color.Transparent,
+        ),
+    ) {
+        content()
+    }
+}
+
+/**
+ * A wrapper around [NavigationSuiteScope] to declare navigation items.
+ */
+private class PredCompanionNavigationSuiteScope(
+    private val navigationSuiteScope: NavigationSuiteScope,
+    private val navigationSuiteItemColors: NavigationSuiteItemColors,
+) {
+    fun item(
+        selected: Boolean,
+        onClick: () -> Unit,
+        modifier: Modifier = Modifier,
+        icon: @Composable () -> Unit,
+        selectedIcon: @Composable () -> Unit = icon,
+        label: @Composable (() -> Unit)? = null,
+    ) = navigationSuiteScope.item(
+        selected = selected,
+        onClick = onClick,
+        icon = {
+            if (selected) {
+                selectedIcon()
+            } else {
+                icon()
+            }
+        },
+        label = label,
+        colors = navigationSuiteItemColors,
+        modifier = modifier,
+    )
 }

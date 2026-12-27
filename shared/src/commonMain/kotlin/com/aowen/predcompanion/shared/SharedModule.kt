@@ -21,8 +21,9 @@ val sharedModule = module {
     includes(homeModule, collectionsModule, buildsModule, searchModule, profileModule)
 
     viewModelOf(::AppDataViewModel)
+    viewModelOf(::SignInViewModel)
 }
 
-/** Keys the iOS screens can put on a back stack, including ones without a screen there yet. */
+/** Every screen key in the app. Each feature's api module lists its own. */
 internal val sharedNavKeys: SerializersModule =
     homeNavKeys + collectionsNavKeys + searchNavKeys + buildsNavKeys + profileNavKeys

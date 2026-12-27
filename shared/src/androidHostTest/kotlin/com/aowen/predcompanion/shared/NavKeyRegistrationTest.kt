@@ -1,7 +1,6 @@
-package com.aowen.predcompanion.ui
+package com.aowen.predcompanion.shared
 
 import androidx.navigation3.runtime.NavKey
-import com.aowen.predcompanion.feature.auth.api.navigation.AuthNavKey
 import com.aowen.predcompanion.feature.builds.api.navigation.BuildDetailsNavKey
 import com.aowen.predcompanion.feature.builds.api.navigation.BuildsListNavKey
 import com.aowen.predcompanion.feature.collections.api.navigation.CollectionsNavKey
@@ -24,10 +23,9 @@ class NavKeyRegistrationTest {
 
     @Test
     fun `every screen key can be saved and restored`() {
-        val json = Json { serializersModule = predCompanionNavKeys }
+        val json = Json { serializersModule = sharedNavKeys }
         val serializer = PolymorphicSerializer(NavKey::class)
         val keys = listOf(
-            AuthNavKey,
             BuildsListNavKey,
             BuildDetailsNavKey("1"),
             CollectionsNavKey,

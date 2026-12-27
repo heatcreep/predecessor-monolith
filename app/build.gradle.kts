@@ -73,19 +73,7 @@ android {
 
 dependencies {
 
-    // Feature modules
-    implementation(projects.feature.auth.api)
-    implementation(projects.feature.auth.impl)
-    implementation(projects.feature.builds.api)
-    implementation(projects.feature.builds.impl)
-    implementation(projects.feature.collections.api)
-    implementation(projects.feature.collections.impl)
-    implementation(projects.feature.home.api)
-    implementation(projects.feature.home.impl)
-    implementation(projects.feature.profile.api)
-    implementation(projects.feature.profile.impl)
-    implementation(projects.feature.search.api)
-    implementation(projects.feature.search.impl)
+    // The shared app, which brings the feature modules with it
     implementation(projects.shared)
 
     // Core modules
@@ -104,15 +92,9 @@ dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
 
-    // Navigation
-    implementation(libs.androidx.navigation3.ui)
-
     testImplementation(libs.junit4)
     testImplementation(libs.koin.test)
     testImplementation("net.openid:appauth:0.11.1")
-
-    // Koin
-    implementation(libs.koin.compose.viewmodel)
 
     // Serialization
     implementation(libs.kotlinx.serialization.json)

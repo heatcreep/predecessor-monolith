@@ -50,6 +50,7 @@ class IosAppGraphTest {
         val koin = koinApplication { modules(sharedModule, iosAppModule) }.koin
 
         assertNotNull(koin.get<AppDataViewModel>())
+        assertNotNull(koin.get<SignInViewModel>())
         assertNotNull(koin.get<HomeScreenViewModel>())
         assertNotNull(koin.get<MatchDetailsViewModel> { parametersOf("1") })
         assertNotNull(koin.get<PlayerDetailsViewModel> { parametersOf("1") })
