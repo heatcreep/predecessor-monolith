@@ -1,5 +1,6 @@
 package com.aowen.predcompanion.feature.home.impl.navigation
 
+import androidx.compose.foundation.layout.WindowInsets
 import org.koin.compose.viewmodel.koinViewModel
 import org.koin.core.parameter.parametersOf
 import androidx.compose.foundation.layout.padding
@@ -25,6 +26,7 @@ fun EntryProviderScope<NavKey>.matchesEntry(navigator: Navigator) {
     entry<MatchDetailsNavKey> { navKey ->
         val viewModel = koinViewModel<MatchDetailsViewModel> { parametersOf(navKey.matchId) }
         Scaffold(
+            contentWindowInsets = WindowInsets(0, 0, 0, 0),
             topBar = {
                 MonolithTopAppBar(
                     title = "Match Details",

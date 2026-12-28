@@ -1,5 +1,6 @@
 package com.aowen.predcompanion.core.ui.cards.playerprofile
 
+import com.aowen.predcompanion.core.ui.components.BottomInsetSpacer
 import org.jetbrains.compose.resources.stringResource
 import com.aowen.predcompanion.core.resources.Res
 import com.aowen.predcompanion.core.resources.core_resources_player_profile_coming_soon
@@ -116,6 +117,7 @@ private fun MatchesTab(
                 )
             }
         }
+        item { BottomInsetSpacer() }
     }
 }
 
@@ -202,6 +204,7 @@ private fun HeroStatsTab(heroStatsTabState: HeroStatsTabState) {
                         }
                     }
                 }
+                item { BottomInsetSpacer() }
             }
         }
     }

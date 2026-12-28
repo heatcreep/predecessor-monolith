@@ -1,5 +1,7 @@
 package com.aowen.predcompanion.feature.home.impl.winrate
 
+import androidx.compose.foundation.layout.WindowInsets
+import com.aowen.predcompanion.core.ui.components.BottomInsetSpacer
 import androidx.compose.animation.Crossfade
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -64,6 +66,7 @@ fun HeroWinPickRateScreen(
     var selectedStat by rememberSaveable { mutableStateOf(selectedStatFromNav) }
     var listDescending by rememberSaveable { mutableStateOf(true) }
     Scaffold(
+        contentWindowInsets = WindowInsets(0, 0, 0, 0),
         topBar = {
             MonolithTopAppBar(
                 title = if (selectedStat == WIN_RATE) "Top Heroes by Win Rate" else "Most Played Heroes",
@@ -261,6 +264,7 @@ fun HeroWinPickRateScreen(
                     }
 
                 }
+                item { BottomInsetSpacer() }
             }
         }
     }

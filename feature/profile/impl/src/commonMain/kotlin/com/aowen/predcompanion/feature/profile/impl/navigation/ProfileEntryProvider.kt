@@ -1,5 +1,6 @@
 package com.aowen.predcompanion.feature.profile.impl.navigation
 
+import androidx.compose.foundation.layout.WindowInsets
 import predcompanion.feature.profile.impl.generated.resources.feature_profile_impl_page_title
 import predcompanion.feature.profile.impl.generated.resources.Res
 import org.koin.compose.viewmodel.koinViewModel
@@ -52,6 +53,7 @@ fun EntryProviderScope<NavKey>.profileEntry(
             onRefresh = viewModel::refresh,
         ) {
             Scaffold(
+                contentWindowInsets = WindowInsets(0, 0, 0, 0),
                 topBar = {
                     MonolithTopAppBar(
                         title = stringResource(Res.string.feature_profile_impl_page_title),

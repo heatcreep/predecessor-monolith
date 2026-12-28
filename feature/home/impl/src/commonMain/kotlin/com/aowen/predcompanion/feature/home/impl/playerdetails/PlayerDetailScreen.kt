@@ -1,5 +1,6 @@
 package com.aowen.predcompanion.feature.home.impl.playerdetails
 
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -88,6 +89,7 @@ fun PlayerDetailScreen(
         is PlayerDetailsState.Loaded -> {
             val uiState = playerDetailsState.playerProfileUiModel.profileCardUiModel
             Scaffold(
+                contentWindowInsets = WindowInsets(0, 0, 0, 0),
                 topBar = {
                     MonolithTopAppBar(
                         title = "Player Details",

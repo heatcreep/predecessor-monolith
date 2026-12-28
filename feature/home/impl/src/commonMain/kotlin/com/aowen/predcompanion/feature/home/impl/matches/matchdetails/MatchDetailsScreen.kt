@@ -1,5 +1,6 @@
 package com.aowen.predcompanion.feature.home.impl.matches.matchdetails
 
+import com.aowen.predcompanion.core.ui.components.BottomInsetSpacer
 import org.jetbrains.compose.resources.painterResource
 import com.aowen.predcompanion.core.resources.Res
 import com.aowen.predcompanion.core.resources.ic_monolith
@@ -184,6 +185,7 @@ fun MatchDetailsTab(
                 navigateToPlayerDetails = navigateToPlayerDetails,
                 navigateToHeroDetails = navigateToHeroDetails,
             )
+            BottomInsetSpacer()
         }
     }
 }
@@ -472,6 +474,7 @@ fun MatchStatsTab(
                     label = "Wards Destroyed",
                     stats = team.players.map { it.stats.wardsDestroyed }
                 )
+                BottomInsetSpacer()
             }
 
         }
