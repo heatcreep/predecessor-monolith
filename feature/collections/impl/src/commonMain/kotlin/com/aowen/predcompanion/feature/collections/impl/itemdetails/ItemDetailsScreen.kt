@@ -1,5 +1,6 @@
 package com.aowen.predcompanion.feature.collections.impl.itemdetails
 
+import androidx.compose.foundation.layout.WindowInsets
 import com.aowen.predcompanion.feature.collections.impl.resources.feature_collection_item_details
 import com.aowen.predcompanion.feature.collections.impl.resources.Res
 import androidx.compose.foundation.layout.Arrangement
@@ -30,6 +31,7 @@ fun ItemDetailsScreen(
     navigateBack: () -> Unit,
 ) {
     Scaffold(
+        contentWindowInsets = WindowInsets(0, 0, 0, 0),
         topBar = {
             MonolithTopAppBar(
                 title = stringResource(Res.string.feature_collection_item_details),

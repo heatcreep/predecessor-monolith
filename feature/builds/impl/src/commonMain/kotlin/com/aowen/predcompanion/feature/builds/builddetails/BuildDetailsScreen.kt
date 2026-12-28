@@ -1,5 +1,6 @@
 package com.aowen.predcompanion.feature.builds.builddetails
 
+import com.aowen.predcompanion.core.ui.components.BottomInsetSpacer
 import androidx.compose.ui.unit.min
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.ui.text.style.TextOverflow
@@ -261,6 +262,7 @@ fun BuildDetailsScreen(
                         )
                     }
                     Spacer(modifier = Modifier.size(16.dp))
+                    BottomInsetSpacer()
                 }
             }
         }

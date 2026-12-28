@@ -1,5 +1,8 @@
 package com.aowen.predcompanion.shared
 
+import androidx.compose.material3.ScaffoldDefaults
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
@@ -104,7 +107,11 @@ private fun Screens() {
         },
         isVisible = navigationState.currentKey in navigationState.topLevelKeys,
     ) {
-        Scaffold { padding ->
+        Scaffold(
+            // Not the bottom: screens run to the edge and end with a BottomInsetSpacer
+            contentWindowInsets = ScaffoldDefaults.contentWindowInsets
+                .only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal),
+        ) { padding ->
             NavDisplay(
                 modifier = Modifier.padding(padding),
                 entries = navigationState.toEntries(entries),

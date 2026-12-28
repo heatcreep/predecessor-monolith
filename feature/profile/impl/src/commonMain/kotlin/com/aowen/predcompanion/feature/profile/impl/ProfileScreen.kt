@@ -9,6 +9,7 @@ import com.aowen.predcompanion.core.resources.core_resources_player_profile_clai
 import com.aowen.predcompanion.core.resources.core_resources_player_profile_claim_instructions_visit_predgg
 import com.aowen.predcompanion.core.resources.core_resources_player_profile_claim_player
 import com.aowen.predcompanion.core.resources.core_resources_privacy_policy
+import com.aowen.predcompanion.core.resources.core_resources_unaffiliated_disclaimer
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -44,6 +45,7 @@ import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextLinkStyles
 import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.withLink
 import androidx.compose.ui.tooling.preview.Preview
@@ -152,6 +154,12 @@ fun SettingsBottomSheet(
                         append(privacyPolicy)
                     }
                 }
+            )
+            Text(
+                text = stringResource(Res.string.core_resources_unaffiliated_disclaimer),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.secondary,
+                textAlign = TextAlign.Center,
             )
             ElevatedButton(
                 modifier = Modifier.fillMaxWidth(),

@@ -47,6 +47,7 @@ kotlin {
             implementation(libs.kotlinx.coroutines.test)
         }
         iosMain.dependencies {
+            implementation(libs.crashkios.crashlytics)
             implementation(libs.coil.network.ktor3)
             implementation(libs.ktor.client.darwin)
         }

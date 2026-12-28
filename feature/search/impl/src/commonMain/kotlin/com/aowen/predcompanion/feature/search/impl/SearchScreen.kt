@@ -1,5 +1,7 @@
 package com.aowen.predcompanion.feature.search.impl
 
+import androidx.compose.foundation.layout.WindowInsets
+import com.aowen.predcompanion.core.ui.components.BottomInsetSpacer
 import com.aowen.predcompanion.core.model.data.RecentSearch
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -94,6 +96,7 @@ internal fun SearchScreen(
 
 
     Scaffold(
+        contentWindowInsets = WindowInsets(0, 0, 0, 0),
         topBar = {
             MonolithTopAppBar(
                 title = "Search",
@@ -170,6 +173,7 @@ internal fun SearchScreen(
                         }
                     }
                 }
+                BottomInsetSpacer()
             }
         }
     }

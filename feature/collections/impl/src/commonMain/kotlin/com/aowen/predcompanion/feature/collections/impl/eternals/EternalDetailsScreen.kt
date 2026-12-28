@@ -1,5 +1,7 @@
 package com.aowen.predcompanion.feature.collections.impl.eternals
 
+import androidx.compose.foundation.layout.WindowInsets
+import com.aowen.predcompanion.core.ui.components.BottomInsetSpacer
 import androidx.compose.foundation.layout.FlowRow
 import com.aowen.predcompanion.feature.collections.impl.resources.feature_collection_eternal_details
 import com.aowen.predcompanion.feature.collections.impl.resources.feature_collection_eternal_details_loading
@@ -52,6 +54,7 @@ fun EternalDetailsScreen(
     modifier: Modifier = Modifier
 ) {
     Scaffold(
+        contentWindowInsets = WindowInsets(0, 0, 0, 0),
         topBar = {
             MonolithTopAppBar(
                 title = stringResource(CollectionsRes.string.feature_collection_eternal_details),
@@ -262,6 +265,7 @@ fun EternalDetailsScreen(
                                 }
                             }
                         }
+                        BottomInsetSpacer()
                     }
                 }
             }

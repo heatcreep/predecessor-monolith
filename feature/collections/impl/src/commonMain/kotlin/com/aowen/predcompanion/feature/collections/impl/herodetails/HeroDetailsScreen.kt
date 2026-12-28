@@ -1,5 +1,7 @@
 package com.aowen.predcompanion.feature.collections.impl.herodetails
 
+import androidx.compose.foundation.layout.WindowInsets
+import com.aowen.predcompanion.core.ui.components.BottomInsetSpacer
 import coil3.compose.LocalPlatformContext
 import com.aowen.predcompanion.core.ui.shared.PredGGMarkupText
 import androidx.compose.ui.text.TextStyle
@@ -129,6 +131,7 @@ fun HeroDetailsScreen(
 
 
     Scaffold(
+        contentWindowInsets = WindowInsets(0, 0, 0, 0),
         topBar = {
             MonolithTopAppBar(
                 title = stringResource(CollectionsRes.string.feature_collections_hero_details),
@@ -324,6 +327,7 @@ fun HeroOverviewScreen(
                     }
                 }
             }
+            BottomInsetSpacer()
         }
     }
 }
@@ -470,6 +474,7 @@ fun HeroStatsScreen(
             isLastRow = true
         )
 
+        BottomInsetSpacer()
     }
 }
 
@@ -592,6 +597,7 @@ fun HeroAbilitiesScreen(
             }
 
         }
+        BottomInsetSpacer()
     }
 }
 
