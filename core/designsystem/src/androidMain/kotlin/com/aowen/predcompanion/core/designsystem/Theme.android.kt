@@ -10,6 +10,7 @@ import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
+import com.aowen.predcompanion.core.datastore.Theme
 
 @Composable
 internal actual fun dynamicColorScheme(isDark: Boolean): ColorScheme? {
@@ -20,7 +21,7 @@ internal actual fun dynamicColorScheme(isDark: Boolean): ColorScheme? {
 }
 
 @Composable
-internal actual fun SystemBarsAppearance(isDark: Boolean) {
+internal actual fun SystemBarsAppearance(theme: Theme, isDark: Boolean) {
     val view = LocalView.current
     if (!view.isInEditMode) {
         SideEffect {

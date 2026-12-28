@@ -81,7 +81,7 @@ fun MonolithTheme(
     }
     val colorScheme = wallpaperScheme ?: if (isDark) DarkColorScheme else LightColorScheme
 
-    SystemBarsAppearance(isDark)
+    SystemBarsAppearance(localTheme, isDark)
 
     MaterialTheme(
         colorScheme = colorScheme,
@@ -102,4 +102,4 @@ internal expect fun dynamicColorScheme(isDark: Boolean): ColorScheme?
 
 /** Keeps the status bar icons readable against the theme. */
 @Composable
-internal expect fun SystemBarsAppearance(isDark: Boolean)
+internal expect fun SystemBarsAppearance(theme: Theme, isDark: Boolean)
