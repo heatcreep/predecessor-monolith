@@ -1,8 +1,15 @@
+import FirebaseCore
 import Shared
 import SwiftUI
 
 @main
 struct PredCompanionApp: App {
+    init() {
+        // Starts Crashlytics
+        FirebaseApp.configure()
+        CrashReportingKt.startCrashReporting()
+    }
+
     var body: some Scene {
         WindowGroup {
             ComposeView().ignoresSafeArea()

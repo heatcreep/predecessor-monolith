@@ -9,6 +9,7 @@
 			buildConfigurationList = A1000000000000000000000B;
 			mainGroup = A10000000000000000000002;
 			productRefGroup = A10000000000000000000003;
+			packageReferences = (A10000000000000000000020);
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (A10000000000000000000006);
@@ -33,11 +34,12 @@
 		A10000000000000000000006 = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = A1000000000000000000000C;
-			buildPhases = (A1000000000000000000000A, A10000000000000000000007, A10000000000000000000008, A10000000000000000000009);
+			buildPhases = (A1000000000000000000000A, A10000000000000000000007, A10000000000000000000008, A10000000000000000000009, A10000000000000000000023);
 			buildRules = ();
 			dependencies = ();
 			fileSystemSynchronizedGroups = (A10000000000000000000005);
 			name = iosApp;
+			packageProductDependencies = (A10000000000000000000021);
 			productName = iosApp;
 			productReference = A10000000000000000000004;
 			productType = "com.apple.product-type.application";
@@ -56,11 +58,39 @@
 		};
 		A10000000000000000000008 = {
 			isa = PBXFrameworksBuildPhase;
-			files = ();
+			files = (A10000000000000000000022);
 		};
 		A10000000000000000000009 = {
 			isa = PBXResourcesBuildPhase;
 			files = ();
+		};
+		A10000000000000000000020 = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 13.3.0;
+			};
+		};
+		A10000000000000000000021 = {
+			isa = XCSwiftPackageProductDependency;
+			package = A10000000000000000000020;
+			productName = FirebaseCrashlytics;
+		};
+		A10000000000000000000022 = {isa = PBXBuildFile; productRef = A10000000000000000000021; };
+		A10000000000000000000023 = {
+			isa = PBXShellScriptBuildPhase;
+			files = ();
+			inputPaths = (
+				"${DWARF_DSYM_FOLDER_PATH}/${DWARF_DSYM_FILE_NAME}",
+				"${DWARF_DSYM_FOLDER_PATH}/${DWARF_DSYM_FILE_NAME}/Contents/Resources/DWARF/${PRODUCT_NAME}",
+				"${DWARF_DSYM_FOLDER_PATH}/${DWARF_DSYM_FILE_NAME}/Contents/Info.plist",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/GoogleService-Info.plist",
+				"$(TARGET_BUILD_DIR)/$(EXECUTABLE_PATH)",
+			);
+			name = "Upload crash symbols to Crashlytics";
+			shellPath = /bin/sh;
+			shellScript = "\"${BUILD_DIR%/Build/*}/SourcePackages/checkouts/firebase-ios-sdk/Crashlytics/run\"\n";
 		};
 		A1000000000000000000000D /* Debug */ = {
 			isa = XCBuildConfiguration;
@@ -103,7 +133,7 @@
 				FRAMEWORK_SEARCH_PATHS = "$(SRCROOT)/../shared/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)";
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Info.plist;
-				OTHER_LDFLAGS = ("$(inherited)", "-framework", Shared);
+				OTHER_LDFLAGS = ("$(inherited)", "-ObjC", "-framework", Shared);
 				PRODUCT_BUNDLE_IDENTIFIER = com.aowen.predcompanion;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 			};
@@ -119,7 +149,7 @@
 				FRAMEWORK_SEARCH_PATHS = "$(SRCROOT)/../shared/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)";
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Info.plist;
-				OTHER_LDFLAGS = ("$(inherited)", "-framework", Shared);
+				OTHER_LDFLAGS = ("$(inherited)", "-ObjC", "-framework", Shared);
 				PRODUCT_BUNDLE_IDENTIFIER = com.aowen.predcompanion;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 			};
