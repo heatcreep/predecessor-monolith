@@ -29,3 +29,6 @@
 # is used.
 
 -dontwarn org.slf4j.impl.StaticLoggerBinder
+# Firebase creates each component registrar by reflection. Since AGP 9, keeping a class no longer
+# keeps its constructor, and without it Crashlytics never starts.
+-keep class * implements com.google.firebase.components.ComponentRegistrar { <init>(); }
