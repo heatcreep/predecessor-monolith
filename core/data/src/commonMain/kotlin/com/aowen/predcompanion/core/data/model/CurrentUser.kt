@@ -15,19 +15,20 @@ fun UserFragment.asEntity() = CurrentUserEntity(
     players = this.players.map { player ->
         val gamesPlayed = player.playerFragment.generalStatistic?.result?.matchesPlayed ?: 1
         val gamesWon = player.playerFragment.generalStatistic?.result?.matchesWon ?: 0
+        val latestRating = player.playerFragment.ratings.lastOrNull()?.playerRatingFragment
         PlayerEntity(
             playerId = player.playerFragment.id,
             playerName = player.playerFragment.name ?: "",
             winRate = (gamesWon.toFloat() / gamesPlayed.toFloat()).toWinRate(),
             favoriteRole = player.playerFragment.favRole?.toFavoriteRole() ?: "",
-            rankIconUrl = player.playerFragment.ratings.last().playerRatingFragment.rank?.icon?.let {
+            rankIconUrl = latestRating?.rank?.icon?.let {
                 buildAssetsUrl(
                     it
                 )
             } ?: "",
-            currentRankTitle = player.playerFragment.ratings.last().playerRatingFragment.rank?.name
+            currentRankTitle = latestRating?.rank?.name
                 ?: "",
-            currentRankPoints = player.playerFragment.ratings.last().playerRatingFragment.points.toString(),
+            currentRankPoints = latestRating?.points?.toString() ?: "",
             favoriteHero = player.playerFragment.favHero?.heroFragment?.asEntity(),
         )
     }
