@@ -39,7 +39,9 @@ To sign in: tap Sign in, choose Discord, and use the demo credentials provided a
 
 The app does not sell anything and has no ads. It is not affiliated with Omeda Studios.
 
-(Add once granted: Pred.gg and Omeda Studios have given permission to use their data and content.)
+The developer of Pred.gg has given permission for this app to use Pred.gg.
+
+(Add once granted: Omeda Studios has given permission to use its content.)
 
 ## App Privacy answers (App Store Connect)
 Do you collect data? **Yes**
