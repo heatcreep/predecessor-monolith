@@ -407,52 +407,60 @@ fun HeroStatsScreen(
         }
 
         // Max Health
-        StatRow(
+        LevelStatRow(
             statName = "Max Health",
             painterId = Res.drawable.max_health,
-            statValue = uiState.hero.baseStats.maxHealth[sliderValue.toInt()].toString()
+            values = uiState.hero.baseStats.maxHealth,
+            levelIndex = sliderValue.toInt()
         )
         // Health Regen
-        StatRow(
+        LevelStatRow(
             statName = "Health Regeneration",
             painterId = Res.drawable.health_regen,
-            statValue = uiState.hero.baseStats.healthRegen[sliderValue.toInt()].toString()
+            values = uiState.hero.baseStats.healthRegen,
+            levelIndex = sliderValue.toInt()
         )
         // Max Mana
-        StatRow(
+        LevelStatRow(
             statName = "Max Mana",
             painterId = Res.drawable.max_mana,
-            statValue = uiState.hero.baseStats.maxMana[sliderValue.toInt()].toString()
+            values = uiState.hero.baseStats.maxMana,
+            levelIndex = sliderValue.toInt()
         )
         // Mana Regen
-        StatRow(
+        LevelStatRow(
             statName = "Mana Regeneration",
             painterId = Res.drawable.mana_regen,
-            statValue = uiState.hero.baseStats.manaRegen[sliderValue.toInt()].toString()
+            values = uiState.hero.baseStats.manaRegen,
+            levelIndex = sliderValue.toInt()
         )
         // Attack Speed
-        StatRow(
+        LevelStatRow(
             statName = "Attack Speed",
             painterId = Res.drawable.attack_speed,
-            statValue = uiState.hero.baseStats.attackSpeed[sliderValue.toInt()].toString()
+            values = uiState.hero.baseStats.attackSpeed,
+            levelIndex = sliderValue.toInt()
         )
         // Physical Armor
-        StatRow(
+        LevelStatRow(
             statName = "Physical Armor",
             painterId = Res.drawable.physical_armor,
-            statValue = uiState.hero.baseStats.physicalArmor[sliderValue.toInt()].toString()
+            values = uiState.hero.baseStats.physicalArmor,
+            levelIndex = sliderValue.toInt()
         )
         // Magical Armor
-        StatRow(
+        LevelStatRow(
             statName = "Magical Armor",
             painterId = Res.drawable.magical_armor,
-            statValue = uiState.hero.baseStats.magicalArmor[sliderValue.toInt()].toString()
+            values = uiState.hero.baseStats.magicalArmor,
+            levelIndex = sliderValue.toInt()
         )
         // Physical Power
-        StatRow(
+        LevelStatRow(
             statName = "Physical Power",
             painterId = Res.drawable.physical_power,
-            statValue = uiState.hero.baseStats.physicalPower[sliderValue.toInt()].toString()
+            values = uiState.hero.baseStats.physicalPower,
+            levelIndex = sliderValue.toInt()
         )
         // Movement Speed
         StatRow(
@@ -475,6 +483,19 @@ fun HeroStatsScreen(
         )
 
         BottomInsetSpacer()
+    }
+}
+
+/** A stat that changes with level. Heroes without it, such as one with no mana, get no row. */
+@Composable
+private fun LevelStatRow(
+    statName: String,
+    painterId: DrawableResource,
+    values: List<Double>,
+    levelIndex: Int,
+) {
+    statAtLevel(values, levelIndex)?.let {
+        StatRow(statName = statName, painterId = painterId, statValue = it)
     }
 }
 
