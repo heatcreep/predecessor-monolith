@@ -7,6 +7,8 @@ import com.aowen.predcompanion.core.database.dao.CurrentUserDao
 import com.aowen.predcompanion.core.data.repository.auth.AuthRepository
 import com.aowen.predcompanion.core.model.data.CurrentUser
 import com.aowen.predcompanion.core.network.PredGGNetworkDataSource
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -50,19 +52,18 @@ class OfflineFirstUserRepository(
     init {
         combine(
             authRepository.isLoggedIn,
-            currentUserDao.getCurrentUser()
-        ) { isLoggedIn, currentUser ->
-            if (isLoggedIn) {
-                if (currentUser != null) {
-                    currentUser.asCurrentUser().let(::SignedIn)
-                } else {
+            currentUserDao.getCurrentUser(),
+            ::Pair,
+        ).onEach { (isLoggedIn, currentUser) ->
+            when {
+                !isLoggedIn -> _currentUserState.emit(UserState.SignedOut)
+                currentUser != null ->
+                    _currentUserState.emit(SignedIn(currentUser.asCurrentUser()))
+                else -> {
+                    _currentUserState.emit(UserState.Loading)
                     sync()
-                    UserState.Loading
                 }
             }
-            else UserState.SignedOut
-        }.onEach { state ->
-            _currentUserState.emit(state)
         }.launchIn(CoroutineScope(Dispatchers.IO))
     }
 
@@ -72,16 +73,25 @@ class OfflineFirstUserRepository(
         return data?.currentUser?.userFragment?.asCurrentUser()
     }
 
+    /**
+     * Refreshes the saved user. It never shows loading over a screen that is already up, and
+     * without a user to show it ends on signed out.
+     */
     override suspend fun sync() {
-        _currentUserState.emit(UserState.Loading)
+        if (!authRepository.isLoggedIn.first()) return
         try {
             val data = predGGNetwork.getUser().data
             val entity = data?.currentUser?.userFragment?.asEntity()
             if (entity != null) {
                 currentUserDao.upsertCurrentUser(entity)
+                return
             }
+        } catch (e: CancellationException) {
+            throw e
         } catch (_: Exception) {
-            // Keep cached user on network failure
+            // Keep any saved user
+        }
+        if (currentUserDao.getCurrentUser().first() == null) {
             _currentUserState.emit(UserState.SignedOut)
         }
     }
