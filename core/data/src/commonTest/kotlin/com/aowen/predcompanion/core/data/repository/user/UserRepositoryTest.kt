@@ -10,9 +10,12 @@ import com.aowen.predcompanion.core.network.apollo.fragment.PlayerFragment
 import com.aowen.predcompanion.core.network.apollo.fragment.UserFragment
 import com.apollographql.apollo.api.ApolloResponse
 import com.benasher44.uuid.uuid4
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeout
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
@@ -146,5 +149,18 @@ class UserRepositoryTest {
         val state = repository.settledState() as UserState.SignedIn
 
         assertEquals("Fresh", state.currentUser.players.single()?.name)
+    }
+
+    @Test
+    fun `a cached user is refreshed on launch`() = runTest {
+        val fresh = UserFragment("1", "Renamed", emptyList())
+        val repository = OfflineFirstUserRepository(UserNetwork(fresh), FakeDao(cached), FakeAuthRepository(true))
+
+        // The repository works on a real dispatcher, so the timeout must too
+        withContext(Dispatchers.Default) {
+            withTimeout(5_000) {
+                repository.currentUserState.first { it is UserState.SignedIn && it.currentUser.name == "Renamed" }
+            }
+        }
     }
 }

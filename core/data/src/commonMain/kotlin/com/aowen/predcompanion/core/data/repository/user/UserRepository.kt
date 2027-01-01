@@ -18,6 +18,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
+import kotlinx.coroutines.launch
 
 sealed interface UserState {
     data object Loading : UserState
@@ -49,6 +50,11 @@ class OfflineFirstUserRepository(
     private val _currentUserState = MutableStateFlow<UserState>(UserState.Loading)
     override val currentUserState: Flow<UserState> = _currentUserState
 
+    private val scope = CoroutineScope(Dispatchers.IO)
+
+    // The saved user is shown straight away and refreshed once per launch
+    private var refreshed = false
+
     init {
         combine(
             authRepository.isLoggedIn,
@@ -57,14 +63,20 @@ class OfflineFirstUserRepository(
         ).onEach { (isLoggedIn, currentUser) ->
             when {
                 !isLoggedIn -> _currentUserState.emit(UserState.SignedOut)
-                currentUser != null ->
+                currentUser != null -> {
                     _currentUserState.emit(SignedIn(currentUser.asCurrentUser()))
+                    if (!refreshed) {
+                        refreshed = true
+                        scope.launch { sync() }
+                    }
+                }
                 else -> {
+                    refreshed = true
                     _currentUserState.emit(UserState.Loading)
                     sync()
                 }
             }
-        }.launchIn(CoroutineScope(Dispatchers.IO))
+        }.launchIn(scope)
     }
 
     override suspend fun fetchCurrentUser(): CurrentUser? {
