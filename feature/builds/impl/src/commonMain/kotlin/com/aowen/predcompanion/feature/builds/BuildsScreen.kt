@@ -91,7 +91,7 @@ fun BuildsScreenRoute(
         onClearHeroFilter = viewModel::clearSelectedHero,
         onSelectSortFilter = viewModel::updateSelectedSortOrder,
         onCheckHasSkillOrder = viewModel::updateHasSkillOrder,
-        onCheckHasCurrentVersion = viewModel::updateHasCurrentVersion,
+        onSelectVersion = viewModel::updateSelectedVersion,
         navigateToBuildDetails = navigateToBuildDetails,
         navigateToSearch = navigateToSearch,
     )
@@ -108,7 +108,7 @@ fun BuildsScreen(
     onClearHeroFilter: () -> Unit,
     onSelectSortFilter: (String) -> Unit,
     onCheckHasSkillOrder: (Boolean) -> Unit,
-    onCheckHasCurrentVersion: (Boolean) -> Unit,
+    onSelectVersion: (VersionFilter) -> Unit,
     navigateToSearch: () -> Unit,
     navigateToBuildDetails: (String) -> Unit,
 ) {
@@ -201,10 +201,10 @@ fun BuildsScreen(
                             isChecked = uiState.hasSkillOrderSelected,
                             onCheckedChange = onCheckHasSkillOrder
                         )
-                        FilterSwitchWithLabel(
-                            label = "Has current version",
-                            isChecked = uiState.hasCurrentVersionSelected,
-                            onCheckedChange = onCheckHasCurrentVersion
+                        VersionDropdown(
+                            patches = uiState.patches,
+                            selected = uiState.selectedVersion,
+                            onSelect = onSelectVersion
                         )
                         ElevatedButton(
                             contentPadding = PaddingValues(16.dp),

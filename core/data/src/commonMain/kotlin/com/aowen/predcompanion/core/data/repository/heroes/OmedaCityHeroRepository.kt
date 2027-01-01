@@ -1,7 +1,7 @@
 package com.aowen.predcompanion.core.data.repository.heroes
 
-import com.aowen.predcompanion.core.data.helpers.Patch
 import com.aowen.predcompanion.core.data.helpers.patches
+import com.aowen.predcompanion.core.model.data.GamePatch
 import com.aowen.predcompanion.core.data.model.asHeroDetails
 import com.aowen.predcompanion.core.model.data.HeroDetails
 import com.aowen.predcompanion.core.model.data.HeroStatistics
@@ -24,8 +24,8 @@ class OmedaCityHeroRepository(
     private val _allHeroes: MutableStateFlow<Map<String, HeroDetails>> = MutableStateFlow(emptyMap())
     override val allHeroes: StateFlow<Map<String, HeroDetails>> = _allHeroes
 
-    private var patch: Patch? = null
-    private var previousPatch: Patch? = null
+    private var patch: GamePatch? = null
+    private var previousPatch: GamePatch? = null
 
     override suspend fun fetchAllHeroes() {
         val patches = releasedPatches()
@@ -50,7 +50,7 @@ class OmedaCityHeroRepository(
     }
 
     /** Empty if the versions cannot be read, which counts every version. Heroes still have to load. */
-    private suspend fun releasedPatches(): List<Patch> = try {
+    private suspend fun releasedPatches(): List<GamePatch> = try {
         predGGNetwork.getGameVersions().patches(clock.now())
     } catch (e: CancellationException) {
         throw e

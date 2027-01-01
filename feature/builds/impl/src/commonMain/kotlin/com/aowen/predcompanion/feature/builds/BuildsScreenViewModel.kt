@@ -7,12 +7,15 @@ import androidx.paging.PagingConfig
 import com.aowen.predcompanion.core.data.model.HeroUiModel
 import com.aowen.predcompanion.core.data.repository.builds.BuildRepository
 import com.aowen.predcompanion.core.data.repository.heroes.HeroRepository
+import com.aowen.predcompanion.core.model.data.GamePatch
 import com.aowen.predcompanion.core.model.data.HeroRole
+import com.aowen.predcompanion.core.network.Resource
 import com.aowen.predcompanion.core.ui.model.mapper.BuildListItemUiMapper
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 
@@ -29,7 +32,8 @@ data class BuildsUiState(
     val selectedRoleFilter: HeroRole? = null,
     val selectedSortOrder: String = "Popular",
     val hasSkillOrderSelected: Boolean = false,
-    val hasCurrentVersionSelected: Boolean = true,
+    val patches: List<GamePatch> = emptyList(),
+    val selectedVersion: VersionFilter = VersionFilter.Latest,
     val error: String? = null
 )
 
@@ -42,9 +46,16 @@ class BuildsScreenViewModel(
     private val _uiState: MutableStateFlow<BuildsUiState> = MutableStateFlow(BuildsUiState())
     val uiState: StateFlow<BuildsUiState> = combine(
         _uiState,
-        omedaCityHeroRepository.allHeroes
-    ) { state, heroes ->
+        omedaCityHeroRepository.allHeroes,
+        flow {
+            // The list is empty until the versions arrive, so nothing waits for them
+            emit(emptyList())
+            (omedaCityBuildRepository.fetchPatches() as? Resource.Success)
+                ?.let { emit(it.data) }
+        }
+    ) { state, heroes, patches ->
         state.copy(
+            patches = patches,
             allHeroes = heroes.values.map {
                 HeroUiModel(
                     heroId = it.id.toLong(),
@@ -73,7 +84,7 @@ class BuildsScreenViewModel(
             order = filters.selectedSortOrder.lowercase(),
             heroId = filters.selectedHeroFilter?.id?.toString(),
             skillOrder = if (filters.hasSkillOrderSelected) 1 else null,
-            currentVersion = if (filters.hasCurrentVersionSelected) 1 else null,
+            version = filters.selectedVersion,
             omedaCityBuildRepository = omedaCityBuildRepository,
             buildListItemUiMapper = buildListItemUiMapper
 
@@ -140,10 +151,11 @@ class BuildsScreenViewModel(
         buildsPagingSource.invalidate()
     }
 
-    fun updateHasCurrentVersion(hasCurrentVersionSelected: Boolean) {
+    fun updateSelectedVersion(version: VersionFilter) {
         _uiState.update {
-            it.copy(hasCurrentVersionSelected = hasCurrentVersionSelected)
+            it.copy(selectedVersion = version)
         }
-        buildsPagingSource.invalidate()
+        // The screen may not have asked for any builds yet
+        if (::buildsPagingSource.isInitialized) buildsPagingSource.invalidate()
     }
 }

@@ -2,8 +2,10 @@ package com.aowen.predcompanion.feature.builds
 
 import androidx.paging.PagingSource
 import app.cash.turbine.test
+import com.aowen.predcompanion.core.model.data.GamePatch
 import com.aowen.predcompanion.core.model.data.HeroDetails
 import com.aowen.predcompanion.core.model.data.HeroRole
+import com.aowen.predcompanion.core.network.Resource
 import com.aowen.predcompanion.core.testing.fakes.repository.FakeBuildRepository
 import com.aowen.predcompanion.core.testing.fakes.repository.FakeHeroRepository
 import com.aowen.predcompanion.core.testing.util.MainDispatcherRule
@@ -61,7 +63,7 @@ class BuildsScreenViewModelTest {
             assertNull(state.selectedRoleFilter)
             assertEquals("Popular", state.selectedSortOrder)
             assertFalse(state.hasSkillOrderSelected)
-            assertTrue(state.hasCurrentVersionSelected)
+            assertEquals(VersionFilter.Latest, state.selectedVersion)
             assertNull(state.error)
         }
     }
@@ -232,22 +234,52 @@ class BuildsScreenViewModelTest {
         }
     }
 
-    @Test
-    fun `updateHasCurrentVersion toggles current version`() = runTest {
+    private val patches = listOf(
+        GamePatch("1.19", listOf("174", "175")),
+        GamePatch("1.18", listOf("170")),
+    )
+
+    private suspend fun requestedVersions(choose: BuildsScreenViewModel.() -> Unit = {}): List<String>? {
+        fakeBuildRepository.patchesToReturn = Resource.Success(patches)
         val viewModel = createViewModel()
+        viewModel.choose()
         viewModel.buildsPager.test {
             awaitItem()
             cancelAndIgnoreRemainingEvents()
         }
+        viewModel.buildsPagingSource.load(PagingSource.LoadParams.Refresh(null, 10, false))
+        return fakeBuildRepository.requestedVersionIds
+    }
+
+    @Test
+    fun `builds are from the latest patch by default`() = runTest {
+        assertEquals(listOf("174", "175"), requestedVersions())
+    }
+
+    @Test
+    fun `an older patch can be chosen`() = runTest {
+        // The pager does not exist yet, so the choice is made on the state alone
+        assertEquals(
+            listOf("170"),
+            requestedVersions { updateSelectedVersion(VersionFilter.Patch(patches[1])) }
+        )
+    }
+
+    @Test
+    fun `all versions does not filter`() = runTest {
+        assertNull(requestedVersions { updateSelectedVersion(VersionFilter.All) })
+    }
+
+    @Test
+    fun `the patches to choose from are in the state`() = runTest {
+        fakeBuildRepository.patchesToReturn = Resource.Success(patches)
+        val viewModel = createViewModel()
 
         viewModel.uiState.test {
-            val initial = awaitItem()
-            assertTrue(initial.hasCurrentVersionSelected)
-
-            viewModel.updateHasCurrentVersion(false)
-
-            val state = awaitItem()
-            assertFalse(state.hasCurrentVersionSelected)
+            var state = awaitItem()
+            while (state.patches.isEmpty()) state = awaitItem()
+            assertEquals(patches, state.patches)
+            assertEquals(VersionFilter.Latest, state.selectedVersion)
         }
     }
 
