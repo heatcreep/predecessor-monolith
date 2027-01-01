@@ -1,5 +1,6 @@
 package com.aowen.predcompanion.core.data.repository.builds
 
+import com.aowen.predcompanion.core.data.helpers.currentPatchIds
 import com.aowen.predcompanion.core.model.data.HeroBuild
 import com.aowen.predcompanion.core.network.PredGGNetworkDataSource
 import com.aowen.predcompanion.core.network.Resource
@@ -24,10 +25,7 @@ class OmedaCityBuildRepository(
     /** The latest patch plus any hotfixes released on top of it. */
     private suspend fun currentVersionIds(): List<String>? =
         currentVersionIds ?: predGGNetwork.getGameVersions()
-            .filter { !it.isRolledBack && it.releaseDate != null && it.releaseDate!! <= clock.now() }
-            .sortedBy { it.releaseDate }
-            .let { released -> released.drop(released.indexOfLast { !it.isHotfix }.coerceAtLeast(0)) }
-            .map { it.id }
+            .currentPatchIds(clock.now())
             .takeIf { it.isNotEmpty() }
             ?.also { currentVersionIds = it }
 

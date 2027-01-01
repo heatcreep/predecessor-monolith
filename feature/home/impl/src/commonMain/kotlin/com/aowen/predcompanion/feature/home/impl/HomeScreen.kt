@@ -136,7 +136,7 @@ fun HomeScreen(
                                 heroPathName = heroStats.name,
                                 heroImageSrc = heroStats.heroImageSrc ?: "",
                                 heroImageId = heroStats.heroId.toInt(),
-                                winRate = heroStats.winRate
+                                winRate = heroStats.pickRate
                             )
                         },
                         onHeroClick = navigateToHeroDetails,

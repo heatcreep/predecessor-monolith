@@ -18,6 +18,7 @@ data class HeroDetails(
     val posterImageId: String? = null,
     val stats: List<Int> = emptyList(),
     val generalStatistic: HeroGeneralStatistic? = null,
+    val previousStatistic: HeroGeneralStatistic? = null,
     val classes: List<HeroClass> = emptyList(),
     val roles: List<HeroRole> = emptyList(),
     val abilities: List<AbilityDetails> = emptyList(),
@@ -25,7 +26,9 @@ data class HeroDetails(
 ) {
 
     data class HeroGeneralStatistic(
-       val winRate: Float = 0f,
+       val matchesPlayed: Int = 0,
+        val matchesBanned: Int = 0,
+        val winRate: Float = 0f,
     )
     data class HeroBaseStats(
         val maxHealth: List<Double> = emptyList(),

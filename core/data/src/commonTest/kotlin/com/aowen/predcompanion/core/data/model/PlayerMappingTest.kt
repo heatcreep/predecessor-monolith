@@ -9,7 +9,7 @@ import kotlin.test.assertNull
 class PlayerMappingTest {
 
     private fun played(heroId: String, matches: Int) = PlayerFragment.Result1(
-        hero = PlayerFragment.Hero("Hero", HeroFragment(heroId, heroId, null, null)),
+        hero = PlayerFragment.Hero("Hero", HeroFragment(heroId, heroId, null)),
         matchesPlayed = matches,
         matchesWon = 0,
         totalKills = 0,

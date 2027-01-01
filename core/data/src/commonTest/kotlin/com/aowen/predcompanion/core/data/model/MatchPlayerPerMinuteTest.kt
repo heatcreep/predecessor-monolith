@@ -19,7 +19,7 @@ class MatchPlayerPerMinuteTest {
         ),
         hero = MatchPlayerFragment.Hero(
             __typename = "Hero",
-            heroFragment = HeroFragment(id = "1", name = "hero", generalStatistic = null, data = null),
+            heroFragment = HeroFragment(id = "1", name = "hero", data = null),
         ),
         inventoryItemData = null,
         team = MatchPlayerTeam.DAWN,

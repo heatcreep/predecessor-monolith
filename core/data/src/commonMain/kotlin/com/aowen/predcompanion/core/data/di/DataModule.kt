@@ -37,7 +37,7 @@ val dataModule = module {
     singleOf(::PredGgAuthTokenProvider) bind AuthTokenProvider::class
     singleOf(::OfflineFirstUserRepository) bind UserRepository::class
     singleOf(::LocalUserRecentSearchRepository) bind UserRecentSearchRepository::class
-    singleOf(::OmedaCityHeroRepository) bind HeroRepository::class
+    single { OmedaCityHeroRepository(get()) } bind HeroRepository::class
     singleOf(::OmedaCityPlayerRepository) bind PlayerRepository::class
     singleOf(::OmedaCityMatchRepository) bind MatchRepository::class
     singleOf(::MatchHistoryRepositoryImpl) bind MatchHistoryRepository::class

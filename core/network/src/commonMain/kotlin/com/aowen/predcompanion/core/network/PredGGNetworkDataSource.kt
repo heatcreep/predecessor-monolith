@@ -14,7 +14,10 @@ import com.apollographql.apollo.api.ApolloResponse
 interface PredGGNetworkDataSource {
     suspend fun getUser(): ApolloResponse<AuthedUserQuery.Data>
     suspend fun getAllItems(): ApolloResponse<ItemsQuery.Data>
-    suspend fun getAllHeroes(): ApolloResponse<HeroesQuery.Data>
+    suspend fun getAllHeroes(
+        versionIds: List<String>?,
+        previousVersionIds: List<String>?,
+    ): ApolloResponse<HeroesQuery.Data>
     suspend fun getAllEternals(): ApolloResponse<AllPerksQuery.Data>
     suspend fun searchPlayers(search: String): ApolloResponse<SearchPlayersQuery.Data>
     suspend fun getPlayer(playerId: String): ApolloResponse<PlayerQuery.Data>
