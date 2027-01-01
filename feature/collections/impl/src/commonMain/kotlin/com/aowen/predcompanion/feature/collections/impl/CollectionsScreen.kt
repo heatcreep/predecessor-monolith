@@ -5,7 +5,6 @@ import com.aowen.predcompanion.feature.collections.impl.resources.feature_collec
 import com.aowen.predcompanion.feature.collections.impl.resources.feature_collections_heroes
 import com.aowen.predcompanion.feature.collections.impl.resources.feature_collections_items
 import com.aowen.predcompanion.feature.collections.impl.resources.Res as CollectionsRes
-import coil3.compose.LocalPlatformContext
 import com.aowen.predcompanion.core.resources.Res
 import com.aowen.predcompanion.core.resources.all_roles
 import com.aowen.predcompanion.core.ui.resources.simpleDrawableId
@@ -60,7 +59,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalWindowInfo
 import org.jetbrains.compose.resources.stringResource
@@ -69,10 +67,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import coil3.compose.SubcomposeAsyncImage
-import coil3.compose.SubcomposeAsyncImageContent
-import coil3.request.ImageRequest
-import coil3.request.crossfade
 import com.aowen.predcompanion.core.designsystem.MonolithTheme
 import com.aowen.predcompanion.core.model.data.HeroClass
 import com.aowen.predcompanion.core.model.data.HeroDetails
@@ -497,25 +491,12 @@ fun ItemsCollection(
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     items(itemCollectionState.content) { item ->
-                        SubcomposeAsyncImage(
-                            model = ImageRequest.Builder(LocalPlatformContext.current)
-                                .data(item.imageSrc)
-                                .crossfade(true)
-                                .build(),
-                            contentDescription = "Item image",
-                            modifier = Modifier.fillMaxWidth()
+                        ItemCard(
+                            itemDetails = item,
+                            onClick = { navigateToItemDetails(item.name) }
                         ) {
-                            ItemCard(
-                                itemDetails = item,
-                                onClick = { navigateToItemDetails(item.name) }
-                            ) {
-                                SubcomposeAsyncImageContent(
-                                    modifier = Modifier.fillMaxSize(),
-                                    contentScale = ContentScale.FillWidth
-                                )
-                            }
+                            ItemImage(imageSrc = item.imageSrc)
                         }
-
                     }
                 }
             }
