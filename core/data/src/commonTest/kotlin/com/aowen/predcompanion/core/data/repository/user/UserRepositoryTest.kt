@@ -45,7 +45,7 @@ class UserRepositoryTest {
     private object OfflineNetwork : PredGGNetworkDataSource {
         override suspend fun getUser() = error("offline")
         override suspend fun getAllItems() = error("offline")
-        override suspend fun getAllHeroes() = error("offline")
+        override suspend fun getAllHeroes(versionIds: List<String>?, previousVersionIds: List<String>?) = error("offline")
         override suspend fun getAllEternals() = error("offline")
         override suspend fun searchPlayers(search: String) = error("offline")
         override suspend fun getPlayer(playerId: String) = error("offline")

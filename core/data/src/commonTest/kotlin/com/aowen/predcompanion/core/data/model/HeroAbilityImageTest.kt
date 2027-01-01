@@ -10,7 +10,6 @@ class HeroAbilityImageTest {
     private val hero = HeroFragment(
         id = "1",
         name = "hero",
-        generalStatistic = null,
         data = HeroFragment.Data(
             displayName = "Hero",
             defaultSkin = null,

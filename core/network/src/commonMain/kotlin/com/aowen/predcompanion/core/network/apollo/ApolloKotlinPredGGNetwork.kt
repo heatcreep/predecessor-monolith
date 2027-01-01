@@ -29,8 +29,17 @@ class ApolloKotlinPredGGNetwork(
         apolloClient.query(ItemsQuery()).execute()
 
     // HEROES
-    override suspend fun getAllHeroes(): ApolloResponse<HeroesQuery.Data> =
-        apolloClient.query(HeroesQuery()).execute()
+    override suspend fun getAllHeroes(
+        versionIds: List<String>?,
+        previousVersionIds: List<String>?,
+    ): ApolloResponse<HeroesQuery.Data> =
+        apolloClient.query(
+            HeroesQuery(
+                versions = Optional.presentIfNotNull(versionIds),
+                previousVersions = Optional.presentIfNotNull(previousVersionIds),
+                hasPrevious = previousVersionIds != null,
+            )
+        ).execute()
 
     // ETERNALS
     override suspend fun getAllEternals(): ApolloResponse<AllPerksQuery.Data> =
@@ -65,6 +74,7 @@ class ApolloKotlinPredGGNetwork(
                 releaseDate = it.releaseDate,
                 isHotfix = it.patchType == PatchType.HOTFIX,
                 isRolledBack = it.rollbackDate != null,
+                name = it.name,
             )
         }
 

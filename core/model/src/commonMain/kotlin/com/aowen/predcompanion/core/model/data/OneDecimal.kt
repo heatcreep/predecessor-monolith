@@ -12,3 +12,12 @@ fun Double.toOneDecimalString(): String {
 }
 
 fun Float.toOneDecimalString(): String = toDouble().toOneDecimalString()
+
+fun Double.toTwoDecimalString(): String {
+    if (!isFinite()) return toString()
+    val hundredths = (abs(this) * 100).roundToLong()
+    val sign = if (this < 0) "-" else ""
+    return "$sign${hundredths / 100}.${(hundredths % 100).toString().padStart(2, '0')}"
+}
+
+fun Float.toTwoDecimalString(): String = toDouble().toTwoDecimalString()

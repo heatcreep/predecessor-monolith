@@ -22,4 +22,5 @@ data class GameVersion(
     val releaseDate: Instant?,
     val isHotfix: Boolean,
     val isRolledBack: Boolean,
+    val name: String? = null,
 )

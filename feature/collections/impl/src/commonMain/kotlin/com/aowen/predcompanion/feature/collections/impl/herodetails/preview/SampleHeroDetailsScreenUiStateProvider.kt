@@ -12,8 +12,9 @@ import com.aowen.predcompanion.feature.collections.impl.herodetails.HeroDetailsU
 val heroBuildsLoadingState = HeroDetailsUiState(
     isLoading = false,
     statistics = HeroStatistics(
-        winRate = 50f,
-        pickRate = 62.13f
+        winRate = 0.5f,
+        pickRate = 0.6213f,
+        banRate = 0.18f
     ),
     hero = HeroDetails(
         name = "Narbash",
@@ -56,8 +57,9 @@ val heroBuildsState = HeroDetailsUiState(
     isLoading = false,
     isLoadingBuilds = false,
     statistics = HeroStatistics(
-        winRate = 50f,
-        pickRate = 62.13f
+        winRate = 0.5f,
+        pickRate = 0.6213f,
+        banRate = 0.18f
     ),
     heroBuilds = listOf(
         BuildUiListItem(

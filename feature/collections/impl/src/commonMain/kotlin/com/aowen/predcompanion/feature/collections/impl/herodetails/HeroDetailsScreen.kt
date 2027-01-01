@@ -25,7 +25,6 @@ import com.aowen.predcompanion.core.resources.movement_speed
 import com.aowen.predcompanion.core.resources.physical_armor
 import com.aowen.predcompanion.core.resources.physical_power
 import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -34,7 +33,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.pager.HorizontalPager
@@ -49,9 +47,7 @@ import androidx.compose.material3.ElevatedAssistChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ProgressIndicatorDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SecondaryTabRow
 import androidx.compose.material3.Slider
@@ -61,7 +57,6 @@ import androidx.compose.material3.Tab
 import androidx.compose.material3.TabRowDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.rememberCoroutineScope
@@ -71,7 +66,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.ColorFilter
-import androidx.compose.ui.graphics.StrokeCap
 import org.jetbrains.compose.resources.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.PreviewLightDark
@@ -269,15 +263,7 @@ fun HeroOverviewScreen(
                 statPoints = uiState.hero.stats,
             )
             Spacer(modifier = Modifier.size(32.dp))
-            HeroStatsRateBar(
-                title = "Win Rate",
-                rate = uiState.statistics.winRate
-            )
-            Spacer(modifier = Modifier.size(16.dp))
-            HeroStatsRateBar(
-                title = "Pick Rate",
-                rate = uiState.statistics.pickRate
-            )
+            HeroRateCards(statistics = uiState.statistics)
             Spacer(modifier = Modifier.size(32.dp))
             Text(
                 text = "Popular Builds",
@@ -328,39 +314,6 @@ fun HeroOverviewScreen(
             }
             BottomInsetSpacer()
         }
-    }
-}
-
-@Composable
-fun HeroStatsRateBar(
-    modifier: Modifier = Modifier,
-    title: String,
-    rate: Float
-) {
-
-    var progress by rememberSaveable { mutableFloatStateOf(0f) }
-    val animatedProgress by animateFloatAsState(
-        targetValue = progress,
-        animationSpec = ProgressIndicatorDefaults.ProgressAnimationSpec,
-        label = "animated $title progress"
-    )
-    Text(
-        text = "$title ${rate.toInt()}%",
-        style = MaterialTheme.typography.bodyMedium,
-        color = MaterialTheme.colorScheme.secondary
-    )
-    Spacer(modifier = modifier.size(4.dp))
-    LinearProgressIndicator(
-        modifier = Modifier
-            .height(16.dp)
-            .fillMaxWidth(),
-        progress = { animatedProgress },
-        trackColor = MaterialTheme.colorScheme.primaryContainer,
-        color = MaterialTheme.colorScheme.secondary,
-        strokeCap = StrokeCap.Butt,
-    )
-    LaunchedEffect(rate) {
-        progress = rate / 100
     }
 }
 

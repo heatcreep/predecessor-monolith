@@ -1,5 +1,21 @@
-query HeroesQuery {
+# Hero rates count Ranked matches on the current patch, as pred.gg shows them, and on the one
+# before it to compare with
+query HeroesQuery($versions: [ID!], $previousVersions: [ID!], $hasPrevious: Boolean!) {
     heroes {
        ...HeroFragment
+       generalStatistic(filter: {gameModes: [RANKED], versions: $versions}) {
+           result {
+               matchesPlayed
+               matchesWon
+               matchesBanned
+           }
+       }
+       previousStatistic: generalStatistic(filter: {gameModes: [RANKED], versions: $previousVersions}) @include(if: $hasPrevious) {
+           result {
+               matchesPlayed
+               matchesWon
+               matchesBanned
+           }
+       }
     }
 }
