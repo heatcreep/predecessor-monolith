@@ -3,6 +3,7 @@ package com.aowen.predcompanion.feature.collections.impl.herodetails
 import androidx.compose.foundation.layout.WindowInsets
 import com.aowen.predcompanion.core.model.data.toOneDecimalString
 import com.aowen.predcompanion.core.ui.components.BottomInsetSpacer
+import coil3.compose.AsyncImage
 import coil3.compose.LocalPlatformContext
 import com.aowen.predcompanion.core.ui.shared.PredGGMarkupText
 import androidx.compose.ui.text.TextStyle
@@ -77,9 +78,6 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.PreviewParameterProvider
 import androidx.compose.ui.unit.dp
-import coil3.compose.AsyncImagePainter
-import coil3.compose.SubcomposeAsyncImage
-import coil3.compose.SubcomposeAsyncImageContent
 import coil3.request.ImageRequest
 import coil3.request.crossfade
 import com.aowen.predcompanion.core.data.model.getAbilityKey
@@ -569,25 +567,19 @@ fun HeroAbilitiesScreen(
                         .data(ability.image)
                         .crossfade(true)
                         .build()
-                    SubcomposeAsyncImage(
+                    AsyncImage(
                         model = model,
                         contentDescription = null,
-                    ) {
-                        val state = painter.state
-                        if (state is AsyncImagePainter.State.Success) {
-                            SubcomposeAsyncImageContent(
-                                modifier = Modifier
-                                    .size(52.dp)
-                                    .clip(CircleShape)
-                                    .border(
-                                        2.dp,
-                                        MaterialTheme.colorScheme.secondary,
-                                        CircleShape
-                                    ),
-                                colorFilter = ColorFilter.tint(MaterialTheme.colorScheme.secondary)
-                            )
-                        }
-                    }
+                        modifier = Modifier
+                            .size(52.dp)
+                            .clip(CircleShape)
+                            .border(
+                                2.dp,
+                                MaterialTheme.colorScheme.secondary,
+                                CircleShape
+                            ),
+                        colorFilter = ColorFilter.tint(MaterialTheme.colorScheme.secondary)
+                    )
                     Spacer(modifier = Modifier.size(16.dp))
                     Column(
                         verticalArrangement = Arrangement.spacedBy(4.dp)
