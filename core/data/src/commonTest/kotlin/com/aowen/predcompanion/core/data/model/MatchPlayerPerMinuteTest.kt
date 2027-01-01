@@ -14,7 +14,7 @@ class MatchPlayerPerMinuteTest {
             __typename = "Player",
             playerFragment = PlayerFragment(
                 id = "player", name = "name", favRole = null, ratings = emptyList(),
-                favHero = null, generalStatistic = null, heroStatistics = null,
+                generalStatistic = null, heroStatistics = null,
             ),
         ),
         hero = MatchPlayerFragment.Hero(

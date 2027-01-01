@@ -5,16 +5,14 @@ fragment PlayerFragment on Player {
     ratings {
         ...PlayerRatingFragment
     }
-    favHero {
-        ...HeroFragment
-    }
-    generalStatistic {
+    # Player-versus-player modes only, as pred.gg counts them: no bots, practice or custom games
+    generalStatistic(filter: {gameModes: [STANDARD, RANKED, SOLO, ARENA, RUSH, ARAM, DAYBREAK, LEGACY]}) {
         result {
             matchesPlayed
             matchesWon
         }
     }
-    heroStatistics {
+    heroStatistics(filter: {gameModes: [STANDARD, RANKED, SOLO, ARENA, RUSH, ARAM, DAYBREAK, LEGACY]}) {
         results {
             hero {
                 ...HeroFragment

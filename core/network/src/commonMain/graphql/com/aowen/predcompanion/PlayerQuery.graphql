@@ -1,7 +1,7 @@
 query PlayerQuery($playerId: ID!) {
     player(by: {id: $playerId}) {
         ...PlayerFragment
-        heroStatistics {
+        detailedStatistics: heroStatistics(filter: {gameModes: [STANDARD, RANKED, SOLO, ARENA, RUSH, ARAM, DAYBREAK, LEGACY]}) {
             results {
                 hero {
                     id

@@ -3,6 +3,7 @@ package com.aowen.predcompanion.core.data.repository.players
 import com.aowen.predcompanion.core.data.helpers.ImageHelpers.buildAssetsUrl
 import com.aowen.predcompanion.core.data.model.asHeroDetails
 import com.aowen.predcompanion.core.data.model.asPlayer
+import com.aowen.predcompanion.core.data.model.favoriteHeroFragment
 import com.aowen.predcompanion.core.data.model.toPercentageString
 import com.aowen.predcompanion.core.model.data.Player
 import com.aowen.predcompanion.core.model.data.PlayerInfo
@@ -51,7 +52,7 @@ class OmedaCityPlayerRepository(
 
                 val playerStats = PlayerInfo.PlayerStats(
                     matchesPlayed = matchesPlayed.toString(),
-                    favoriteHero = fragment.favHero?.heroFragment?.asHeroDetails()?.let {
+                    favoriteHero = fragment.favoriteHeroFragment()?.asHeroDetails()?.let {
                         PlayerInfo.PlayerStats.FavoriteHero(
                             name = it.displayName,
                             imageUrl = it.imageUrl,
@@ -81,7 +82,7 @@ class OmedaCityPlayerRepository(
         safeGraphQlCall(
             apiCall = { predGGNetwork.getPlayer(playerId) },
             transform = { data ->
-                data.player?.heroStatistics?.results?.map { result ->
+                data.player?.detailedStatistics?.results?.map { result ->
                     val matchesPlayed = result.matchesPlayed
                     PlayerHeroStats(
                         heroId = result.hero.id.toLongOrNull() ?: 0,

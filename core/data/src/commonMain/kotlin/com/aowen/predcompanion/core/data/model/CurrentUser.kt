@@ -1,6 +1,5 @@
 package com.aowen.predcompanion.core.data.model
 
-import com.aowen.predcompanion.core.model.data.toOneDecimalString
 import com.aowen.predcompanion.core.data.helpers.ImageHelpers.buildAssetsUrl
 import com.aowen.predcompanion.core.database.model.CurrentUserEntity
 import com.aowen.predcompanion.core.database.model.PlayerEntity
@@ -13,13 +12,13 @@ fun UserFragment.asEntity() = CurrentUserEntity(
     id = this.id,
     userName = this.name,
     players = this.players.map { player ->
-        val gamesPlayed = player.playerFragment.generalStatistic?.result?.matchesPlayed ?: 1
+        val gamesPlayed = player.playerFragment.generalStatistic?.result?.matchesPlayed ?: 0
         val gamesWon = player.playerFragment.generalStatistic?.result?.matchesWon ?: 0
         val latestRating = player.playerFragment.ratings.lastOrNull()?.playerRatingFragment
         PlayerEntity(
             playerId = player.playerFragment.id,
             playerName = player.playerFragment.name ?: "",
-            winRate = (gamesWon.toFloat() / gamesPlayed.toFloat()).toWinRate(),
+            winRate = winRateText(gamesWon, gamesPlayed),
             favoriteRole = player.playerFragment.favRole?.toFavoriteRole() ?: "",
             rankIconUrl = latestRating?.rank?.icon?.let {
                 buildAssetsUrl(
@@ -29,7 +28,7 @@ fun UserFragment.asEntity() = CurrentUserEntity(
             currentRankTitle = latestRating?.rank?.name
                 ?: "",
             currentRankPoints = latestRating?.points?.toString() ?: "",
-            favoriteHero = player.playerFragment.favHero?.heroFragment?.asEntity(),
+            favoriteHero = player.playerFragment.favoriteHeroFragment()?.asEntity(),
         )
     }
 )
@@ -71,5 +70,3 @@ private fun Role.toFavoriteRole(): String = when (this) {
     Role.FILL -> "Fill"
     else -> ""
 }
-
-private fun Float?.toWinRate(): String = this?.let { (it * 100).toOneDecimalString() + "%" } ?: "-"
