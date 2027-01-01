@@ -24,3 +24,21 @@ jobs:
 
       - name: Run Unit Tests
         run: ./gradlew testDebugUnitTest --parallel
+
+  ios:
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: gradle
+
+      # Compiling for a device too catches what the simulator build would miss.
+      - name: Compile and Test iOS
+        run: ./gradlew iosSimulatorArm64Test compileKotlinIosArm64
