@@ -159,7 +159,7 @@ fun PlayerDetailsScreenPreview() {
                         rankTitle = "",
                         winPercentage = "",
                         region = "",
-                        favoriteHeroIconUrl = "",
+                        favoriteHeroIconUrl = null,
                     ),
                     heroStatisticsList = emptyList()
                 )
