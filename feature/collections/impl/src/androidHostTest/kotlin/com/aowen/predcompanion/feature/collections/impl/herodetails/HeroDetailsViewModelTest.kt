@@ -68,7 +68,7 @@ class HeroDetailsViewModelTest {
 
         createViewModel("hero1").uiState.test {
             awaitItem()
-            assertNull(fakeBuildRepository.requestedCurrentVersion)
+            assertNull(fakeBuildRepository.requestedVersionIds)
         }
     }
 

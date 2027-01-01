@@ -1,9 +1,11 @@
 package com.aowen.predcompanion.core.data.repository.builds
 
+import com.aowen.predcompanion.core.model.data.GamePatch
 import com.aowen.predcompanion.core.network.BuildSort
 import com.aowen.predcompanion.core.network.BuildsRequest
 import com.aowen.predcompanion.core.network.GameVersion
 import com.aowen.predcompanion.core.network.PredGGNetworkDataSource
+import com.aowen.predcompanion.core.network.Resource
 import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -40,8 +42,8 @@ class BuildFilterTest {
         override fun now() = now
     })
 
-    private fun version(id: String, released: String, hotfix: Boolean = false, rolledBack: Boolean = false) =
-        GameVersion(id, Instant.parse("${released}T00:00:00Z"), hotfix, rolledBack)
+    private fun version(id: String, released: String, hotfix: Boolean = false, rolledBack: Boolean = false, name: String? = null) =
+        GameVersion(id, Instant.parse("${released}T00:00:00Z"), hotfix, rolledBack, name)
 
     @Test
     fun `searching builds by name asks the API to filter by it`() = runTest {
@@ -89,22 +91,32 @@ class BuildFilterTest {
     }
 
     @Test
-    fun `current version covers the latest patch and its hotfixes`() = runTest {
+    fun `patches are listed newest first with their hotfixes`() = runTest {
         network.versions = listOf(
-            version("old", "2026-11-01"),
-            version("patch", "2026-12-01"),
-            version("hotfix", "2026-12-05", hotfix = true),
+            version("old", "2026-11-01", name = "1.18"),
+            version("patch", "2026-12-01", name = "1.19"),
+            version("hotfix", "2026-12-05", hotfix = true, name = "1.19.1"),
             version("pulled", "2026-12-10", rolledBack = true),
             version("upcoming", "2027-01-10"),
         )
 
-        repository.fetchAllBuilds(currentVersion = 1)
+        val patches = (repository.fetchPatches() as Resource.Success).data
+
+        assertEquals(
+            listOf(GamePatch("1.19", listOf("patch", "hotfix")), GamePatch("1.18", listOf("old"))),
+            patches
+        )
+    }
+
+    @Test
+    fun `the chosen versions are sent`() = runTest {
+        repository.fetchAllBuilds(versionIds = listOf("patch", "hotfix"))
 
         assertEquals(listOf("patch", "hotfix"), network.request?.versionIds)
     }
 
     @Test
-    fun `any version is allowed unless current version is asked for`() = runTest {
+    fun `any version is allowed unless versions are chosen`() = runTest {
         repository.fetchAllBuilds()
 
         assertNull(network.request?.versionIds)

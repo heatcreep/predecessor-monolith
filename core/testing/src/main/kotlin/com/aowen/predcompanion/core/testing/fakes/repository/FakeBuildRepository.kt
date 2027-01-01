@@ -1,6 +1,7 @@
 package com.aowen.predcompanion.core.testing.fakes.repository
 
 import com.aowen.predcompanion.core.data.repository.builds.BuildRepository
+import com.aowen.predcompanion.core.model.data.GamePatch
 import com.aowen.predcompanion.core.model.data.HeroBuild
 import com.aowen.predcompanion.core.network.Resource
 
@@ -10,7 +11,8 @@ class FakeBuildRepository : BuildRepository {
     var buildByIdToReturn: Resource<HeroBuild> = Resource.GenericError("Not configured")
 
     var requestedRole: String? = null
-    var requestedCurrentVersion: Int? = null
+    var requestedVersionIds: List<String>? = null
+    var patchesToReturn: Resource<List<GamePatch>> = Resource.Success(emptyList())
 
     override suspend fun fetchAllBuilds(
         name: String?,
@@ -18,14 +20,16 @@ class FakeBuildRepository : BuildRepository {
         order: String?,
         heroId: String?,
         skillOrder: Int?,
-        currentVersion: Int?,
+        versionIds: List<String>?,
         page: Int?,
         limit: Int?,
     ): Resource<List<HeroBuild>> {
         requestedRole = role
-        requestedCurrentVersion = currentVersion
+        requestedVersionIds = versionIds
         return buildsToReturn
     }
+
+    override suspend fun fetchPatches(): Resource<List<GamePatch>> = patchesToReturn
 
     override suspend fun fetchBuildById(buildId: String): Resource<HeroBuild> = buildByIdToReturn
 }

@@ -1,6 +1,7 @@
 package com.aowen.predcompanion.core.data.repository.builds
 
-import com.aowen.predcompanion.core.data.helpers.currentPatchIds
+import com.aowen.predcompanion.core.data.helpers.patches
+import com.aowen.predcompanion.core.model.data.GamePatch
 import com.aowen.predcompanion.core.model.data.HeroBuild
 import com.aowen.predcompanion.core.network.PredGGNetworkDataSource
 import com.aowen.predcompanion.core.network.Resource
@@ -20,14 +21,16 @@ class OmedaCityBuildRepository(
 
     private val pageSize = 20
 
-    private var currentVersionIds: List<String>? = null
+    private var patches: List<GamePatch>? = null
 
-    /** The latest patch plus any hotfixes released on top of it. */
-    private suspend fun currentVersionIds(): List<String>? =
-        currentVersionIds ?: predGGNetwork.getGameVersions()
-            .currentPatchIds(clock.now())
-            .takeIf { it.isNotEmpty() }
-            ?.also { currentVersionIds = it }
+    override suspend fun fetchPatches(): Resource<List<GamePatch>> =
+        patches?.let { Resource.Success(it) } ?: try {
+            val released = predGGNetwork.getGameVersions().patches(clock.now()).asReversed()
+            if (released.isNotEmpty()) patches = released
+            Resource.Success(released)
+        } catch (e: Exception) {
+            Resource.GenericError(e.message)
+        }
 
     override suspend fun fetchAllBuilds(
         name: String?,
@@ -35,7 +38,7 @@ class OmedaCityBuildRepository(
         order: String?,
         heroId: String?,
         skillOrder: Int?,
-        currentVersion: Int?,
+        versionIds: List<String>?,
         page: Int?,
         limit : Int?,
     ): Resource<List<HeroBuild>> =
@@ -48,7 +51,7 @@ class OmedaCityBuildRepository(
                         searchKey = name?.takeIf { it.isNotBlank() },
                         role = role,
                         hasSkillOrder = if (skillOrder != null) true else null,
-                        versionIds = if (currentVersion != null) currentVersionIds() else null,
+                        versionIds = versionIds,
                         sort = if (sort == "latest") BuildSort.Newest else BuildSort.Score,
                         scoredSince = if (sort == "trending") clock.now() - 30.days else null,
                         limit = limit ?: pageSize,

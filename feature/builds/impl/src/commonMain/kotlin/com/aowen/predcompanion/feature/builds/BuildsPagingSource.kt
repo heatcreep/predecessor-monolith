@@ -15,7 +15,7 @@ class BuildsPagingSource(
     private val order: String? = null,
     private val heroId: String? = null,
     private val skillOrder: Int? = null,
-    private val currentVersion: Int? = null,
+    private val version: VersionFilter = VersionFilter.Latest,
     private val omedaCityBuildRepository: BuildRepository,
     private val buildListItemUiMapper: BuildListItemUiMapper,
 ) : PagingSource<Int, BuildUiListItem>() {
@@ -29,7 +29,12 @@ class BuildsPagingSource(
                 order = order,
                 heroId = heroId,
                 skillOrder = skillOrder,
-                currentVersion = currentVersion,
+                versionIds = when (version) {
+                    VersionFilter.Latest -> omedaCityBuildRepository.fetchPatches()
+                        .getOrThrow().firstOrNull()?.versionIds
+                    VersionFilter.All -> null
+                    is VersionFilter.Patch -> version.patch.versionIds
+                },
                 page = page
             ).getOrThrow()
             val nextKey = if(response.isEmpty()) null else page + 1

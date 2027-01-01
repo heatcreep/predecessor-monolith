@@ -1,6 +1,7 @@
 package com.aowen.predcompanion.core.data.helpers
 
 import com.aowen.predcompanion.core.network.GameVersion
+import com.aowen.predcompanion.core.model.data.GamePatch
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
@@ -23,8 +24,8 @@ class CurrentPatchTest {
 
     @Test
     fun `the previous patch is the one before the current patch and its hotfixes`() {
-        assertEquals(Patch("1.19", listOf("3", "4")), versions.patches(now).last())
-        assertEquals(Patch("1.18.2", listOf("2")), versions.patches(now).let { it[it.lastIndex - 1] })
+        assertEquals(GamePatch("1.19", listOf("3", "4")), versions.patches(now).last())
+        assertEquals(GamePatch("1.18.2", listOf("2")), versions.patches(now).let { it[it.lastIndex - 1] })
     }
 
     @Test
