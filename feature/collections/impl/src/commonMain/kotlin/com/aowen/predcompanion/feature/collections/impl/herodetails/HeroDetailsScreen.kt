@@ -1,6 +1,7 @@
 package com.aowen.predcompanion.feature.collections.impl.herodetails
 
 import androidx.compose.foundation.layout.WindowInsets
+import com.aowen.predcompanion.core.model.data.toOneDecimalString
 import com.aowen.predcompanion.core.ui.components.BottomInsetSpacer
 import coil3.compose.LocalPlatformContext
 import com.aowen.predcompanion.core.ui.shared.PredGGMarkupText
@@ -387,7 +388,7 @@ fun HeroStatsScreen(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
-                text = "Level ${sliderValue.toInt() + 1}",
+                text = "Level ${levelIndexAt(sliderValue) + 1}",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.secondary,
                 fontWeight = FontWeight.ExtraBold
@@ -397,11 +398,14 @@ fun HeroStatsScreen(
                 modifier = Modifier.fillMaxWidth(1f),
                 value = sliderValue,
                 onValueChange = { sliderValue = it },
-                valueRange = 0f..17f,
-                steps = 18,
+                valueRange = 0f..MAX_LEVEL_INDEX.toFloat(),
+                steps = LEVEL_SLIDER_STEPS,
                 colors = SliderDefaults.colors(
-                    activeTrackColor = MaterialTheme.colorScheme.tertiary,
                     thumbColor = MaterialTheme.colorScheme.secondary,
+                    activeTrackColor = MaterialTheme.colorScheme.secondary,
+                    inactiveTrackColor = MaterialTheme.colorScheme.secondary.copy(alpha = 0.3f),
+                    activeTickColor = MaterialTheme.colorScheme.surface,
+                    inactiveTickColor = MaterialTheme.colorScheme.secondary,
                 ),
             )
         }
@@ -411,74 +415,74 @@ fun HeroStatsScreen(
             statName = "Max Health",
             painterId = Res.drawable.max_health,
             values = uiState.hero.baseStats.maxHealth,
-            levelIndex = sliderValue.toInt()
+            levelIndex = levelIndexAt(sliderValue)
         )
         // Health Regen
         LevelStatRow(
             statName = "Health Regeneration",
             painterId = Res.drawable.health_regen,
             values = uiState.hero.baseStats.healthRegen,
-            levelIndex = sliderValue.toInt()
+            levelIndex = levelIndexAt(sliderValue)
         )
         // Max Mana
         LevelStatRow(
             statName = "Max Mana",
             painterId = Res.drawable.max_mana,
             values = uiState.hero.baseStats.maxMana,
-            levelIndex = sliderValue.toInt()
+            levelIndex = levelIndexAt(sliderValue)
         )
         // Mana Regen
         LevelStatRow(
             statName = "Mana Regeneration",
             painterId = Res.drawable.mana_regen,
             values = uiState.hero.baseStats.manaRegen,
-            levelIndex = sliderValue.toInt()
+            levelIndex = levelIndexAt(sliderValue)
         )
         // Attack Speed
         LevelStatRow(
             statName = "Attack Speed",
             painterId = Res.drawable.attack_speed,
             values = uiState.hero.baseStats.attackSpeed,
-            levelIndex = sliderValue.toInt()
+            levelIndex = levelIndexAt(sliderValue)
         )
         // Physical Armor
         LevelStatRow(
             statName = "Physical Armor",
             painterId = Res.drawable.physical_armor,
             values = uiState.hero.baseStats.physicalArmor,
-            levelIndex = sliderValue.toInt()
+            levelIndex = levelIndexAt(sliderValue)
         )
         // Magical Armor
         LevelStatRow(
             statName = "Magical Armor",
             painterId = Res.drawable.magical_armor,
             values = uiState.hero.baseStats.magicalArmor,
-            levelIndex = sliderValue.toInt()
+            levelIndex = levelIndexAt(sliderValue)
         )
         // Physical Power
         LevelStatRow(
             statName = "Physical Power",
             painterId = Res.drawable.physical_power,
             values = uiState.hero.baseStats.physicalPower,
-            levelIndex = sliderValue.toInt()
+            levelIndex = levelIndexAt(sliderValue)
         )
         // Movement Speed
         StatRow(
             statName = "Movement Speed",
             painterId = Res.drawable.movement_speed,
-            statValue = uiState.hero.baseStats.movementSpeed.toString()
+            statValue = uiState.hero.baseStats.movementSpeed.toOneDecimalString()
         )
         // Cleave
         StatRow(
             statName = "Cleave",
             painterId = Res.drawable.cleave,
-            statValue = uiState.hero.baseStats.cleave.toString()
+            statValue = uiState.hero.baseStats.cleave.toOneDecimalString()
         )
         // Attack Range
         StatRow(
             statName = "Attack Range",
             painterId = Res.drawable.attack_range,
-            statValue = uiState.hero.baseStats.attackRange.toString(),
+            statValue = uiState.hero.baseStats.attackRange.toOneDecimalString(),
             isLastRow = true
         )
 
