@@ -39,6 +39,14 @@ jobs:
           distribution: 'temurin'
           cache: gradle
 
+      # The Kotlin/Native compiler and its libraries, which setup-java does not cache.
+      - name: Cache Kotlin/Native
+        uses: actions/cache@v4
+        with:
+          path: ~/.konan
+          key: konan-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('gradle/libs.versions.toml') }}
+          restore-keys: konan-${{ runner.os }}-${{ runner.arch }}-
+
       # Compiling for a device too catches what the simulator build would miss.
       - name: Compile and Test iOS
         run: ./gradlew iosSimulatorArm64Test compileKotlinIosArm64
