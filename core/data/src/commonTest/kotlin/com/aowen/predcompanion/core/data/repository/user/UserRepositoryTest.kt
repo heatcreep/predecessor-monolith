@@ -136,7 +136,6 @@ class UserRepositoryTest {
             name = "Fresh",
             favRole = null,
             ratings = emptyList(),
-            favHero = null,
             generalStatistic = null,
             heroStatistics = PlayerFragment.HeroStatistics(emptyList()),
         )
