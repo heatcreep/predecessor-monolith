@@ -49,4 +49,4 @@ jobs:
 
       # Compiling for a device too catches what the simulator build would miss.
       - name: Compile and Test iOS
-        run: ./gradlew iosSimulatorArm64Test compileKotlinIosArm64
+        run: ./gradlew iosSimulatorArm64Test compileKotlinIosArm64 --parallel
