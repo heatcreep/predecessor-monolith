@@ -52,7 +52,7 @@ fun HeroFragment.asHeroDetails(): HeroDetails {
         abilities = reorderedAbilities.map {
             AbilityDetails(
                 displayName = it.displayName,
-                image = it.icon,
+                image = buildAssetsUrl(it.icon),
                 gameDescription = it.gameDescription,
                 menuDescription = it.menuDescription,
                 cooldown = it.cooldown.map { cd -> cd.toFloat() },
@@ -108,7 +108,7 @@ fun HeroFragment.asEntity(): HeroDetailsEntity? {
         abilities = heroData.abilities.map {
             AbilityDetailsEntity(
                 displayName = it.displayName,
-                image = it.icon,
+                image = buildAssetsUrl(it.icon),
                 gameDescription = it.gameDescription,
                 menuDescription = it.menuDescription,
                 cooldown = it.cooldown.map { cd -> cd.toFloat() },
