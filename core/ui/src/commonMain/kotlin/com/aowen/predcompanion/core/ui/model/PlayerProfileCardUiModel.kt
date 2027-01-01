@@ -28,7 +28,7 @@ data class PlayerProfileCardUiModel(
     val rankTitle: String,
     val winPercentage: String,
     val region: String,
-    val favoriteHeroIconUrl: String,
+    val favoriteHeroIconUrl: String?,
 )
 
 fun Player.toPlayerProfileCardUiModel(): PlayerProfileCardUiModel {
@@ -39,7 +39,7 @@ fun Player.toPlayerProfileCardUiModel(): PlayerProfileCardUiModel {
         rankTitle = currentRankTitle,
         winPercentage = winRate,
         region = "NA",
-        favoriteHeroIconUrl = favoriteHero?.imageUrl ?: "",
+        favoriteHeroIconUrl = favoriteHero?.imageUrl,
     )
 }
 

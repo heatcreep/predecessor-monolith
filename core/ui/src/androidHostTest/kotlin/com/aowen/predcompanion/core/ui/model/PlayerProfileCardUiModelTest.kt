@@ -4,6 +4,7 @@ import com.aowen.predcompanion.core.model.data.HeroDetails
 import com.aowen.predcompanion.core.model.data.Player
 import com.aowen.predcompanion.core.model.data.PlayerHeroStatistics
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Test
 
 class PlayerProfileCardUiModelTest {
@@ -38,7 +39,7 @@ class PlayerProfileCardUiModelTest {
     }
 
     @Test
-    fun `toPlayerProfileCardUiModel with null favoriteHero uses empty string`() {
+    fun `toPlayerProfileCardUiModel with null favoriteHero has no avatar url`() {
         val player = Player(
             id = "p1",
             name = "TestPlayer",
@@ -52,7 +53,7 @@ class PlayerProfileCardUiModelTest {
         )
 
         val result = player.toPlayerProfileCardUiModel()
-        assertEquals("", result.favoriteHeroIconUrl)
+        assertNull(result.favoriteHeroIconUrl)
     }
 
     @Test
